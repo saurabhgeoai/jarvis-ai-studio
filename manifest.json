@@ -1,0 +1,19 @@
+{
+  "name": "Jarvis AI Studio",
+  "short_name": "Jarvis AI",
+  "description": "Dual-engine Python & Neural AI Chatbot, AI Lab, Python Turtle Studio, and Cyber Arcade by Shashwat.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
