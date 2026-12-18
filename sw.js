@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jarvis-ai-pwa-v22';
+const CACHE_NAME = 'jarvis-ai-pwa-v24';
 const CORE_ASSETS = ['./', './index.html', './logo.png', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -21,8 +21,13 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = req.url || '';
-  // Always keep Firebase RTDB & Cloudflare Turnstile live (network-only)
-  if (url.includes('firebasedatabase.app') || url.includes('challenges.cloudflare.com')) {
+  // Always keep API, Firebase RTDB, Cloudflare Turnstile, and Pyodide CDN network-only
+  if (
+    url.includes('/api/') ||
+    url.includes('firebasedatabase.app') ||
+    url.includes('challenges.cloudflare.com') ||
+    url.includes('cdn.jsdelivr.net')
+  ) {
     return;
   }
   event.respondWith(

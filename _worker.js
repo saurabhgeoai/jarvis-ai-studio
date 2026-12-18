@@ -1,4 +1,4 @@
-// Cloudflare Pages _worker.js — Secure Free-Tier Gemini AI Proxy (Text + Personas + Vision) for Jarvis AI Studio v18
+// Cloudflare Pages _worker.js — Secure Free-Tier Generative Model Proxy (Text + Personas + Vision + Pro AI Suite v24)
 const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
 
 const PERSONA_PROMPTS = {
@@ -23,9 +23,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-
     if (url.pathname === "/.well-known/assetlinks.json") {
-      return new Response(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "dev.pages.jarvis_ai_official.twa", "sha256_cert_fingerprints": ["63:C4:DE:66:52:E6:EF:73:F2:41:72:76:DC:D0:28:FA:96:E9:AE:3A:8C:C5:08:F9:7D:CA:EC:BF:11:7B:CF:0D"]}}]), {
+      return new Response(JSON.stringify([{
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: {
+          namespace: "android_app",
+          package_name: "dev.pages.jarvis_ai_official.twa",
+          sha256_cert_fingerprints: ["63:C4:DE:66:52:E6:EF:73:F2:41:72:76:DC:D0:28:FA:96:E9:AE:3A:8C:C5:08:F9:7D:CA:EC:BF:11:7B:CF:0D"]
+        }
+      }]), {
         status: 200,
         headers: {
           "Content-Type": "application/json",
@@ -53,13 +59,15 @@ export default {
         return jsonResp({ error: "Invalid JSON body" }, 400);
       }
 
-      const prompt = String(body.prompt || "").trim().slice(0, 2000);
+      const prompt = String(body.prompt || "").trim().slice(0, 6000);
       const imageBase64 = typeof body.imageBase64 === "string" ? body.imageBase64.slice(0, 1500000) : "";
       if (!prompt && !imageBase64) return jsonResp({ error: "Prompt or image is required" }, 400);
 
       const userName = String(body.user || "Student").slice(0, 40);
       const personaKey = PERSONA_PROMPTS[body.persona] ? body.persona : "pro";
       const temp = Math.min(1.5, Math.max(0.1, Number(body.temperature) || 0.7));
+      const maxTokens = Math.min(2400, Math.max(128, Number(body.maxTokens) || 512));
+      const systemOverride = typeof body.systemOverride === "string" ? body.systemOverride.trim().slice(0, 1200) : "";
       const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
 
       const contents = [];
@@ -76,20 +84,20 @@ export default {
       userParts.push({ text: prompt || "Explain what you see in this photo clearly and concisely." });
       contents.push({ role: "user", parts: userParts });
 
+      const sysText = systemOverride || `${PERSONA_PROMPTS[personaKey]} You are chatting with ${userName}.`;
+
       const payload = {
         systemInstruction: {
-          parts: [{
-            text: `${PERSONA_PROMPTS[personaKey]} You are chatting with ${userName}.`
-          }]
+          parts: [{ text: sysText }]
         },
         contents,
         generationConfig: {
           temperature: temp,
-          maxOutputTokens: 512
+          maxOutputTokens: maxTokens
         }
       };
 
-      let lastErr = "Gemini request failed";
+      let lastErr = "Generative Model request failed";
       for (const model of MODELS) {
         try {
           const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {

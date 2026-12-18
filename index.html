@@ -791,6 +791,83 @@
     #appDashboard {
       transition: filter 0.18s ease;
     }
+  
+    /* === v24 PRO AI SUITE STYLES === */
+    #proAiSuiteModal {
+      background: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.22), rgba(2, 6, 23, 0.96) 55%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    .pro-tab-btn {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .pro-tab-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.42), rgba(99, 102, 241, 0.45));
+      border-color: rgba(56, 189, 248, 0.75);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+    .pro-glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+    }
+    .pro-flashcard {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .pro-flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 170px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .pro-flashcard.flipped .pro-flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .pro-flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .pro-flashcard-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes proOrbPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 32px rgba(56, 189, 248, 0.45), 0 0 70px rgba(99, 102, 241, 0.25); }
+      50% { transform: scale(1.1); box-shadow: 0 0 54px rgba(34, 211, 238, 0.8), 0 0 110px rgba(139, 92, 246, 0.5); }
+    }
+    .pro-voice-orb {
+      width: 132px;
+      height: 132px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #67e8f9, #3b82f6 48%, #4f46e5 85%);
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.45);
+      transition: all 0.3s ease;
+    }
+    .pro-voice-orb.listening {
+      background: radial-gradient(circle at 32% 30%, #6ee7b7, #10b981 50%, #0284c7 90%);
+      animation: proOrbPulse 1.1s ease-in-out infinite;
+    }
+    .pro-voice-orb.thinking {
+      background: radial-gradient(circle at 32% 30%, #fde047, #f59e0b 50%, #7c3aed 90%);
+      animation: proOrbPulse 0.85s ease-in-out infinite;
+    }
+    .pro-voice-orb.speaking {
+      background: radial-gradient(circle at 32% 30%, #c4b5fd, #8b5cf6 50%, #06b6d4 90%);
+      animation: proOrbPulse 0.7s ease-in-out infinite;
+    }
+
   </style>
 
   <!-- CORE SCRIPT IN HEAD -->
@@ -6967,5 +7044,878 @@ print(calc_area(8, 5))</pre>
   </div>
 
   <script>window.initJarvisApp(); window.initNeuralBackground(); window.updateXpHud(); window.initV7Interactions(); window.updateIosStatusClock(); setInterval(window.updateIosStatusClock, 1000); window.initIosBatteryStatus(); window.restoreSavedSessionOnBoot(); window.probeGeminiCloudProxy(); window.setIosWallpaper(getStore('jarvis_ios_wallpaper_v1', 'midnight')); window.updateIosWidgets(); window.updateActivityRings(); window.setIosBrightness(getStore('jarvis_ios_brightness_v1', 100)); window.setIosTextScale(getStore('jarvis_ios_textscale_v1', 100)); window.runAppOpenIntro();</script>
+
+  <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
+  <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('python')"
+    class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+    <span>⚡</span><span>Pro AI v24</span>
+  </button>
+
+  <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
+    <div class="max-w-5xl w-full mx-auto flex flex-col h-full pro-glass-card rounded-3xl overflow-hidden">
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-slate-700/60 flex items-center justify-between gap-2 bg-slate-900/75">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-lg shadow-lg shrink-0">🧠</div>
+          <div class="min-w-0">
+            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v24</span></div>
+            <div class="text-[11px] text-slate-400 truncate">Powered by ✨ Generative Model • Real Python • Live Sandbox • Agent</div>
+          </div>
+        </div>
+        <button type="button" onclick="window.closeProAiSuite()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-600/60 shrink-0">✕ Close</button>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="px-3 py-2 border-b border-slate-800/80 flex gap-1.5 overflow-x-auto bg-slate-950/50 shrink-0">
+        <button id="proTabBtn-python" type="button" onclick="window.switchProAiTab('python')" class="pro-tab-btn active px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🐍 Python 3</button>
+        <button id="proTabBtn-builder" type="button" onclick="window.switchProAiTab('builder')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚡ Web Builder</button>
+        <button id="proTabBtn-study" type="button" onclick="window.switchProAiTab('study')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📚 Study Scanner</button>
+        <button id="proTabBtn-voice" type="button" onclick="window.switchProAiTab('voice')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🎙️ Jarvis Live</button>
+        <button id="proTabBtn-agent" type="button" onclick="window.switchProAiTab('agent')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🤖 AI Agent</button>
+      </div>
+
+      <!-- Body Panels -->
+      <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4">
+
+        <!-- 1. REAL PYTHON 3 RUNNER + AI DEBUGGER -->
+        <section id="proPanel-python" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">Real Python 3.11 Engine + AI Debugger</h3>
+              <p class="text-[11px] text-slate-400">Runs actual Python 3 right in your browser (Pyodide WebAssembly).</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.proPyLoadSample('fib')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 border border-slate-700">Fibonacci</button>
+              <button type="button" onclick="window.proPyLoadSample('primes')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 border border-slate-700">Primes</button>
+              <button type="button" onclick="window.proPyLoadSample('buggy')" class="px-2.5 py-1 rounded-lg bg-amber-900/40 hover:bg-amber-800/50 text-[11px] text-amber-200 border border-amber-500/40">Buggy Demo</button>
+            </div>
+          </div>
+
+          <textarea id="proPyEditor" rows="9" spellcheck="false" class="w-full rounded-2xl bg-slate-950/90 border border-slate-700/80 p-3 font-mono text-xs text-emerald-300 focus:outline-none focus:border-cyan-400"># Real Python 3 in Jarvis AI Studio!
+def fib(n):
+    a, b = 0, 1
+    out = []
+    for _ in range(n):
+        out.append(a)
+        a, b = b, a + b
+    return out
+
+print("First 10 Fibonacci numbers:", fib(10))
+print("Sum:", sum(fib(10)))</textarea>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="proPyRunBtn" type="button" onclick="window.proRunPython()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-xs font-extrabold shadow-lg">▶ Run Python 3</button>
+            <button id="proPyAiFixBtn" type="button" onclick="window.proAiDebugPython()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs font-extrabold shadow-lg">✨ AI Explain &amp; Fix</button>
+            <span id="proPyStatus" class="text-[11px] font-mono text-slate-400">Engine ready (loads on first Run)</span>
+          </div>
+
+          <div class="rounded-2xl bg-black/80 border border-slate-800 p-3">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">Console Output</div>
+            <pre id="proPyConsole" class="font-mono text-xs text-slate-200 whitespace-pre-wrap min-h-[72px] max-h-48 overflow-y-auto">Tap "▶ Run Python 3" to execute your code...</pre>
+          </div>
+
+          <div id="proPyAiBox" class="hidden rounded-2xl bg-indigo-950/50 border border-indigo-400/40 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-indigo-300">✨ Generative Model Debugger</div>
+              <button id="proPyApplyFixBtn" type="button" onclick="window.proApplyPythonFix()" class="hidden px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-extrabold">Apply Fixed Code</button>
+            </div>
+            <div id="proPyAiText" class="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
+          </div>
+        </section>
+
+        <!-- 2. AI LIVE WEB & GAME BUILDER -->
+        <section id="proPanel-builder" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">AI Live Web &amp; Game Builder</h3>
+            <p class="text-[11px] text-slate-400">Describe any interactive game, tool, or simulation — Jarvis builds and runs it live.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.proBuilderPreset('Build a neon space shooter game with score, lives, and keyboard/touch controls')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">🚀 Space Shooter</button>
+            <button type="button" onclick="window.proBuilderPreset('Build an interactive 2D Solar System simulator with orbiting planets and click-to-inspect planet facts')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">🪐 Solar System</button>
+            <button type="button" onclick="window.proBuilderPreset('Build a fast typing speed test game with WPM counter, accuracy %, and neon dark UI')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">⌨️ Typing Speed Test</button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="proBuilderPrompt" type="text" placeholder="e.g. Build a neon brick breaker game with touch controls..." class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            <button id="proBuilderGoBtn" type="button" onclick="window.proBuildWebApp()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-extrabold shrink-0">⚡ Build Live</button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-1.5">
+              <button type="button" onclick="window.proBuilderToggleView('preview')" class="px-3 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-cyan-300 border border-cyan-500/40">👁 Live Preview</button>
+              <button type="button" onclick="window.proBuilderToggleView('code')" class="px-3 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300 border border-slate-700">💻 View Code</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="proBuilderStatus" class="text-[11px] font-mono text-slate-400">Ready</span>
+              <button type="button" onclick="window.proDownloadBuiltApp()" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold">⬇ Download .html</button>
+            </div>
+          </div>
+
+          <iframe id="proBuilderFrame" title="Jarvis Live Sandbox Preview" sandbox="allow-scripts allow-forms allow-modals" class="w-full h-[360px] sm:h-[420px] rounded-2xl bg-slate-950 border border-slate-700"></iframe>
+          <textarea id="proBuilderCode" rows="12" spellcheck="false" class="hidden w-full rounded-2xl bg-slate-950 border border-slate-700 p-3 font-mono text-[11px] text-cyan-200"></textarea>
+        </section>
+
+        <!-- 3. SMART STUDY & WORKSHEET SCANNER -->
+        <section id="proPanel-study" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">Smart Study &amp; Worksheet Scanner</h3>
+            <p class="text-[11px] text-slate-400">Paste chapter notes or upload a textbook photo to auto-generate Flashcards + a Practice Quiz.</p>
+          </div>
+
+          <textarea id="proStudyInput" rows="4" placeholder="Paste Science, Math, History, or English notes here (or attach a photo below)..." class="w-full rounded-2xl bg-slate-950/90 border border-slate-700 p-3 text-xs text-white focus:outline-none focus:border-cyan-400"></textarea>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-200 border border-slate-600 cursor-pointer">
+              📷 Upload Photo
+              <input id="proStudyPhotoInput" type="file" accept="image/*" class="hidden" onchange="window.proHandleStudyPhoto(this)" />
+            </label>
+            <button id="proStudyGenBtn" type="button" onclick="window.proGenerateStudyPack()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-extrabold">✨ Generate Flashcards &amp; Quiz</button>
+            <span id="proStudyPhotoBadge" class="text-[11px] text-emerald-300 font-mono"></span>
+          </div>
+
+          <div id="proStudyOutput" class="hidden space-y-4">
+            <div class="rounded-2xl bg-slate-900/80 border border-cyan-500/30 p-3">
+              <div class="text-xs font-bold text-cyan-300 mb-1">📌 Key Summary</div>
+              <div id="proStudySummary" class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+            </div>
+
+            <!-- Interactive 3D Flashcard Deck -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-bold text-amber-300">🃏 Interactive Flashcards (Tap card to flip)</div>
+                <div id="proFlashCounter" class="text-[11px] font-mono text-slate-400">1 / 1</div>
+              </div>
+              <div id="proFlashcard" class="pro-flashcard" onclick="this.classList.toggle('flipped')">
+                <div class="pro-flashcard-inner">
+                  <div class="pro-flashcard-face bg-gradient-to-br from-slate-800 to-slate-900 border border-cyan-400/40">
+                    <div class="text-[10px] font-mono uppercase text-cyan-400 mb-1">Question</div>
+                    <div id="proFlashFront" class="text-sm font-bold text-white"></div>
+                  </div>
+                  <div class="pro-flashcard-face pro-flashcard-back bg-gradient-to-br from-indigo-900/90 to-slate-900 border border-emerald-400/50">
+                    <div class="text-[10px] font-mono uppercase text-emerald-300 mb-1">Answer</div>
+                    <div id="proFlashBack" class="text-sm font-semibold text-emerald-100"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="window.proFlashNav(-1)" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-200">◀ Prev</button>
+                <button type="button" onclick="window.proFlashNav(1)" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-200">Next ▶</button>
+              </div>
+            </div>
+
+            <!-- Auto Quiz -->
+            <div class="rounded-2xl bg-slate-900/80 border border-purple-500/30 p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-bold text-purple-300">🎯 Auto-Generated Practice Quiz</div>
+                <div id="proQuizScore" class="text-xs font-mono text-emerald-300">Score: 0</div>
+              </div>
+              <div id="proStudyQuizList" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. HANDS-FREE JARVIS LIVE VOICE MODE -->
+        <section id="proPanel-voice" class="hidden space-y-4">
+          <div class="text-center space-y-1">
+            <h3 class="text-sm font-extrabold text-cyan-300">Jarvis Live — Hands-Free AI Voice Mode</h3>
+            <p class="text-[11px] text-slate-400">Tap Start, talk naturally, and Jarvis listens, thinks, and replies aloud in a continuous loop.</p>
+          </div>
+
+          <div class="flex flex-col items-center justify-center py-4 gap-3">
+            <button id="proVoiceOrbBtn" type="button" onclick="window.proToggleLiveVoice()" class="pro-voice-orb flex items-center justify-center text-4xl text-white cursor-pointer border-2 border-white/25" aria-label="Toggle Jarvis Live Voice">🎙️</button>
+            <div id="proVoiceStateLabel" class="text-xs font-mono font-bold text-cyan-300">Tap the orb to start Jarvis Live</div>
+            <div class="flex gap-2">
+              <button type="button" onclick="window.proStopLiveVoice()" class="px-3.5 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-bold">⏹ Stop</button>
+              <button type="button" onclick="window.proClearLiveVoice()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Clear Transcript</button>
+            </div>
+          </div>
+
+          <div id="proVoiceLog" class="rounded-2xl bg-slate-950/85 border border-slate-800 p-3 space-y-2 min-h-[140px] max-h-60 overflow-y-auto text-xs">
+            <div class="text-slate-500 text-center">Live conversation transcript will appear here...</div>
+          </div>
+        </section>
+
+        <!-- 5. AUTONOMOUS AI AGENT (PLANNER + LIVE CHARTS) -->
+        <section id="proPanel-agent" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">Autonomous AI Agent — Planner &amp; Live Charts</h3>
+            <p class="text-[11px] text-slate-400">Breaks complex goals into steps, computes structured comparisons, and plots live interactive charts.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.proAgentPreset('Compare the diameters of all 8 planets in km and plot a bar chart')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">🪐 Planet Sizes Chart</button>
+            <button type="button" onclick="window.proAgentPreset('Create a 5-day Class 5 Math and Science exam revision plan with daily hours')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">📅 5-Day Exam Plan</button>
+            <button type="button" onclick="window.proAgentPreset('Compare top speed in km/h of Cheetah, Peregrine Falcon, Sailfish, Formula 1 car, and Bullet Train')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">⚡ Speed Comparison</button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="proAgentGoal" type="text" placeholder="Give Jarvis a multi-step goal or data comparison..." class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+            <button id="proAgentRunBtn" type="button" onclick="window.proRunAgent()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-xs font-extrabold shrink-0">🤖 Run Agent</button>
+          </div>
+
+          <div id="proAgentSteps" class="hidden rounded-2xl bg-slate-950/85 border border-slate-800 p-3 space-y-1.5 font-mono text-[11px]"></div>
+
+          <div id="proAgentResultCard" class="hidden space-y-3">
+            <div id="proAgentSummary" class="rounded-2xl bg-slate-900/80 border border-cyan-500/30 p-3 text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+            <div id="proAgentChartWrap" class="hidden rounded-2xl bg-slate-950/90 border border-indigo-500/40 p-3">
+              <div id="proAgentChartTitle" class="text-xs font-bold text-indigo-300 mb-2">📊 Live Data Chart</div>
+              <canvas id="proAgentCanvas" width="640" height="260" class="w-full h-56 rounded-xl bg-slate-900/60"></canvas>
+            </div>
+            <div id="proAgentTableWrap" class="hidden overflow-x-auto rounded-2xl border border-slate-700/80"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // === v24 PRO AI SUITE CONTROLLER ===
+      var proPyodide = null;
+      var proPyLoading = false;
+      var proLastPyError = "";
+      var proLastPyFixCode = "";
+      var proBuiltHtml = "";
+      var proStudyImageB64 = "";
+      var proFlashcards = [];
+      var proFlashIdx = 0;
+      var proQuizScoreVal = 0;
+      var proLiveVoiceActive = false;
+      var proLiveRec = null;
+      var proLiveHistory = [];
+
+      function proEsc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      // Unified real Generative Model helper (uses saved key OR Cloudflare /api/gemini proxy)
+      window.jarvisProCallAI = function(prompt, opts) {
+        opts = opts || {};
+        var sys = opts.system || "You are Jarvis AI Pro, a super-smart assistant inside Jarvis AI Studio.";
+        var maxTokens = opts.maxTokens || 1024;
+        var temp = typeof opts.temperature === "number" ? opts.temperature : 0.6;
+        var imgB64 = opts.imageBase64 || "";
+        var hist = Array.isArray(opts.history) ? opts.history.slice(-6) : [];
+        var userName = (typeof currentUser !== "undefined" && currentUser) ? currentUser : "Shashwat";
+
+        var personalKey = "";
+        try { personalKey = (typeof getPersonalGeminiKey === "function") ? getPersonalGeminiKey() : ""; } catch (e) {}
+
+        var models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
+
+        if (personalKey && typeof fetch === "function") {
+          var contents = hist.map(function(h) { return { role: h.role, parts: [{ text: h.text }] }; });
+          var parts = [];
+          if (imgB64) parts.push({ inlineData: { mimeType: "image/jpeg", data: imgB64 } });
+          parts.push({ text: prompt });
+          contents.push({ role: "user", parts: parts });
+          var payload = {
+            systemInstruction: { parts: [{ text: sys }] },
+            contents: contents,
+            generationConfig: { temperature: temp, maxOutputTokens: maxTokens }
+          };
+          var i = 0;
+          function nextM() {
+            if (i >= models.length) return Promise.resolve({ live: false });
+            var m = models[i++];
+            return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": personalKey },
+              body: JSON.stringify(payload)
+            }).then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+              .then(function(res) {
+                if (res.ok && res.d && res.d.candidates && res.d.candidates[0] && res.d.candidates[0].content) {
+                  var txt = res.d.candidates[0].content.parts.map(function(p) { return p.text || ""; }).join("").trim();
+                  if (txt) return { live: true, text: txt, model: m };
+                }
+                return nextM();
+              }).catch(function() { return nextM(); });
+          }
+          return nextM();
+        }
+
+        if (typeof fetch === "function" && location && location.protocol !== "file:") {
+          return fetch("/api/gemini", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              prompt: prompt,
+              history: hist,
+              temperature: temp,
+              user: userName,
+              systemOverride: sys,
+              maxTokens: maxTokens,
+              imageBase64: imgB64
+            })
+          }).then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(d) {
+              if (d && d.text) return { live: true, text: d.text, model: d.model || "Generative Model" };
+              return { live: false };
+            }).catch(function() { return { live: false }; });
+        }
+
+        return Promise.resolve({ live: false });
+      };
+
+      window.openProAiSuite = function(tab) {
+        var modal = document.getElementById("proAiSuiteModal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        window.switchProAiTab(tab || "python");
+      };
+
+      window.closeProAiSuite = function() {
+        window.proStopLiveVoice();
+        var modal = document.getElementById("proAiSuiteModal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      window.switchProAiTab = function(tab) {
+        var tabs = ["python", "builder", "study", "voice", "agent"];
+        tabs.forEach(function(t) {
+          var p = document.getElementById("proPanel-" + t);
+          var b = document.getElementById("proTabBtn-" + t);
+          if (p) p.classList.toggle("hidden", t !== tab);
+          if (b) b.classList.toggle("active", t === tab);
+        });
+      };
+
+      // --- 1. PYTHON 3 ENGINE (PYODIDE) + AI DEBUGGER ---
+      window.proPyLoadSample = function(kind) {
+        var ed = document.getElementById("proPyEditor");
+        if (!ed) return;
+        if (kind === "fib") {
+          ed.value = '# Real Python 3 in Jarvis AI Studio!\ndef fib(n):\n    a, b = 0, 1\n    out = []\n    for _ in range(n):\n        out.append(a)\n        a, b = b, a + b\n    return out\n\nprint("First 10 Fibonacci:", fib(10))\nprint("Sum:", sum(fib(10)))';
+        } else if (kind === "primes") {
+          ed.value = '# Prime Number Finder\nprimes = [n for n in range(2, 60) if all(n % d != 0 for d in range(2, int(n**0.5)+1))]\nprint(f"Found {len(primes)} primes under 60:")\nprint(primes)';
+        } else if (kind === "buggy") {
+          ed.value = '# Try running this buggy code, then tap "AI Explain & Fix"!\nscores = [95, 88, 92, 100]\ntotal = 0\nfor i in range(5):\n    total += scores[i]\nprint("Average:", total / len(scores))';
+        }
+      };
+
+      function ensurePyodideLoaded() {
+        if (proPyodide) return Promise.resolve(proPyodide);
+        if (proPyLoading) return new Promise(function(res, rej) {
+          var iv = setInterval(function() {
+            if (proPyodide) { clearInterval(iv); res(proPyodide); }
+            else if (!proPyLoading) { clearInterval(iv); rej(new Error("Pyodide failed")); }
+          }, 200);
+        });
+        proPyLoading = true;
+        var st = document.getElementById("proPyStatus");
+        if (st) st.textContent = "Loading Python 3.11 WebAssembly (~4s first time)...";
+        return new Promise(function(resolve, reject) {
+          function boot() {
+            window.loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" })
+              .then(function(py) {
+                proPyodide = py;
+                proPyLoading = false;
+                if (st) st.textContent = "Python 3.11 Ready ✅";
+                resolve(py);
+              }).catch(function(err) {
+                proPyLoading = false;
+                if (st) st.textContent = "Offline fallback mode";
+                reject(err);
+              });
+          }
+          if (typeof window.loadPyodide === "function") { boot(); return; }
+          var s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+          s.onload = boot;
+          s.onerror = function() { proPyLoading = false; reject(new Error("Pyodide CDN unreachable")); };
+          document.head.appendChild(s);
+        });
+      }
+
+      window.proRunPython = function() {
+        var ed = document.getElementById("proPyEditor");
+        var out = document.getElementById("proPyConsole");
+        var st = document.getElementById("proPyStatus");
+        if (!ed || !out) return;
+        var code = ed.value;
+        proLastPyError = "";
+        out.textContent = "Running Python 3...";
+        ensurePyodideLoaded().then(function(py) {
+          var logs = [];
+          py.setStdout({ batched: function(msg) { logs.push(msg); } });
+          py.setStderr({ batched: function(msg) { logs.push("[stderr] " + msg); } });
+          return py.runPythonAsync(code).then(function(ret) {
+            if (ret !== undefined && ret !== null && String(ret) !== "None") logs.push(String(ret));
+            out.textContent = logs.length ? logs.join("\n") : "(Ran successfully with no printed output)";
+            if (st) st.textContent = "Executed in Python 3.11 ✅";
+            if (typeof addXp === "function") addXp(10, "Python 3 Run");
+          });
+        }).catch(function(err) {
+          proLastPyError = String(err && err.message ? err.message : err);
+          out.textContent = "Traceback / Error:\n" + proLastPyError;
+          if (st) st.textContent = "Error detected — tap AI Explain & Fix";
+        });
+      };
+
+      window.proAiDebugPython = function() {
+        var ed = document.getElementById("proPyEditor");
+        var box = document.getElementById("proPyAiBox");
+        var txt = document.getElementById("proPyAiText");
+        var applyBtn = document.getElementById("proPyApplyFixBtn");
+        if (!ed || !box || !txt) return;
+        box.classList.remove("hidden");
+        if (applyBtn) applyBtn.classList.add("hidden");
+        txt.textContent = "✨ Generative Model is analyzing your Python code...";
+        var prompt = "Python code:\n```python\n" + ed.value + "\n```\n" +
+          (proLastPyError ? ("Error traceback:\n" + proLastPyError + "\n") : "") +
+          "1) Briefly explain what this code does or why it failed (2-3 simple sentences).\n2) Provide the clean fixed Python 3 code inside a ```python ... ``` block.";
+        window.jarvisProCallAI(prompt, {
+          system: "You are a sharp Python 3 tutor and debugger. Keep explanations crisp and always include one complete ```python ... ``` code block.",
+          maxTokens: 900
+        }).then(function(res) {
+          if (res.live && res.text) {
+            txt.textContent = res.text;
+            var m = res.text.match(/```(?:python)?\s*([\s\S]*?)```/i);
+            if (m && m[1]) {
+              proLastPyFixCode = m[1].trim();
+              if (applyBtn) applyBtn.classList.remove("hidden");
+            }
+          } else {
+            txt.textContent = "Could not reach ✨ Generative Model right now. Check your internet connection or API key in Settings.";
+          }
+        });
+      };
+
+      window.proApplyPythonFix = function() {
+        var ed = document.getElementById("proPyEditor");
+        if (ed && proLastPyFixCode) {
+          ed.value = proLastPyFixCode;
+          window.proRunPython();
+        }
+      };
+
+      // --- 2. AI LIVE WEB & GAME BUILDER ---
+      window.proBuilderPreset = function(p) {
+        var inp = document.getElementById("proBuilderPrompt");
+        if (inp) inp.value = p;
+        window.proBuildWebApp();
+      };
+
+      window.proBuilderToggleView = function(mode) {
+        var fr = document.getElementById("proBuilderFrame");
+        var cd = document.getElementById("proBuilderCode");
+        if (!fr || !cd) return;
+        if (mode === "code") {
+          fr.classList.add("hidden");
+          cd.classList.remove("hidden");
+        } else {
+          if (cd.value.trim()) {
+            proBuiltHtml = cd.value;
+            fr.srcdoc = proBuiltHtml;
+          }
+          cd.classList.add("hidden");
+          fr.classList.remove("hidden");
+        }
+      };
+
+      window.proBuildWebApp = function() {
+        var inp = document.getElementById("proBuilderPrompt");
+        var st = document.getElementById("proBuilderStatus");
+        var fr = document.getElementById("proBuilderFrame");
+        var cd = document.getElementById("proBuilderCode");
+        if (!inp || !fr) return;
+        var goal = inp.value.trim();
+        if (!goal) return;
+        if (st) st.textContent = "✨ Building live app...";
+        window.jarvisProCallAI(
+          "Build a complete, polished, self-contained single-file HTML5 app/game for: " + goal +
+          ". Must work on both mobile touch and desktop, use dark neon styling, zero external libraries, and return ONLY valid HTML starting with <!DOCTYPE html>.",
+          {
+            system: "You are an expert HTML5/CSS/JS game and app builder. Return ONLY a complete single-file HTML document starting with <!DOCTYPE html> and ending with </html>. No markdown commentary outside the code.",
+            maxTokens: 2400,
+            temperature: 0.55
+          }
+        ).then(function(res) {
+          var code = "";
+          if (res.live && res.text) {
+            var m = res.text.match(/```html\s*([\s\S]*?)```/i) || res.text.match(/```\s*([\s\S]*?)```/);
+            code = (m && m[1]) ? m[1].trim() : res.text.trim();
+          }
+          if (!code || code.indexOf("<") === -1) {
+            code = '<!DOCTYPE html><html><body style="margin:0;background:#020617;color:#38bdf8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;"><div><h2>⚡ Offline Preview</h2><p style="color:#cbd5e1">Connect to internet to let ✨ Generative Model build: ' + proEsc(goal) + '</p></div></body></html>';
+            if (st) st.textContent = "Offline preview";
+          } else {
+            if (st) st.textContent = "Built Live ✅";
+            if (typeof addXp === "function") addXp(25, "AI Web Builder");
+          }
+          proBuiltHtml = code;
+          fr.srcdoc = code;
+          if (cd) cd.value = code;
+          window.proBuilderToggleView("preview");
+        });
+      };
+
+      window.proDownloadBuiltApp = function() {
+        if (!proBuiltHtml) return;
+        var blob = new Blob([proBuiltHtml], { type: "text/html" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "jarvis-built-app.html";
+        a.click();
+      };
+
+      // --- 3. SMART STUDY & WORKSHEET SCANNER ---
+      window.proHandleStudyPhoto = function(input) {
+        var file = input && input.files && input.files[0];
+        var badge = document.getElementById("proStudyPhotoBadge");
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          var img = new Image();
+          img.onload = function() {
+            var maxW = 900;
+            var scale = Math.min(1, maxW / img.width);
+            var c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            proStudyImageB64 = c.toDataURL("image/jpeg", 0.78).split(",")[1] || "";
+            if (badge) badge.textContent = "📷 Photo attached (" + Math.round(proStudyImageB64.length / 1024) + " KB)";
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      function renderStudyPack(data) {
+        var out = document.getElementById("proStudyOutput");
+        var sum = document.getElementById("proStudySummary");
+        var qList = document.getElementById("proStudyQuizList");
+        if (!out || !sum || !qList) return;
+        out.classList.remove("hidden");
+        sum.textContent = data.summary || "Summary generated.";
+        proFlashcards = Array.isArray(data.flashcards) && data.flashcards.length ? data.flashcards : [{ q: "Key Concept", a: data.summary || "Review notes." }];
+        proFlashIdx = 0;
+        window.proFlashNav(0);
+
+        proQuizScoreVal = 0;
+        var scoreEl = document.getElementById("proQuizScore");
+        if (scoreEl) scoreEl.textContent = "Score: 0 / " + (data.quiz ? data.quiz.length : 0);
+        qList.innerHTML = "";
+        (data.quiz || []).forEach(function(qObj, qi) {
+          var card = document.createElement("div");
+          card.className = "rounded-xl bg-slate-950/80 border border-slate-700/70 p-2.5 space-y-2";
+          var title = document.createElement("div");
+          title.className = "text-xs font-bold text-white";
+          title.textContent = (qi + 1) + ". " + qObj.q;
+          card.appendChild(title);
+          var optsWrap = document.createElement("div");
+          optsWrap.className = "grid grid-cols-1 sm:grid-cols-2 gap-1.5";
+          (qObj.options || []).forEach(function(opt, oi) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 border border-slate-700";
+            btn.textContent = opt;
+            btn.onclick = function() {
+              if (card.dataset.answered) return;
+              card.dataset.answered = "1";
+              var ok = (oi === Number(qObj.answerIndex));
+              btn.className = ok
+                ? "text-left px-2.5 py-1.5 rounded-lg bg-emerald-500/30 text-emerald-200 border border-emerald-400 text-[11px] font-bold"
+                : "text-left px-2.5 py-1.5 rounded-lg bg-rose-500/30 text-rose-200 border border-rose-400 text-[11px] font-bold";
+              if (ok) {
+                proQuizScoreVal++;
+                if (scoreEl) scoreEl.textContent = "Score: " + proQuizScoreVal + " / " + data.quiz.length;
+                if (typeof addXp === "function") addXp(15, "Study Quiz");
+              }
+            };
+            optsWrap.appendChild(btn);
+          });
+          card.appendChild(optsWrap);
+          qList.appendChild(card);
+        });
+      }
+
+      window.proFlashNav = function(delta) {
+        if (!proFlashcards.length) return;
+        proFlashIdx = (proFlashIdx + delta + proFlashcards.length) % proFlashcards.length;
+        var card = document.getElementById("proFlashcard");
+        if (card) card.classList.remove("flipped");
+        var f = document.getElementById("proFlashFront");
+        var b = document.getElementById("proFlashBack");
+        var c = document.getElementById("proFlashCounter");
+        if (f) f.textContent = proFlashcards[proFlashIdx].q || "";
+        if (b) b.textContent = proFlashcards[proFlashIdx].a || "";
+        if (c) c.textContent = (proFlashIdx + 1) + " / " + proFlashcards.length;
+      };
+
+      window.proGenerateStudyPack = function() {
+        var inp = document.getElementById("proStudyInput");
+        var btn = document.getElementById("proStudyGenBtn");
+        var notes = inp ? inp.value.trim() : "";
+        if (!notes && !proStudyImageB64) return;
+        if (btn) btn.textContent = "✨ Analyzing...";
+        var prompt = "Analyze the attached photo and/or study notes and return ONLY valid JSON with this exact schema:\n" +
+          '{"summary":"3 crisp bullet points","flashcards":[{"q":"question","a":"short answer"}],"quiz":[{"q":"question","options":["A","B","C","D"],"answerIndex":0}]}\n' +
+          "Generate 4 flashcards and 3 quiz questions. Notes:\n" + (notes || "Read the attached textbook/worksheet photo.");
+        window.jarvisProCallAI(prompt, {
+          system: "You are a strict JSON study pack generator. Output ONLY raw valid JSON with no markdown fences.",
+          maxTokens: 1500,
+          imageBase64: proStudyImageB64
+        }).then(function(res) {
+          if (btn) btn.textContent = "✨ Generate Flashcards & Quiz";
+          var parsed = null;
+          if (res.live && res.text) {
+            try {
+              var cleaned = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+              var s = cleaned.indexOf("{");
+              var e = cleaned.lastIndexOf("}");
+              if (s !== -1 && e > s) parsed = JSON.parse(cleaned.slice(s, e + 1));
+            } catch (err) {}
+          }
+          if (!parsed) {
+            parsed = {
+              summary: "• Review your key definitions and formulas carefully.\n• Break long topics into short flashcards.\n• Test yourself without looking at notes.",
+              flashcards: [
+                { q: "What is the best way to remember a chapter?", a: "Active recall using flashcards and practice quizzes!" },
+                { q: "How does Jarvis Study Scanner work?", a: "It uses ✨ Generative Model to extract summaries, flashcards, and quizzes from notes or photos." }
+              ],
+              quiz: [
+                { q: "Which study method builds the strongest memory?", options: ["Active recall", "Only highlighting", "Skipping revision", "Guessing"], answerIndex: 0 }
+              ]
+            };
+          }
+          renderStudyPack(parsed);
+        });
+      };
+
+      // --- 4. HANDS-FREE JARVIS LIVE VOICE MODE ---
+      function setVoiceUi(state, label) {
+        var orb = document.getElementById("proVoiceOrbBtn");
+        var lbl = document.getElementById("proVoiceStateLabel");
+        if (orb) {
+          orb.classList.remove("listening", "thinking", "speaking");
+          if (state) orb.classList.add(state);
+        }
+        if (lbl) lbl.textContent = label;
+      }
+
+      function appendVoiceLine(who, text) {
+        var log = document.getElementById("proVoiceLog");
+        if (!log) return;
+        if (log.children.length === 1 && log.children[0].textContent.indexOf("transcript will appear") !== -1) {
+          log.innerHTML = "";
+        }
+        var div = document.createElement("div");
+        div.className = who === "You"
+          ? "p-2 rounded-xl bg-cyan-950/60 border border-cyan-500/30 text-cyan-100"
+          : "p-2 rounded-xl bg-indigo-950/60 border border-indigo-400/30 text-indigo-100";
+        div.innerHTML = '<span class="font-bold">' + proEsc(who) + ':</span> ' + proEsc(text);
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function listenOnce() {
+        if (!proLiveVoiceActive) return;
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          setVoiceUi("", "Speech Recognition not supported in this browser.");
+          proLiveVoiceActive = false;
+          return;
+        }
+        proLiveRec = new SR();
+        proLiveRec.lang = "en-US";
+        proLiveRec.interimResults = false;
+        setVoiceUi("listening", "🎙️ Listening... speak now");
+        proLiveRec.onresult = function(ev) {
+          var heard = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          if (!heard) { if (proLiveVoiceActive) listenOnce(); return; }
+          appendVoiceLine("You", heard);
+          setVoiceUi("thinking", "✨ Thinking...");
+          proLiveHistory.push({ role: "user", text: heard });
+          window.jarvisProCallAI(heard, {
+            system: "You are Jarvis Live, a fast conversational voice assistant. Reply in 1 to 3 natural spoken sentences without markdown symbols.",
+            history: proLiveHistory.slice(-6),
+            maxTokens: 240
+          }).then(function(res) {
+            var reply = (res.live && res.text) ? res.text.replace(/[*#`]/g, "") : "I heard you say: " + heard + ". Connect to internet for live AI voice replies.";
+            proLiveHistory.push({ role: "model", text: reply });
+            appendVoiceLine("Jarvis", reply);
+            if (!proLiveVoiceActive) return;
+            setVoiceUi("speaking", "🔊 Speaking...");
+            if (window.speechSynthesis) {
+              window.speechSynthesis.cancel();
+              var u = new SpeechSynthesisUtterance(reply);
+              u.rate = 1.04;
+              u.onend = function() { if (proLiveVoiceActive) listenOnce(); };
+              u.onerror = function() { if (proLiveVoiceActive) listenOnce(); };
+              window.speechSynthesis.speak(u);
+            } else {
+              setTimeout(function() { if (proLiveVoiceActive) listenOnce(); }, 1500);
+            }
+          });
+        };
+        proLiveRec.onerror = function() {
+          if (proLiveVoiceActive) setVoiceUi("", "Paused — tap the orb to talk again");
+          proLiveVoiceActive = false;
+        };
+        try { proLiveRec.start(); } catch (e) {}
+      }
+
+      window.proToggleLiveVoice = function() {
+        if (proLiveVoiceActive) {
+          window.proStopLiveVoice();
+        } else {
+          proLiveVoiceActive = true;
+          listenOnce();
+        }
+      };
+
+      window.proStopLiveVoice = function() {
+        proLiveVoiceActive = false;
+        try { if (proLiveRec) proLiveRec.abort(); } catch (e) {}
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        setVoiceUi("", "Tap the orb to start Jarvis Live");
+      };
+
+      window.proClearLiveVoice = function() {
+        proLiveHistory = [];
+        var log = document.getElementById("proVoiceLog");
+        if (log) log.innerHTML = '<div class="text-slate-500 text-center">Live conversation transcript will appear here...</div>';
+      };
+
+      // --- 5. AUTONOMOUS AI AGENT (PLANNER + LIVE CHARTS) ---
+      window.proAgentPreset = function(goal) {
+        var inp = document.getElementById("proAgentGoal");
+        if (inp) inp.value = goal;
+        window.proRunAgent();
+      };
+
+      function drawAgentBarChart(chartObj) {
+        var wrap = document.getElementById("proAgentChartWrap");
+        var titleEl = document.getElementById("proAgentChartTitle");
+        var canvas = document.getElementById("proAgentCanvas");
+        if (!wrap || !canvas || !chartObj || !Array.isArray(chartObj.labels) || !Array.isArray(chartObj.values) || !chartObj.labels.length) {
+          if (wrap) wrap.classList.add("hidden");
+          return;
+        }
+        wrap.classList.remove("hidden");
+        if (titleEl) titleEl.textContent = "📊 " + (chartObj.title || "Live Data Chart");
+        var ctx = canvas.getContext("2d");
+        var W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        var vals = chartObj.values.map(function(v) { return Math.max(0, Number(v) || 0); });
+        var maxV = Math.max.apply(null, vals.concat([1]));
+        var padL = 42, padR = 20, padT = 26, padB = 46;
+        var chartW = W - padL - padR, chartH = H - padT - padB;
+        var barW = Math.min(54, (chartW / vals.length) * 0.62);
+        var gap = chartW / vals.length;
+
+        ctx.strokeStyle = "rgba(148,163,184,0.2)";
+        ctx.lineWidth = 1;
+        for (var g = 0; g <= 4; g++) {
+          var gy = padT + (chartH * g / 4);
+          ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+        }
+
+        vals.forEach(function(v, idx) {
+          var bh = (v / maxV) * chartH;
+          var x = padL + idx * gap + (gap - barW) / 2;
+          var y = padT + chartH - bh;
+          var grad = ctx.createLinearGradient(0, y, 0, padT + chartH);
+          grad.addColorStop(0, "#38bdf8");
+          grad.addColorStop(1, "#6366f1");
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, barW, bh);
+
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "bold 11px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(String(v), x + barW / 2, Math.max(14, y - 6));
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "11px sans-serif";
+          var lbl = String(chartObj.labels[idx] || "").slice(0, 10);
+          ctx.fillText(lbl, x + barW / 2, H - 18);
+        });
+      }
+
+      window.proRunAgent = function() {
+        var inp = document.getElementById("proAgentGoal");
+        var stepsEl = document.getElementById("proAgentSteps");
+        var card = document.getElementById("proAgentResultCard");
+        var sumEl = document.getElementById("proAgentSummary");
+        var tblWrap = document.getElementById("proAgentTableWrap");
+        if (!inp || !stepsEl) return;
+        var goal = inp.value.trim();
+        if (!goal) return;
+
+        stepsEl.classList.remove("hidden");
+        card.classList.add("hidden");
+        stepsEl.innerHTML =
+          '<div class="text-cyan-300">⏳ Step 1/3: Planning subtasks for "' + proEsc(goal) + '"...</div>' +
+          '<div class="text-slate-400">⏳ Step 2/3: Querying ✨ Generative Model &amp; structuring data...</div>';
+
+        var prompt = "Act as an autonomous data & planning agent for this goal: " + goal + "\n" +
+          "Return ONLY valid JSON with this schema:\n" +
+          '{"steps":["step 1 done","step 2 done","step 3 done"],"summary":"concise insight","chart":{"title":"chart title","labels":["A","B"],"values":[10,20]},"table":{"headers":["Col1","Col2"],"rows":[["v1","v2"]]}}\n' +
+          "Include numeric chart values whenever the goal involves quantities, sizes, speeds, scores, or hours; otherwise set chart to null.";
+
+        window.jarvisProCallAI(prompt, {
+          system: "You are a precise autonomous planning and data visualization agent. Return ONLY raw valid JSON.",
+          maxTokens: 1500
+        }).then(function(res) {
+          var data = null;
+          if (res.live && res.text) {
+            try {
+              var cl = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+              var s = cl.indexOf("{"), e = cl.lastIndexOf("}");
+              if (s !== -1 && e > s) data = JSON.parse(cl.slice(s, e + 1));
+            } catch (err) {}
+          }
+          if (!data) {
+            data = {
+              steps: ["Analyzed goal", "Compiled structured comparison", "Rendered visual output"],
+              summary: "Offline demo comparison ready. Connect to internet for live ✨ Generative Model agent execution.",
+              chart: { title: "Sample Comparison", labels: ["Earth", "Mars", "Jupiter", "Saturn"], values: [12742, 6779, 139820, 116460] },
+              table: { headers: ["Planet", "Diameter (km)"], rows: [["Earth", "12,742"], ["Mars", "6,779"], ["Jupiter", "139,820"], ["Saturn", "116,460"]] }
+            };
+          }
+
+          stepsEl.innerHTML = (data.steps || ["Completed"]).map(function(st, i) {
+            return '<div class="text-emerald-300">✅ Step ' + (i + 1) + ': ' + proEsc(st) + '</div>';
+          }).join("");
+
+          card.classList.remove("hidden");
+          if (sumEl) sumEl.textContent = data.summary || "";
+          drawAgentBarChart(data.chart);
+
+          if (tblWrap && data.table && Array.isArray(data.table.headers) && Array.isArray(data.table.rows)) {
+            tblWrap.classList.remove("hidden");
+            var ths = data.table.headers.map(function(h) { return '<th class="px-3 py-2 text-left text-[11px] font-bold text-cyan-300 bg-slate-900">' + proEsc(h) + '</th>'; }).join("");
+            var trs = data.table.rows.map(function(row) {
+              return '<tr class="border-t border-slate-800">' + row.map(function(c) { return '<td class="px-3 py-1.5 text-xs text-slate-200">' + proEsc(c) + '</td>'; }).join("") + '</tr>';
+            }).join("");
+            tblWrap.innerHTML = '<table class="w-full bg-slate-950/80"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>';
+          } else if (tblWrap) {
+            tblWrap.classList.add("hidden");
+          }
+          if (typeof addXp === "function") addXp(25, "AI Agent Run");
+        });
+      };
+
+      // Add Pro AI Suite apps to the top of the iOS App Switcher if available
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "🐍", name: "Python 3 + AI Fix", sub: "Real Python Engine", run: function() { window.openProAiSuite("python"); } },
+          { icon: "⚡", name: "AI Web Builder", sub: "Live Game Sandbox", run: function() { window.openProAiSuite("builder"); } },
+          { icon: "📚", name: "Study Scanner", sub: "Flashcards & Quiz", run: function() { window.openProAiSuite("study"); } },
+          { icon: "🎙️", name: "Jarvis Live", sub: "Hands-Free Voice", run: function() { window.openProAiSuite("voice"); } },
+          { icon: "🤖", name: "AI Agent", sub: "Planner + Charts", run: function() { window.openProAiSuite("agent"); } }
+        );
+      }
+    })();
+  </script>
+
 </body>
 </html>
