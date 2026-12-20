@@ -7297,7 +7297,7 @@ print(calc_area(8, 5))</pre>
   <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
   <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('python')"
     class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
-    <span>⚡</span><span>Pro AI v24</span>
+    <span>⚡</span><span>Pro AI v26</span>
   </button>
 
   <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
@@ -7307,7 +7307,7 @@ print(calc_area(8, 5))</pre>
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-lg shadow-lg shrink-0">🧠</div>
           <div class="min-w-0">
-            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v25 🎄</span></div>
+            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v26 🎄</span></div>
             <div class="text-[11px] text-slate-400 truncate">Powered by ✨ Generative Model • Real Python • Live Sandbox • Agent</div>
           </div>
         </div>
@@ -7321,6 +7321,11 @@ print(calc_area(8, 5))</pre>
         <button id="proTabBtn-study" type="button" onclick="window.switchProAiTab('study')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📚 Study Scanner</button>
         <button id="proTabBtn-voice" type="button" onclick="window.switchProAiTab('voice')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🎙️ Jarvis Live</button>
         <button id="proTabBtn-agent" type="button" onclick="window.switchProAiTab('agent')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🤖 AI Agent</button>
+        <button id="proTabBtn-battle" type="button" onclick="window.switchProAiTab('battle')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚔️ Quiz Battle</button>
+        <button id="proTabBtn-mindmap" type="button" onclick="window.switchProAiTab('mindmap')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🗺️ Mind-Map</button>
+        <button id="proTabBtn-physics" type="button" onclick="window.switchProAiTab('physics')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🪐 Physics Lab</button>
+        <button id="proTabBtn-podcast" type="button" onclick="window.switchProAiTab('podcast')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🎧 AI Podcast</button>
+        <button id="proTabBtn-memory" type="button" onclick="window.switchProAiTab('memory')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🧠 Memory Vault</button>
       </div>
 
       <!-- Body Panels -->
@@ -7515,6 +7520,125 @@ print("Sum:", sum(fib(10)))</textarea>
           </div>
         </section>
 
+        <!-- 6. LIVE MULTIPLAYER QUIZ BATTLE (FIREBASE RTDB) -->
+        <section id="proPanel-battle" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">⚔️ Live Multiplayer Quiz Battle</h3>
+            <p class="text-[11px] text-slate-400">Host a 4-digit Room Code and battle friends live via Firebase with speed-bonus XP.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-slate-950/80 border border-cyan-500/30 p-3 space-y-2">
+              <div class="text-xs font-bold text-cyan-300">Create a Live Battle Room</div>
+              <input id="proBattleTopic" type="text" value="Space & Science" placeholder="Topic (e.g. Space, Python, Math)..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-white" />
+              <button type="button" onclick="window.proBattleHost()" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-extrabold">🚀 Host Room</button>
+            </div>
+            <div class="rounded-2xl bg-slate-950/80 border border-emerald-500/30 p-3 space-y-2">
+              <div class="text-xs font-bold text-emerald-300">Join Friend's Room</div>
+              <input id="proBattleJoinCode" type="text" maxlength="6" placeholder="Enter 4-digit Room Code..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-white font-mono uppercase" />
+              <button type="button" onclick="window.proBattleJoin()" class="w-full py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 text-xs font-extrabold">🎮 Join Battle</button>
+            </div>
+          </div>
+          <div id="proBattleArena" class="hidden rounded-2xl bg-slate-900/90 border border-amber-400/40 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-amber-300">Room: <span id="proBattleRoomLabel" class="font-mono px-2 py-0.5 rounded bg-amber-500/20 text-white">----</span></div>
+              <div id="proBattleProgress" class="text-[11px] font-mono text-cyan-300">Q 1 / 5</div>
+            </div>
+            <div id="proBattleQuestion" class="text-sm font-bold text-white leading-snug"></div>
+            <div id="proBattleOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5">
+              <div class="text-[10px] font-mono uppercase text-slate-400 mb-1.5">🏆 Live Room Scoreboard</div>
+              <div id="proBattleBoard" class="space-y-1 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. AI MIND-MAP & FLOWCHART GENERATOR -->
+        <section id="proPanel-mindmap" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">🗺️ AI Mind-Map &amp; Concept Visualizer</h3>
+            <p class="text-[11px] text-slate-400">Turn any chapter or idea into a glowing interactive SVG mind-map with 1-click PNG export.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.proMindMapPreset('Photosynthesis')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">🌿 Photosynthesis</button>
+            <button type="button" onclick="window.proMindMapPreset('How the Internet Works')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">🌐 Internet</button>
+            <button type="button" onclick="window.proMindMapPreset('Solar System Planets')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-200 border border-slate-700">🪐 Solar System</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="proMindMapTopic" type="text" placeholder="Enter any topic to map visually..." class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 text-xs text-white" />
+            <button type="button" onclick="window.proGenMindMap()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-extrabold shrink-0">✨ Generate Map</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex gap-1.5">
+              <button type="button" onclick="window.proMindMapZoom(0.15)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-white">➕</button>
+              <button type="button" onclick="window.proMindMapZoom(-0.15)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-white">➖</button>
+              <button type="button" onclick="window.proMindMapZoom(0)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300">Reset</button>
+            </div>
+            <button type="button" onclick="window.proDownloadMindMap()" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold">⬇ Save PNG</button>
+          </div>
+          <div class="rounded-2xl bg-slate-950/95 border border-slate-700 overflow-auto h-[340px] flex items-center justify-center p-2">
+            <svg id="proMindMapSvg" viewBox="0 0 820 480" class="w-full h-full transition-transform duration-200" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </section>
+
+        <!-- 8. INTERACTIVE PHYSICS & GRAVITY LAB -->
+        <section id="proPanel-physics" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">🪐 Interactive Orbital Gravity Lab</h3>
+              <p class="text-[11px] text-slate-400">Drag anywhere on space to slingshot-launch new planets into real Newtonian orbit!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.proPhysPreset('solar')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-amber-200 border border-slate-700">☀️ Solar Orbit</button>
+              <button type="button" onclick="window.proPhysPreset('binary')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">✨ Binary Stars</button>
+              <button type="button" onclick="window.proPhysClear()" class="px-2.5 py-1 rounded-lg bg-rose-900/50 text-[11px] text-rose-200 border border-rose-500/40">Clear</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 rounded-2xl bg-slate-950/80 border border-slate-800 p-2.5 text-[11px]">
+            <label class="flex flex-col gap-1 text-slate-300">Gravity Strength: <span id="proPhysGVal" class="font-mono text-cyan-300">1.0x</span>
+              <input id="proPhysGSlider" type="range" min="0.3" max="2.5" step="0.1" value="1.0" oninput="window.proPhysUpdateParams()" />
+            </label>
+            <label class="flex flex-col gap-1 text-slate-300">Simulation Speed: <span id="proPhysSVal" class="font-mono text-emerald-300">1.0x</span>
+              <input id="proPhysSSlider" type="range" min="0.2" max="2.5" step="0.1" value="1.0" oninput="window.proPhysUpdateParams()" />
+            </label>
+          </div>
+          <canvas id="proPhysicsCanvas" width="760" height="360" class="w-full h-[300px] sm:h-[340px] rounded-2xl bg-black border border-indigo-500/40 touch-none cursor-crosshair"></canvas>
+        </section>
+
+        <!-- 9. AI 2-HOST STUDY PODCAST STUDIO -->
+        <section id="proPanel-podcast" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">🎧 AI 2-Host Study Podcast Studio</h3>
+            <p class="text-[11px] text-slate-400">Turn any topic into a lively 2-host audio podcast (Alex &amp; Nova) spoken aloud with two voices.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="proPodTopic" type="text" placeholder="Topic (e.g. Black Holes, Human Brain, Fractions)..." class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 text-xs text-white" />
+            <button id="proPodGenBtn" type="button" onclick="window.proGenPodcast()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-600 text-white text-xs font-extrabold shrink-0">🎙️ Create Show</button>
+          </div>
+          <div id="proPodControls" class="hidden flex items-center gap-2">
+            <button type="button" onclick="window.proPlayPodcast()" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">▶ Play Audio</button>
+            <button type="button" onclick="window.proStopPodcast()" class="px-3.5 py-1.5 rounded-xl bg-rose-600/80 text-white text-xs font-bold">⏹ Stop</button>
+            <span id="proPodStatus" class="text-[11px] font-mono text-cyan-300">Ready</span>
+          </div>
+          <div id="proPodScript" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </section>
+
+        <!-- 10. JARVIS PERSONAL MEMORY VAULT -->
+        <section id="proPanel-memory" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">🧠 Jarvis Personal Memory Vault</h3>
+            <p class="text-[11px] text-slate-400">Facts you save here automatically personalize every ✨ Generative Model tool inside Jarvis.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="proMemInput" type="text" placeholder="e.g. I am in Class 5 and love Python and Space..." class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 text-xs text-white" />
+            <button type="button" onclick="window.proAddMemory()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-extrabold shrink-0">➕ Save</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.proAddMemory('I am in Class 5 (CBSE) and love coding in Python')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-200 border border-slate-700">+ Class 5 Python Coder</button>
+            <button type="button" onclick="window.proAddMemory('Always explain tough science topics with fun space examples')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-200 border border-slate-700">+ Space Examples</button>
+          </div>
+          <div id="proMemList" class="space-y-2"></div>
+        </section>
+
       </div>
     </div>
   </div>
@@ -7625,7 +7749,7 @@ print("Sum:", sum(fib(10)))</textarea>
       };
 
       window.switchProAiTab = function(tab) {
-        var tabs = ["python", "builder", "study", "voice", "agent"];
+        var tabs = ["python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory"];
         tabs.forEach(function(t) {
           var p = document.getElementById("proPanel-" + t);
           var b = document.getElementById("proTabBtn-" + t);
@@ -8381,8 +8505,8 @@ print("Sum:", sum(fib(10)))</textarea>
         var proBtn = document.getElementById("proAiQuickLaunchBtn");
         if (proBtn) {
           proBtn.innerHTML = xmasActive
-            ? '<span>🎄</span><span>Pro AI v25</span>'
-            : '<span>⚡</span><span>Pro AI v25</span>';
+            ? '<span>🎄</span><span>Pro AI v26</span>'
+            : '<span>⚡</span><span>Pro AI v26</span>';
         }
         if (xmasActive) {
           buildLights();
@@ -8482,6 +8606,528 @@ print("Sum:", sum(fib(10)))</textarea>
           if (el) { el.classList.remove("flying"); void el.offsetWidth; el.classList.add("flying"); }
         }
       }, 42000);
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      // === v26 ULTIMATE AI & SCIENCE SUITE (Battle + MindMap + Physics + Podcast + Memory Vault) ===
+      var MEM_KEY = "jarvis_personal_memory_v26";
+      var RTDB_BASE = "https://jarvis-ai-official-1a49e-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+      function esc26(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      // --- 10. MEMORY VAULT (auto-enhances jarvisProCallAI) ---
+      function loadMemories() {
+        try {
+          var raw = window.localStorage ? window.localStorage.getItem(MEM_KEY) : null;
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function saveMemories(arr) {
+        try { if (window.localStorage) window.localStorage.setItem(MEM_KEY, JSON.stringify(arr.slice(0, 20))); } catch (e) {}
+      }
+      function renderMemories() {
+        var list = document.getElementById("proMemList");
+        if (!list) return;
+        var mems = loadMemories();
+        if (!mems.length) {
+          list.innerHTML = '<div class="text-xs text-slate-500 p-3 rounded-xl bg-slate-950/60 border border-slate-800">No memories saved yet. Add a fact above so Jarvis remembers your style!</div>';
+          return;
+        }
+        list.innerHTML = "";
+        mems.forEach(function(m, idx) {
+          var row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/80 border border-cyan-500/25 text-xs text-slate-200";
+          row.innerHTML = '<span>🧠 ' + esc26(m) + '</span>';
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 text-[11px] font-bold shrink-0";
+          del.textContent = "✕";
+          del.onclick = function() {
+            var cur = loadMemories();
+            cur.splice(idx, 1);
+            saveMemories(cur);
+            renderMemories();
+          };
+          row.appendChild(del);
+          list.appendChild(row);
+        });
+      }
+      window.proAddMemory = function(presetText) {
+        var inp = document.getElementById("proMemInput");
+        var val = (typeof presetText === "string" ? presetText : (inp ? inp.value : "")).trim();
+        if (!val) return;
+        var cur = loadMemories();
+        if (cur.indexOf(val) === -1) cur.unshift(val);
+        saveMemories(cur);
+        if (inp && typeof presetText !== "string") inp.value = "";
+        renderMemories();
+      };
+      renderMemories();
+
+      // Wrap jarvisProCallAI to inject saved personal memories automatically
+      if (typeof window.jarvisProCallAI === "function") {
+        var origCall = window.jarvisProCallAI;
+        window.jarvisProCallAI = function(prompt, opts) {
+          opts = Object.assign({}, opts || {});
+          var mems = loadMemories();
+          if (mems.length) {
+            opts.system = (opts.system || "You are Jarvis AI Pro.") + " Personal user context: " + mems.join("; ") + ".";
+          }
+          return origCall(prompt, opts);
+        };
+      }
+
+      // --- 6. LIVE MULTIPLAYER QUIZ BATTLE (FIREBASE RTDB) ---
+      var battleRoom = "";
+      var battleQs = [];
+      var battleIdx = 0;
+      var battleScore = 0;
+      var battleQStart = 0;
+      var battlePoll = null;
+      var FALLBACK_QS = [
+        { q: "Which planet has the most prominent ring system?", options: ["Mars", "Saturn", "Venus", "Mercury"], answerIndex: 1 },
+        { q: "In Python, which keyword defines a function?", options: ["func", "def", "lambda_fn", "create"], answerIndex: 1 },
+        { q: "What gas do plants absorb during photosynthesis?", options: ["Oxygen", "Carbon Dioxide", "Helium", "Nitrogen"], answerIndex: 1 },
+        { q: "What is 15 x 12?", options: ["160", "170", "180", "190"], answerIndex: 2 },
+        { q: "Which force keeps planets in orbit around the Sun?", options: ["Friction", "Gravity", "Magnetism", "Lift"], answerIndex: 1 }
+      ];
+
+      function playerKey() {
+        var u = (typeof currentUser !== "undefined" && currentUser) ? String(currentUser) : "Player";
+        return u.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 18) || "Player";
+      }
+
+      function syncBattleScore() {
+        if (!battleRoom || typeof fetch !== "function") return;
+        var me = playerKey();
+        fetch(RTDB_BASE + "/jarvis_quiz_battles/" + battleRoom + "/scores/" + me + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: me, score: battleScore, ts: Date.now() })
+        }).catch(function() {});
+      }
+
+      function refreshBattleBoard() {
+        if (!battleRoom || typeof fetch !== "function") return;
+        fetch(RTDB_BASE + "/jarvis_quiz_battles/" + battleRoom + "/scores.json")
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(scores) {
+            var board = document.getElementById("proBattleBoard");
+            if (!board) return;
+            var arr = [];
+            if (scores && typeof scores === "object") {
+              Object.keys(scores).forEach(function(k) { if (scores[k]) arr.push(scores[k]); });
+            }
+            if (!arr.length) arr.push({ name: playerKey(), score: battleScore });
+            arr.sort(function(a, b) { return (b.score || 0) - (a.score || 0); });
+            board.innerHTML = arr.map(function(p, i) {
+              var medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : "⚡"));
+              return '<div class="flex justify-between px-2 py-1 rounded bg-slate-900/90"><span>' + medal + ' ' + esc26(p.name) + '</span><span class="font-mono text-emerald-300 font-bold">' + (p.score || 0) + ' pts</span></div>';
+            }).join("");
+          }).catch(function() {});
+      }
+
+      function renderBattleQuestion() {
+        var arena = document.getElementById("proBattleArena");
+        var lbl = document.getElementById("proBattleRoomLabel");
+        var prog = document.getElementById("proBattleProgress");
+        var qEl = document.getElementById("proBattleQuestion");
+        var optsEl = document.getElementById("proBattleOptions");
+        if (!arena || !qEl || !optsEl) return;
+        arena.classList.remove("hidden");
+        if (lbl) lbl.textContent = battleRoom;
+
+        if (battleIdx >= battleQs.length) {
+          if (prog) prog.textContent = "Finished 🏆";
+          qEl.textContent = "Battle Complete! Your final score: " + battleScore + " pts!";
+          optsEl.innerHTML = '<button type="button" onclick="window.proBattleHost()" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">Play New Round</button>';
+          if (typeof addXp === "function") addXp(50, "Quiz Battle");
+          syncBattleScore();
+          refreshBattleBoard();
+          return;
+        }
+        var cur = battleQs[battleIdx];
+        if (prog) prog.textContent = "Q " + (battleIdx + 1) + " / " + battleQs.length;
+        qEl.textContent = cur.q;
+        optsEl.innerHTML = "";
+        battleQStart = Date.now();
+        (cur.options || []).forEach(function(opt, oi) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "text-left px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-white font-semibold";
+          b.textContent = opt;
+          b.onclick = function() {
+            var ok = oi === Number(cur.answerIndex);
+            var elapsed = (Date.now() - battleQStart) / 1000;
+            if (ok) {
+              battleScore += Math.max(100, Math.round(250 - elapsed * 12));
+              b.className = "text-left px-3 py-2 rounded-xl bg-emerald-500/35 border border-emerald-400 text-xs text-emerald-100 font-bold";
+            } else {
+              b.className = "text-left px-3 py-2 rounded-xl bg-rose-500/35 border border-rose-400 text-xs text-rose-100 font-bold";
+            }
+            syncBattleScore();
+            refreshBattleBoard();
+            setTimeout(function() { battleIdx++; renderBattleQuestion(); }, 650);
+          };
+          optsEl.appendChild(b);
+        });
+      }
+
+      window.proBattleHost = function() {
+        var topicEl = document.getElementById("proBattleTopic");
+        var topic = topicEl && topicEl.value.trim() ? topicEl.value.trim() : "Space & Science";
+        battleRoom = String(Math.floor(1000 + Math.random() * 9000));
+        battleIdx = 0;
+        battleScore = 0;
+        var qEl = document.getElementById("proBattleQuestion");
+        var arena = document.getElementById("proBattleArena");
+        if (arena) arena.classList.remove("hidden");
+        if (qEl) qEl.textContent = "✨ Generating live battle questions for " + topic + "...";
+        window.jarvisProCallAI(
+          'Create 5 fun multiple-choice quiz questions on "' + topic + '". Return ONLY raw JSON array: [{"q":"...","options":["A","B","C","D"],"answerIndex":0}]',
+          { system: "Return ONLY a valid raw JSON array of 5 quiz objects.", maxTokens: 1100 }
+        ).then(function(res) {
+          var qs = null;
+          if (res.live && res.text) {
+            try {
+              var cl = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+              var s = cl.indexOf("["), e = cl.lastIndexOf("]");
+              if (s !== -1 && e > s) qs = JSON.parse(cl.slice(s, e + 1));
+            } catch (err) {}
+          }
+          battleQs = (Array.isArray(qs) && qs.length >= 3) ? qs.slice(0, 5) : FALLBACK_QS;
+          if (typeof fetch === "function") {
+            fetch(RTDB_BASE + "/jarvis_quiz_battles/" + battleRoom + ".json", {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ topic: topic, questions: battleQs, createdAt: Date.now() })
+            }).then(function() { syncBattleScore(); refreshBattleBoard(); }).catch(function() {});
+          }
+          if (battlePoll) clearInterval(battlePoll);
+          battlePoll = setInterval(refreshBattleBoard, 3500);
+          renderBattleQuestion();
+        });
+      };
+
+      window.proBattleJoin = function() {
+        var inp = document.getElementById("proBattleJoinCode");
+        var code = inp ? inp.value.trim().toUpperCase() : "";
+        if (!code) return;
+        battleRoom = code;
+        battleIdx = 0;
+        battleScore = 0;
+        fetch(RTDB_BASE + "/jarvis_quiz_battles/" + code + ".json")
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(room) {
+            battleQs = (room && Array.isArray(room.questions) && room.questions.length) ? room.questions : FALLBACK_QS;
+            syncBattleScore();
+            refreshBattleBoard();
+            if (battlePoll) clearInterval(battlePoll);
+            battlePoll = setInterval(refreshBattleBoard, 3500);
+            renderBattleQuestion();
+          }).catch(function() {
+            battleQs = FALLBACK_QS;
+            renderBattleQuestion();
+          });
+      };
+
+      // --- 7. AI MIND-MAP & FLOWCHART GENERATOR ---
+      var mindScale = 1;
+      window.proMindMapZoom = function(delta) {
+        mindScale = delta === 0 ? 1 : Math.min(1.8, Math.max(0.6, mindScale + delta));
+        var svg = document.getElementById("proMindMapSvg");
+        if (svg) svg.style.transform = "scale(" + mindScale.toFixed(2) + ")";
+      };
+      window.proMindMapPreset = function(t) {
+        var inp = document.getElementById("proMindMapTopic");
+        if (inp) inp.value = t;
+        window.proGenMindMap();
+      };
+      function renderMindMapSvg(tree) {
+        var svg = document.getElementById("proMindMapSvg");
+        if (!svg) return;
+        var cx = 410, cy = 240;
+        var colors = ["#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb7185"];
+        var branches = Array.isArray(tree.branches) ? tree.branches.slice(0, 6) : [];
+        var out = ['<rect width="820" height="480" fill="#020617" rx="18"/>'];
+        branches.forEach(function(br, i) {
+          var ang = (i / Math.max(1, branches.length)) * Math.PI * 2 - Math.PI / 2;
+          var bx = cx + Math.cos(ang) * 195;
+          var by = cy + Math.sin(ang) * 140;
+          var col = colors[i % colors.length];
+          out.push('<path d="M' + cx + ',' + cy + ' Q' + ((cx + bx) / 2) + ',' + cy + ' ' + bx.toFixed(1) + ',' + by.toFixed(1) + '" stroke="' + col + '" stroke-width="2.5" fill="none" opacity="0.8"/>');
+          var nodes = Array.isArray(br.nodes) ? br.nodes.slice(0, 3) : [];
+          nodes.forEach(function(nd, ni) {
+            var subAng = ang + (ni - (nodes.length - 1) / 2) * 0.36;
+            var nx = cx + Math.cos(subAng) * 335;
+            var ny = cy + Math.sin(subAng) * 208;
+            out.push('<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="' + col + '" stroke-width="1.4" opacity="0.55"/>');
+            out.push('<rect x="' + (nx - 66).toFixed(1) + '" y="' + (ny - 14).toFixed(1) + '" width="132" height="28" rx="10" fill="#0f172a" stroke="' + col + '" stroke-width="1.2"/>');
+            out.push('<text x="' + nx.toFixed(1) + '" y="' + (ny + 4).toFixed(1) + '" fill="#e2e8f0" font-size="10.5" font-family="sans-serif" text-anchor="middle">' + esc26(String(nd).slice(0, 20)) + '</text>');
+          });
+          out.push('<rect x="' + (bx - 64).toFixed(1) + '" y="' + (by - 17).toFixed(1) + '" width="128" height="34" rx="14" fill="#1e293b" stroke="' + col + '" stroke-width="2"/>');
+          out.push('<text x="' + bx.toFixed(1) + '" y="' + (by + 4).toFixed(1) + '" fill="#ffffff" font-size="12" font-weight="bold" font-family="sans-serif" text-anchor="middle">' + esc26(String(br.title || "").slice(0, 18)) + '</text>');
+        });
+        out.push('<circle cx="' + cx + '" cy="' + cy + '" r="58" fill="#0ea5e9" opacity="0.18"/>');
+        out.push('<rect x="' + (cx - 76) + '" y="' + (cy - 24) + '" width="152" height="48" rx="22" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>');
+        out.push('<text x="' + cx + '" y="' + (cy + 5) + '" fill="#ffffff" font-size="13.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">' + esc26(String(tree.center || "Concept").slice(0, 18)) + '</text>');
+        svg.innerHTML = out.join("");
+      }
+      window.proGenMindMap = function() {
+        var inp = document.getElementById("proMindMapTopic");
+        var topic = inp && inp.value.trim() ? inp.value.trim() : "Photosynthesis";
+        renderMindMapSvg({ center: "Thinking...", branches: [{ title: "Analyzing", nodes: [topic] }] });
+        window.jarvisProCallAI(
+          'Create a crisp mind-map JSON for "' + topic + '": {"center":"Main Topic","branches":[{"title":"Branch 1","nodes":["Point A","Point B"]}]} with 4 to 6 branches and 2-3 short nodes each.',
+          { system: "Return ONLY valid raw JSON for a mind-map.", maxTokens: 900 }
+        ).then(function(res) {
+          var tree = null;
+          if (res.live && res.text) {
+            try {
+              var cl = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+              var s = cl.indexOf("{"), e = cl.lastIndexOf("}");
+              if (s !== -1 && e > s) tree = JSON.parse(cl.slice(s, e + 1));
+            } catch (err) {}
+          }
+          if (!tree || !Array.isArray(tree.branches)) {
+            tree = {
+              center: topic,
+              branches: [
+                { title: "Core Idea", nodes: ["Definition", "Why it matters"] },
+                { title: "Key Parts", nodes: ["Inputs", "Process", "Outputs"] },
+                { title: "Real Examples", nodes: ["Daily Life", "Nature"] },
+                { title: "Fun Facts", nodes: ["Discovery", "Future Tech"] }
+              ]
+            };
+          }
+          renderMindMapSvg(tree);
+          if (typeof addXp === "function") addXp(20, "Mind-Map");
+        });
+      };
+      window.proDownloadMindMap = function() {
+        var svg = document.getElementById("proMindMapSvg");
+        if (!svg) return;
+        var xml = new XMLSerializer().serializeToString(svg);
+        var img = new Image();
+        img.onload = function() {
+          var c = document.createElement("canvas");
+          c.width = 1640; c.height = 960;
+          c.getContext("2d").drawImage(img, 0, 0, 1640, 960);
+          var a = document.createElement("a");
+          a.href = c.toDataURL("image/png");
+          a.download = "jarvis-mindmap.png";
+          a.click();
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+      };
+
+      // --- 8. INTERACTIVE ORBITAL GRAVITY LAB ---
+      var pCanvas = document.getElementById("proPhysicsCanvas");
+      var pCtx = pCanvas ? pCanvas.getContext("2d") : null;
+      var bodies = [];
+      var physG = 1.0, physSpeed = 1.0;
+      var dragStart = null, dragCur = null;
+      var physColors = ["#38bdf8", "#34d399", "#fb7185", "#a78bfa", "#facc15", "#22d3ee"];
+
+      window.proPhysUpdateParams = function() {
+        var gs = document.getElementById("proPhysGSlider");
+        var ss = document.getElementById("proPhysSSlider");
+        physG = gs ? Number(gs.value) : 1.0;
+        physSpeed = ss ? Number(ss.value) : 1.0;
+        var gv = document.getElementById("proPhysGVal");
+        var sv = document.getElementById("proPhysSVal");
+        if (gv) gv.textContent = physG.toFixed(1) + "x";
+        if (sv) sv.textContent = physSpeed.toFixed(1) + "x";
+      };
+
+      window.proPhysPreset = function(kind) {
+        bodies = [];
+        if (kind === "binary") {
+          bodies.push({ x: 320, y: 180, vx: 0, vy: -1.1, m: 320, r: 15, color: "#fbbf24", star: true, trail: [] });
+          bodies.push({ x: 440, y: 180, vx: 0, vy: 1.1, m: 320, r: 15, color: "#38bdf8", star: true, trail: [] });
+          bodies.push({ x: 380, y: 55, vx: 2.3, vy: 0, m: 6, r: 5, color: "#34d399", trail: [] });
+        } else {
+          bodies.push({ x: 380, y: 180, vx: 0, vy: 0, m: 520, r: 18, color: "#f59e0b", star: true, trail: [] });
+          bodies.push({ x: 380, y: 105, vx: 2.65, vy: 0, m: 5, r: 5, color: "#38bdf8", trail: [] });
+          bodies.push({ x: 380, y: 55, vx: 2.05, vy: 0, m: 9, r: 7, color: "#34d399", trail: [] });
+          bodies.push({ x: 245, y: 180, vx: 0, vy: -1.95, m: 7, r: 6, color: "#fb7185", trail: [] });
+        }
+      };
+      window.proPhysClear = function() {
+        bodies = [{ x: 380, y: 180, vx: 0, vy: 0, m: 520, r: 18, color: "#f59e0b", star: true, trail: [] }];
+      };
+
+      if (pCanvas) {
+        function getPos(e) {
+          var rect = pCanvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left) * (pCanvas.width / rect.width),
+            y: (e.clientY - rect.top) * (pCanvas.height / rect.height)
+          };
+        }
+        pCanvas.addEventListener("pointerdown", function(e) { dragStart = getPos(e); dragCur = dragStart; });
+        pCanvas.addEventListener("pointermove", function(e) { if (dragStart) dragCur = getPos(e); });
+        pCanvas.addEventListener("pointerup", function(e) {
+          if (!dragStart) return;
+          var end = getPos(e);
+          bodies.push({
+            x: dragStart.x, y: dragStart.y,
+            vx: (dragStart.x - end.x) * 0.045,
+            vy: (dragStart.y - end.y) * 0.045,
+            m: 6, r: 5.5,
+            color: physColors[bodies.length % physColors.length],
+            trail: []
+          });
+          dragStart = null; dragCur = null;
+        });
+      }
+      window.proPhysPreset("solar");
+
+      function physLoop() {
+        var panel = document.getElementById("proPanel-physics");
+        if (pCtx && panel && !panel.classList.contains("hidden")) {
+          pCtx.fillStyle = "rgba(2, 6, 23, 0.35)";
+          pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
+          var dt = 0.65 * physSpeed;
+          for (var i = 0; i < bodies.length; i++) {
+            for (var j = i + 1; j < bodies.length; j++) {
+              var a = bodies[i], b = bodies[j];
+              var dx = b.x - a.x, dy = b.y - a.y;
+              var d2 = dx * dx + dy * dy + 140;
+              var f = (physG * a.m * b.m) / d2;
+              var d = Math.sqrt(d2);
+              var fx = f * dx / d, fy = f * dy / d;
+              if (!a.star || bodies.filter(function(x) { return x.star; }).length > 1) { a.vx += (fx / a.m) * dt; a.vy += (fy / a.m) * dt; }
+              if (!b.star || bodies.filter(function(x) { return x.star; }).length > 1) { b.vx -= (fx / b.m) * dt; b.vy -= (fy / b.m) * dt; }
+            }
+          }
+          bodies.forEach(function(b) {
+            b.x += b.vx * dt; b.y += b.vy * dt;
+            b.trail.push([b.x, b.y]);
+            if (b.trail.length > 48) b.trail.shift();
+            if (b.trail.length > 1) {
+              pCtx.strokeStyle = b.color;
+              pCtx.globalAlpha = 0.55;
+              pCtx.lineWidth = 1.6;
+              pCtx.beginPath();
+              pCtx.moveTo(b.trail[0][0], b.trail[0][1]);
+              for (var k = 1; k < b.trail.length; k++) pCtx.lineTo(b.trail[k][0], b.trail[k][1]);
+              pCtx.stroke();
+              pCtx.globalAlpha = 1;
+            }
+            pCtx.fillStyle = b.color;
+            pCtx.shadowColor = b.color;
+            pCtx.shadowBlur = b.star ? 22 : 10;
+            pCtx.beginPath();
+            pCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.shadowBlur = 0;
+          });
+          if (dragStart && dragCur) {
+            pCtx.strokeStyle = "#fde047";
+            pCtx.lineWidth = 2;
+            pCtx.setLineDash([5, 5]);
+            pCtx.beginPath();
+            pCtx.moveTo(dragStart.x, dragStart.y);
+            pCtx.lineTo(dragCur.x, dragCur.y);
+            pCtx.stroke();
+            pCtx.setLineDash([]);
+          }
+        }
+        requestAnimationFrame(physLoop);
+      }
+      requestAnimationFrame(physLoop);
+
+      // --- 9. AI 2-HOST STUDY PODCAST STUDIO ---
+      var podLines = [];
+      var podPlaying = false;
+      window.proGenPodcast = function() {
+        var inp = document.getElementById("proPodTopic");
+        var box = document.getElementById("proPodScript");
+        var ctrl = document.getElementById("proPodControls");
+        var topic = inp && inp.value.trim() ? inp.value.trim() : "Black Holes";
+        if (box) box.innerHTML = '<div class="text-xs text-cyan-300">✨ Writing 2-host podcast script for "' + esc26(topic) + '"...</div>';
+        window.jarvisProCallAI(
+          'Write a fun 6-line educational mini-podcast dialogue on "' + topic + '" between Alex (curious host) and Nova (science expert). Return ONLY raw JSON array: [{"host":"Alex","text":"..."},{"host":"Nova","text":"..."}]',
+          { system: "Return ONLY a valid raw JSON array of 6 short conversational lines.", maxTokens: 900 }
+        ).then(function(res) {
+          var arr = null;
+          if (res.live && res.text) {
+            try {
+              var cl = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+              var s = cl.indexOf("["), e = cl.lastIndexOf("]");
+              if (s !== -1 && e > s) arr = JSON.parse(cl.slice(s, e + 1));
+            } catch (err) {}
+          }
+          podLines = (Array.isArray(arr) && arr.length) ? arr : [
+            { host: "Alex", text: "Welcome back to Jarvis Radio! Today we are exploring " + topic + "." },
+            { host: "Nova", text: "Thanks Alex! " + topic + " is one of the coolest topics to understand step by step." },
+            { host: "Alex", text: "What is the number one thing every student should remember about it?" },
+            { host: "Nova", text: "Focus on how the main parts work together, and connect it to something you see in real life!" }
+          ];
+          if (ctrl) ctrl.classList.remove("hidden");
+          if (box) {
+            box.innerHTML = podLines.map(function(l, i) {
+              var isAlex = String(l.host).toLowerCase().indexOf("alex") !== -1;
+              return '<div id="proPodLine-' + i + '" class="p-2.5 rounded-xl border text-xs ' + (isAlex ? 'bg-cyan-950/60 border-cyan-500/35 text-cyan-100' : 'bg-purple-950/60 border-purple-500/35 text-purple-100') + '"><span class="font-extrabold">' + esc26(l.host) + ':</span> ' + esc26(l.text) + '</div>';
+            }).join("");
+          }
+          if (typeof addXp === "function") addXp(20, "AI Podcast");
+        });
+      };
+
+      window.proStopPodcast = function() {
+        podPlaying = false;
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        var st = document.getElementById("proPodStatus");
+        if (st) st.textContent = "Stopped";
+      };
+
+      window.proPlayPodcast = function() {
+        if (!podLines.length || !window.speechSynthesis) return;
+        window.proStopPodcast();
+        podPlaying = true;
+        var idx = 0;
+        function speakNext() {
+          if (!podPlaying || idx >= podLines.length) {
+            podPlaying = false;
+            var st = document.getElementById("proPodStatus");
+            if (st) st.textContent = "Finished ✅";
+            return;
+          }
+          var line = podLines[idx];
+          var st = document.getElementById("proPodStatus");
+          if (st) st.textContent = "🔊 " + line.host + " speaking (" + (idx + 1) + "/" + podLines.length + ")";
+          var el = document.getElementById("proPodLine-" + idx);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          var u = new SpeechSynthesisUtterance(line.text);
+          var isAlex = String(line.host).toLowerCase().indexOf("alex") !== -1;
+          u.pitch = isAlex ? 1.12 : 0.88;
+          u.rate = isAlex ? 1.04 : 0.98;
+          idx++;
+          u.onend = speakNext;
+          u.onerror = speakNext;
+          window.speechSynthesis.speak(u);
+        }
+        speakNext();
+      };
+
+      // Add all 5 new v26 engines to iOS App Switcher
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "⚔️", name: "Quiz Battle", sub: "Live Multiplayer", run: function() { window.openProAiSuite("battle"); } },
+          { icon: "🗺️", name: "AI Mind-Map", sub: "Visual Concepts", run: function() { window.openProAiSuite("mindmap"); } },
+          { icon: "🪐", name: "Physics Lab", sub: "Orbital Gravity", run: function() { window.openProAiSuite("physics"); } },
+          { icon: "🎧", name: "AI Podcast", sub: "2-Host Audio", run: function() { window.openProAiSuite("podcast"); } },
+          { icon: "🧠", name: "Memory Vault", sub: "Personal AI Brain", run: function() { window.openProAiSuite("memory"); } }
+        );
+      }
     })();
   </script>
 
