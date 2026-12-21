@@ -1117,6 +1117,48 @@
       transform: scale(0.94);
     }
 
+  
+    /* === v27 HYPERION 3D TILT, SPOTLIGHT PALETTE & NEON SEQUENCER === */
+    #jarvisSpotlightModal {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    .v27-spotlight-box {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(30, 27, 75, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 36px rgba(56, 189, 248, 0.22);
+      animation: v27PopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes v27PopIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .v27-seq-pad {
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.85);
+      transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+    .v27-seq-pad.on {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-color: #bae6fd;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    }
+    .v27-seq-pad.on.row-kick { background: linear-gradient(135deg, #f43f5e, #fb923c); box-shadow: 0 0 12px rgba(244, 63, 94, 0.65); }
+    .v27-seq-pad.on.row-snare { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 0 12px rgba(251, 191, 36, 0.65); }
+    .v27-seq-pad.on.row-hat { background: linear-gradient(135deg, #10b981, #34d399); box-shadow: 0 0 12px rgba(16, 185, 129, 0.65); }
+    .v27-seq-pad.playing {
+      transform: scale(1.12);
+      outline: 2px solid #ffffff;
+    }
+    .v27-3d-tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
   </style>
 
   <!-- CORE SCRIPT IN HEAD -->
@@ -7297,7 +7339,7 @@ print(calc_area(8, 5))</pre>
   <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
   <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('python')"
     class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
-    <span>⚡</span><span>Pro AI v26</span>
+    <span>⚡</span><span>Pro AI v27</span>
   </button>
 
   <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
@@ -7307,7 +7349,7 @@ print(calc_area(8, 5))</pre>
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-lg shadow-lg shrink-0">🧠</div>
           <div class="min-w-0">
-            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v26 🎄</span></div>
+            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v27 🎄</span></div>
             <div class="text-[11px] text-slate-400 truncate">Powered by ✨ Generative Model • Real Python • Live Sandbox • Agent</div>
           </div>
         </div>
@@ -7326,6 +7368,9 @@ print(calc_area(8, 5))</pre>
         <button id="proTabBtn-physics" type="button" onclick="window.switchProAiTab('physics')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🪐 Physics Lab</button>
         <button id="proTabBtn-podcast" type="button" onclick="window.switchProAiTab('podcast')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🎧 AI Podcast</button>
         <button id="proTabBtn-memory" type="button" onclick="window.switchProAiTab('memory')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🧠 Memory Vault</button>
+        <button id="proTabBtn-3d" type="button" onclick="window.switchProAiTab('3d')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🧊 3D Hologram</button>
+        <button id="proTabBtn-graph" type="button" onclick="window.switchProAiTab('graph')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📈 Graph Lab</button>
+        <button id="proTabBtn-synth" type="button" onclick="window.switchProAiTab('synth')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🎹 Beat Studio</button>
       </div>
 
       <!-- Body Panels -->
@@ -7639,6 +7684,82 @@ print("Sum:", sum(fib(10)))</textarea>
           <div id="proMemList" class="space-y-2"></div>
         </section>
 
+        <!-- 11. 3D HOLOGRAM LAB (REAL-TIME 3D ENGINE) -->
+        <section id="proPanel-3d" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">🧊 Interactive 3D Hologram Lab</h3>
+              <p class="text-[11px] text-slate-400">Drag anywhere to rotate real 3D/4D holograms in 60fps!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.pro3dSetModel('tree')" class="px-2.5 py-1 rounded-lg bg-emerald-900/50 text-[11px] text-emerald-200 border border-emerald-500/40">🎄 3D Tree</button>
+              <button type="button" onclick="window.pro3dSetModel('dna')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">🧬 DNA Helix</button>
+              <button type="button" onclick="window.pro3dSetModel('atom')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-purple-200 border border-slate-700">⚛️ Quantum Atom</button>
+              <button type="button" onclick="window.pro3dSetModel('tesseract')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-amber-200 border border-slate-700">🧊 4D Hypercube</button>
+            </div>
+          </div>
+          <canvas id="pro3dCanvas" width="760" height="360" class="w-full h-[300px] sm:h-[340px] rounded-2xl bg-slate-950 border border-cyan-500/40 touch-none cursor-grab"></canvas>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="flex items-center gap-2 text-xs text-slate-300">Spin Speed
+              <input id="pro3dSpeed" type="range" min="0" max="2.5" step="0.1" value="0.8" />
+            </label>
+            <button type="button" onclick="window.pro3dAskAi()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-extrabold">✨ AI Explain Model</button>
+          </div>
+          <div id="pro3dAiOut" class="hidden rounded-2xl bg-slate-900/90 border border-cyan-500/30 p-3 text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+        </section>
+
+        <!-- 12. INTERACTIVE GRAPHING CALCULATOR + AI SOLVER -->
+        <section id="proPanel-graph" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">📈 Interactive Graphing Calculator + AI Solver</h3>
+            <p class="text-[11px] text-slate-400">Plot live equations, drag/hover to trace exact (x, y) coordinates, or ask AI to solve step-by-step.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.proGraphPreset('sin(x) * 3')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">sin(x)*3</button>
+            <button type="button" onclick="window.proGraphPreset('x^2 - 4')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">x^2 - 4</button>
+            <button type="button" onclick="window.proGraphPreset('cos(x*2) + 0.4*x')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">cos(2x)+0.4x</button>
+            <button type="button" onclick="window.proGraphPreset('abs(x) - 3')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">|x| - 3</button>
+          </div>
+          <div class="flex gap-2">
+            <span class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-cyan-300">y =</span>
+            <input id="proGraphExpr" type="text" value="sin(x) * 3" class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 font-mono text-xs text-white" />
+            <button type="button" onclick="window.proGraphPlot()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">Plot</button>
+            <button type="button" onclick="window.proGraphAiSolve()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">✨ Solve</button>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span id="proGraphCoord">Trace: hover or tap graph</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="window.proGraphZoom(0.8)" class="px-2 py-0.5 rounded bg-slate-800 text-white">➕ Zoom</button>
+              <button type="button" onclick="window.proGraphZoom(1.25)" class="px-2 py-0.5 rounded bg-slate-800 text-white">➖ Out</button>
+            </div>
+          </div>
+          <canvas id="proGraphCanvas" width="760" height="320" class="w-full h-[270px] rounded-2xl bg-slate-950 border border-indigo-500/40 touch-none cursor-crosshair"></canvas>
+          <div id="proGraphAiOut" class="hidden rounded-2xl bg-slate-900/90 border border-indigo-400/35 p-3 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
+        </section>
+
+        <!-- 13. NEON BEAT & SYNTH STUDIO (16-STEP SEQUENCER + AI COMPOSER) -->
+        <section id="proPanel-synth" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">🎹 Neon Beat &amp; Synth Studio</h3>
+              <p class="text-[11px] text-slate-400">16-step Web Audio drum &amp; synth sequencer — tap pads or let AI compose a beat!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.proSynthPreset('cyber')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">⚡ Cyber Beat</button>
+              <button type="button" onclick="window.proSynthPreset('jingle')" class="px-2.5 py-1 rounded-lg bg-emerald-900/50 text-[11px] text-emerald-200 border border-emerald-500/40">🎄 Jingle Synth</button>
+              <button type="button" onclick="window.proSynthAiCompose()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-600 text-[11px] text-white font-bold">✨ AI Beat</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="proSynthPlayBtn" type="button" onclick="window.proSynthTogglePlay()" class="px-4 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">▶ Play</button>
+            <button type="button" onclick="window.proSynthClear()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">Clear</button>
+            <label class="flex items-center gap-2 text-xs text-slate-300">BPM: <span id="proSynthBpmVal" class="font-mono text-cyan-300">122</span>
+              <input id="proSynthBpm" type="range" min="80" max="160" value="122" oninput="window.proSynthUpdateBpm()" />
+            </label>
+          </div>
+          <div id="proSynthGrid" class="space-y-2 rounded-2xl bg-slate-950/90 border border-slate-800 p-3 overflow-x-auto"></div>
+        </section>
+
       </div>
     </div>
   </div>
@@ -7749,7 +7870,7 @@ print("Sum:", sum(fib(10)))</textarea>
       };
 
       window.switchProAiTab = function(tab) {
-        var tabs = ["python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory"];
+        var tabs = ["python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
         tabs.forEach(function(t) {
           var p = document.getElementById("proPanel-" + t);
           var b = document.getElementById("proTabBtn-" + t);
@@ -8505,8 +8626,8 @@ print("Sum:", sum(fib(10)))</textarea>
         var proBtn = document.getElementById("proAiQuickLaunchBtn");
         if (proBtn) {
           proBtn.innerHTML = xmasActive
-            ? '<span>🎄</span><span>Pro AI v26</span>'
-            : '<span>⚡</span><span>Pro AI v26</span>';
+            ? '<span>🎄</span><span>Pro AI v27</span>'
+            : '<span>⚡</span><span>Pro AI v27</span>';
         }
         if (xmasActive) {
           buildLights();
@@ -9126,6 +9247,533 @@ print("Sum:", sum(fib(10)))</textarea>
           { icon: "🪐", name: "Physics Lab", sub: "Orbital Gravity", run: function() { window.openProAiSuite("physics"); } },
           { icon: "🎧", name: "AI Podcast", sub: "2-Host Audio", run: function() { window.openProAiSuite("podcast"); } },
           { icon: "🧠", name: "Memory Vault", sub: "Personal AI Brain", run: function() { window.openProAiSuite("memory"); } }
+        );
+      }
+    })();
+  </script>
+
+
+  <!-- === v27 SPOTLIGHT COMMAND PALETTE BUTTON & MODAL === -->
+  <button type="button" onclick="window.openJarvisSpotlight()" title="Quick Command Search (Ctrl+K)"
+    class="fixed top-11 right-3 z-[86] px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-slate-800 text-cyan-200 text-[11px] font-extrabold border border-cyan-400/40 shadow-[0_6px_20px_rgba(14,165,233,0.3)] backdrop-blur-md flex items-center gap-1.5 transition hover:scale-105">
+    <span>🔎</span><span>Command</span>
+  </button>
+
+  <div id="jarvisSpotlightModal" class="fixed inset-0 z-[140] hidden items-start justify-center pt-16 px-3" onclick="if(event.target===this)window.closeJarvisSpotlight()">
+    <div class="v27-spotlight-box w-full max-w-lg rounded-3xl overflow-hidden">
+      <div class="p-3 border-b border-slate-700/70 flex items-center gap-2">
+        <span class="text-lg">⚡</span>
+        <input id="jarvisSpotlightInput" type="text" placeholder="Jump to any tool or type math (e.g. = 25 * 48)..." oninput="window.renderJarvisSpotlight()"
+          class="flex-1 bg-transparent text-sm text-white focus:outline-none placeholder-slate-400" />
+        <button type="button" onclick="window.closeJarvisSpotlight()" class="text-xs px-2 py-1 rounded-lg bg-slate-800 text-slate-300">ESC</button>
+      </div>
+      <div id="jarvisSpotlightResults" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // === v27 HYPERION ENGINE: SPOTLIGHT + 3D CARD TILT + 3D HOLOGRAM + GRAPH LAB + NEON SYNTH ===
+
+      // --- A. SPOTLIGHT COMMAND PALETTE (Ctrl+K / Cmd+K) ---
+      var SPOT_COMMANDS = [
+        { icon: "🧊", name: "3D Hologram Lab", sub: "Spin 3D Tree, DNA, Atom & 4D Hypercube", run: function() { window.openProAiSuite("3d"); } },
+        { icon: "📈", name: "Graphing Calculator + AI Solver", sub: "Plot equations & trace coordinates", run: function() { window.openProAiSuite("graph"); } },
+        { icon: "🎹", name: "Neon Beat & Synth Studio", sub: "16-step Web Audio music sequencer", run: function() { window.openProAiSuite("synth"); } },
+        { icon: "🐍", name: "Python 3.11 Runner + AI Fix", sub: "Run real Python code & auto-debug", run: function() { window.openProAiSuite("python"); } },
+        { icon: "⚡", name: "AI Live Web & Game Builder", sub: "Build & play HTML5 games live", run: function() { window.openProAiSuite("builder"); } },
+        { icon: "⚔️", name: "Live Multiplayer Quiz Battle", sub: "4-digit room code Firebase battle", run: function() { window.openProAiSuite("battle"); } },
+        { icon: "🗺️", name: "AI Mind-Map Visualizer", sub: "Generate & export SVG mind-maps", run: function() { window.openProAiSuite("mindmap"); } },
+        { icon: "🪐", name: "Orbital Gravity Physics Lab", sub: "Launch planets into real orbit", run: function() { window.openProAiSuite("physics"); } },
+        { icon: "📚", name: "Smart Study & Photo Scanner", sub: "Notes/photo to Flashcards & Quiz", run: function() { window.openProAiSuite("study"); } },
+        { icon: "🎙️", name: "Jarvis Live Voice Mode", sub: "Hands-free AI voice assistant", run: function() { window.openProAiSuite("voice"); } },
+        { icon: "🎧", name: "AI 2-Host Podcast Studio", sub: "Listen to Alex & Nova discuss topics", run: function() { window.openProAiSuite("podcast"); } },
+        { icon: "🤖", name: "Autonomous AI Agent", sub: "Step-by-step planner + live charts", run: function() { window.openProAiSuite("agent"); } },
+        { icon: "🧠", name: "Personal Memory Vault", sub: "Customize what Jarvis remembers", run: function() { window.openProAiSuite("memory"); } },
+        { icon: "🎅", name: "Summon Santa Sleigh", sub: "Fly Santa across the aurora sky", run: function() { window.xmasSummonSanta && window.xmasSummonSanta(); } },
+        { icon: "❄️", name: "Toggle Blizzard Snowfall", sub: "Boost 60fps winter snowstorm", run: function() { window.xmasToggleBlizzard && window.xmasToggleBlizzard(); } }
+      ];
+
+      window.openJarvisSpotlight = function() {
+        var m = document.getElementById("jarvisSpotlightModal");
+        var inp = document.getElementById("jarvisSpotlightInput");
+        if (!m) return;
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+        if (inp) { inp.value = ""; inp.focus(); }
+        window.renderJarvisSpotlight();
+      };
+      window.closeJarvisSpotlight = function() {
+        var m = document.getElementById("jarvisSpotlightModal");
+        if (!m) return;
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      };
+      window.renderJarvisSpotlight = function() {
+        var inp = document.getElementById("jarvisSpotlightInput");
+        var box = document.getElementById("jarvisSpotlightResults");
+        if (!box) return;
+        var q = (inp ? inp.value : "").trim();
+        box.innerHTML = "";
+
+        // Live instant math evaluator when starting with "="
+        if (q.charAt(0) === "=" && q.length > 1) {
+          var expr = q.slice(1).replace(/[^0-9+\-*/().^ ]/g, "").replace(/\^/g, "**");
+          try {
+            var val = Function('"use strict";return (' + expr + ')')();
+            if (typeof val === "number" && isFinite(val)) {
+              var mRow = document.createElement("div");
+              mRow.className = "p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-mono text-sm font-extrabold";
+              mRow.textContent = "🧮 Result: " + val;
+              box.appendChild(mRow);
+            }
+          } catch (e) {}
+        }
+
+        var ql = q.toLowerCase();
+        var filtered = SPOT_COMMANDS.filter(function(c) {
+          return !ql || c.name.toLowerCase().indexOf(ql) !== -1 || c.sub.toLowerCase().indexOf(ql) !== -1;
+        });
+        filtered.forEach(function(c) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full text-left px-3 py-2 rounded-2xl hover:bg-cyan-500/20 flex items-center gap-3 transition";
+          btn.innerHTML = '<span class="text-xl">' + c.icon + '</span><div><div class="text-xs font-bold text-white">' + c.name + '</div><div class="text-[10px] text-slate-400">' + c.sub + '</div></div>';
+          btn.onclick = function() { window.closeJarvisSpotlight(); c.run(); };
+          box.appendChild(btn);
+        });
+      };
+
+      window.addEventListener("keydown", function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          window.openJarvisSpotlight();
+        } else if (e.key === "Escape") {
+          window.closeJarvisSpotlight();
+        }
+      });
+
+      // --- B. SUBTLE 3D PERSPECTIVE TILT ON CARDS (DESKTOP POINTER) ---
+      document.addEventListener("pointermove", function(e) {
+        if (e.pointerType === "touch") return;
+        var card = e.target && e.target.closest ? e.target.closest(".ios-widget-card, .ios-switcher-card") : null;
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(700px) rotateX(" + (-py * 9).toFixed(1) + "deg) rotateY(" + (px * 9).toFixed(1) + "deg) translateY(-2px)";
+      }, { passive: true });
+      document.addEventListener("pointerout", function(e) {
+        var card = e.target && e.target.closest ? e.target.closest(".ios-widget-card, .ios-switcher-card") : null;
+        if (card) card.style.transform = "";
+      }, { passive: true });
+
+      // --- C. 3D HOLOGRAM LAB (60FPS SOFTWARE 3D/4D PROJECTION) ---
+      var c3d = document.getElementById("pro3dCanvas");
+      var ctx3d = c3d ? c3d.getContext("2d") : null;
+      var curModel = "tree";
+      var rotX = 0.25, rotY = 0, rotW = 0;
+      var drag3d = null;
+
+      window.pro3dSetModel = function(m) { curModel = m; };
+      window.pro3dAskAi = function() {
+        var out = document.getElementById("pro3dAiOut");
+        if (!out) return;
+        out.classList.remove("hidden");
+        out.textContent = "✨ Generative Model is explaining this 3D model...";
+        var names = { tree: "a 3D glowing spiral Christmas Tree geometry", dna: "the 3D DNA double helix structure", atom: "a 3D quantum atom with orbiting electrons", tesseract: "a 4D hypercube (tesseract) projected into 3D space" };
+        window.jarvisProCallAI("Explain " + (names[curModel] || curModel) + " in 3 exciting, easy-to-understand bullet points with one mind-blowing science fact.", { maxTokens: 320 })
+          .then(function(res) {
+            out.textContent = (res.live && res.text) ? res.text : "Spin the hologram by dragging! Connect to internet for live AI explanations.";
+          });
+      };
+
+      if (c3d) {
+        c3d.addEventListener("pointerdown", function(e) { drag3d = { x: e.clientX, y: e.clientY }; });
+        window.addEventListener("pointermove", function(e) {
+          if (!drag3d) return;
+          rotY += (e.clientX - drag3d.x) * 0.01;
+          rotX += (e.clientY - drag3d.y) * 0.01;
+          drag3d = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", function() { drag3d = null; });
+      }
+
+      function proj3d(x, y, z, W, H) {
+        var cy = Math.cos(rotY), sy = Math.sin(rotY);
+        var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+        var cx = Math.cos(rotX), sx = Math.sin(rotX);
+        var y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+        var f = 340 / (z2 + 5.2);
+        return { sx: W / 2 + x1 * f, sy: H / 2 + y2 * f, z: z2, scale: f / 70 };
+      }
+
+      function loop3d() {
+        var panel = document.getElementById("proPanel-3d");
+        if (ctx3d && panel && !panel.classList.contains("hidden")) {
+          var W = c3d.width, H = c3d.height;
+          ctx3d.fillStyle = "rgba(2, 6, 23, 0.32)";
+          ctx3d.fillRect(0, 0, W, H);
+          var spdEl = document.getElementById("pro3dSpeed");
+          var spd = spdEl ? Number(spdEl.value) : 0.8;
+          if (!drag3d) { rotY += 0.015 * spd; rotW += 0.018 * spd; }
+
+          var pts = [];
+          if (curModel === "tree") {
+            // 3D Glowing Spiral Christmas Tree + Star
+            for (var i = 0; i < 160; i++) {
+              var t = i / 160;
+              var ang = t * Math.PI * 14;
+              var rad = t * 1.45;
+              var col = (i % 13 === 0) ? "#f43f5e" : ((i % 9 === 0) ? "#fde047" : "#10b981");
+              pts.push({ x: Math.cos(ang) * rad, y: -1.6 + t * 3.1, z: Math.sin(ang) * rad, col: col, r: (i % 9 === 0 ? 4.2 : 2.6) });
+            }
+            pts.push({ x: 0, y: -1.78, z: 0, col: "#fef08a", r: 7.5 });
+          } else if (curModel === "dna") {
+            for (var d = 0; d < 44; d++) {
+              var a = d * 0.34, yy = -1.7 + (d / 44) * 3.4;
+              var p1 = proj3d(Math.cos(a) * 0.95, yy, Math.sin(a) * 0.95, W, H);
+              var p2 = proj3d(Math.cos(a + Math.PI) * 0.95, yy, Math.sin(a + Math.PI) * 0.95, W, H);
+              if (d % 2 === 0) {
+                ctx3d.strokeStyle = "rgba(148,163,184,0.35)";
+                ctx3d.beginPath(); ctx3d.moveTo(p1.sx, p1.sy); ctx3d.lineTo(p2.sx, p2.sy); ctx3d.stroke();
+              }
+              pts.push({ x: Math.cos(a) * 0.95, y: yy, z: Math.sin(a) * 0.95, col: "#38bdf8", r: 3.4 });
+              pts.push({ x: Math.cos(a + Math.PI) * 0.95, y: yy, z: Math.sin(a + Math.PI) * 0.95, col: "#f472b6", r: 3.4 });
+            }
+          } else if (curModel === "atom") {
+            pts.push({ x: 0, y: 0, z: 0, col: "#fbbf24", r: 10 });
+            for (var ring = 0; ring < 3; ring++) {
+              var tilt = ring * 1.05;
+              for (var k = 0; k < 36; k++) {
+                var ka = (k / 36) * Math.PI * 2;
+                var rx = Math.cos(ka) * 1.55, ry = Math.sin(ka) * 1.55 * Math.cos(tilt), rz = Math.sin(ka) * 1.55 * Math.sin(tilt);
+                pts.push({ x: rx, y: ry, z: rz, col: ring === 0 ? "#38bdf8" : (ring === 1 ? "#a78bfa" : "#34d399"), r: 1.5 });
+              }
+              var ea = rotW * (1.8 + ring * 0.4);
+              pts.push({ x: Math.cos(ea) * 1.55, y: Math.sin(ea) * 1.55 * Math.cos(tilt), z: Math.sin(ea) * 1.55 * Math.sin(tilt), col: "#ffffff", r: 5.5 });
+            }
+          } else {
+            // 4D Tesseract (Hypercube) projected to 3D then 2D
+            var v4 = [];
+            for (var m = 0; m < 16; m++) {
+              var vx = (m & 1) ? 1 : -1, vy = (m & 2) ? 1 : -1, vz = (m & 4) ? 1 : -1, vw = (m & 8) ? 1 : -1;
+              var cw = Math.cos(rotW), sw = Math.sin(rotW);
+              var xw = vx * cw - vw * sw, ww = vx * sw + vw * cw;
+              var sc = 1.65 / (2.7 - ww);
+              v4.push(proj3d(xw * sc, vy * sc, vz * sc, W, H));
+            }
+            ctx3d.strokeStyle = "rgba(56, 189, 248, 0.72)";
+            ctx3d.lineWidth = 1.5;
+            for (var i4 = 0; i4 < 16; i4++) {
+              for (var j4 = i4 + 1; j4 < 16; j4++) {
+                var diff = i4 ^ j4;
+                if (diff && (diff & (diff - 1)) === 0) {
+                  ctx3d.beginPath(); ctx3d.moveTo(v4[i4].sx, v4[i4].sy); ctx3d.lineTo(v4[j4].sx, v4[j4].sy); ctx3d.stroke();
+                }
+              }
+            }
+            v4.forEach(function(p) {
+              ctx3d.fillStyle = "#fde047";
+              ctx3d.beginPath(); ctx3d.arc(p.sx, p.sy, 3.2, 0, Math.PI * 2); ctx3d.fill();
+            });
+          }
+
+          pts.forEach(function(pt) {
+            var p = proj3d(pt.x, pt.y, pt.z, W, H);
+            ctx3d.fillStyle = pt.col;
+            ctx3d.shadowColor = pt.col;
+            ctx3d.shadowBlur = 10;
+            ctx3d.beginPath();
+            ctx3d.arc(p.sx, p.sy, Math.max(1.2, pt.r * p.scale), 0, Math.PI * 2);
+            ctx3d.fill();
+            ctx3d.shadowBlur = 0;
+          });
+        }
+        requestAnimationFrame(loop3d);
+      }
+      requestAnimationFrame(loop3d);
+
+      // --- D. INTERACTIVE GRAPHING CALCULATOR + AI SOLVER ---
+      var gCanvas = document.getElementById("proGraphCanvas");
+      var gCtx = gCanvas ? gCanvas.getContext("2d") : null;
+      var gRange = 10;
+      var gFn = null;
+
+      function compileMathExpr(raw) {
+        var clean = String(raw || "sin(x)").toLowerCase()
+          .replace(/\^/g, "**")
+          .replace(/\b(sin|cos|tan|abs|sqrt|log|exp|floor|ceil)\b/g, "Math.$1")
+          .replace(/\bpi\b/g, "Math.PI");
+        return Function("x", '"use strict"; return (' + clean + ');');
+      }
+
+      window.proGraphPreset = function(e) {
+        var inp = document.getElementById("proGraphExpr");
+        if (inp) inp.value = e;
+        window.proGraphPlot();
+      };
+      window.proGraphZoom = function(factor) {
+        gRange = Math.min(40, Math.max(2, gRange * factor));
+        window.proGraphPlot();
+      };
+      window.proGraphPlot = function(traceX) {
+        if (!gCtx || !gCanvas) return;
+        var inp = document.getElementById("proGraphExpr");
+        var expr = inp ? inp.value : "sin(x)*3";
+        try { gFn = compileMathExpr(expr); } catch (e) { gFn = null; return; }
+        var W = gCanvas.width, H = gCanvas.height;
+        gCtx.fillStyle = "#020617";
+        gCtx.fillRect(0, 0, W, H);
+
+        // Grid
+        gCtx.strokeStyle = "rgba(148,163,184,0.14)";
+        gCtx.lineWidth = 1;
+        for (var gx = -Math.ceil(gRange); gx <= Math.ceil(gRange); gx++) {
+          var sx = W / 2 + (gx / gRange) * (W / 2);
+          gCtx.beginPath(); gCtx.moveTo(sx, 0); gCtx.lineTo(sx, H); gCtx.stroke();
+        }
+        var yRange = gRange * (H / W);
+        for (var gy = -Math.ceil(yRange); gy <= Math.ceil(yRange); gy++) {
+          var sy = H / 2 - (gy / yRange) * (H / 2);
+          gCtx.beginPath(); gCtx.moveTo(0, sy); gCtx.lineTo(W, sy); gCtx.stroke();
+        }
+        // Axes
+        gCtx.strokeStyle = "rgba(148,163,184,0.55)";
+        gCtx.lineWidth = 1.6;
+        gCtx.beginPath(); gCtx.moveTo(0, H / 2); gCtx.lineTo(W, H / 2); gCtx.stroke();
+        gCtx.beginPath(); gCtx.moveTo(W / 2, 0); gCtx.lineTo(W / 2, H); gCtx.stroke();
+
+        // Neon Curve
+        gCtx.strokeStyle = "#38bdf8";
+        gCtx.shadowColor = "#38bdf8";
+        gCtx.shadowBlur = 10;
+        gCtx.lineWidth = 2.6;
+        gCtx.beginPath();
+        var started = false;
+        for (var px = 0; px <= W; px += 2) {
+          var x = ((px - W / 2) / (W / 2)) * gRange;
+          var y = NaN;
+          try { y = gFn(x); } catch (e) {}
+          if (typeof y === "number" && isFinite(y) && Math.abs(y) < yRange * 4) {
+            var py = H / 2 - (y / yRange) * (H / 2);
+            if (!started) { gCtx.moveTo(px, py); started = true; } else { gCtx.lineTo(px, py); }
+          } else {
+            started = false;
+          }
+        }
+        gCtx.stroke();
+        gCtx.shadowBlur = 0;
+
+        if (typeof traceX === "number" && gFn) {
+          var ty = gFn(traceX);
+          if (typeof ty === "number" && isFinite(ty)) {
+            var txPx = W / 2 + (traceX / gRange) * (W / 2);
+            var tyPx = H / 2 - (ty / yRange) * (H / 2);
+            gCtx.fillStyle = "#fde047";
+            gCtx.beginPath(); gCtx.arc(txPx, tyPx, 5.5, 0, Math.PI * 2); gCtx.fill();
+            var lbl = document.getElementById("proGraphCoord");
+            if (lbl) lbl.textContent = "Trace: x = " + traceX.toFixed(2) + " , y = " + ty.toFixed(2);
+          }
+        }
+      };
+
+      if (gCanvas) {
+        gCanvas.addEventListener("pointermove", function(e) {
+          var r = gCanvas.getBoundingClientRect();
+          var xNorm = ((e.clientX - r.left) / r.width) * 2 - 1;
+          window.proGraphPlot(xNorm * gRange);
+        });
+      }
+      window.proGraphPlot();
+
+      window.proGraphAiSolve = function() {
+        var inp = document.getElementById("proGraphExpr");
+        var out = document.getElementById("proGraphAiOut");
+        if (!inp || !out) return;
+        out.classList.remove("hidden");
+        out.textContent = "✨ Generative Model is solving y = " + inp.value + "...";
+        window.jarvisProCallAI("Analyze the math function y = " + inp.value + ". Give: 1) Shape of the graph, 2) Key intercepts/roots, 3) One real-world use in simple student-friendly bullets.", { maxTokens: 400 })
+          .then(function(res) {
+            out.textContent = (res.live && res.text) ? res.text : "Graph plotted! Connect to internet for step-by-step AI equation analysis.";
+          });
+      };
+
+      // --- E. NEON BEAT & SYNTH STUDIO (16-STEP WEB AUDIO SEQUENCER) ---
+      var synthRows = [
+        { name: "🥁 Kick", cls: "row-kick" },
+        { name: "👏 Snare", cls: "row-snare" },
+        { name: "✨ HiHat", cls: "row-hat" },
+        { name: "🎹 Synth", cls: "row-synth" }
+      ];
+      var synthGrid = [
+        [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0],
+        [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+        [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
+        [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,1,0,0]
+      ];
+      var synthScale = [523.25, 587.33, 659.25, 783.99, 880.0, 659.25, 783.99, 1046.5];
+      var synthPlaying = false, synthStep = 0, synthTimer = null, synthAc = null;
+
+      function renderSynthGrid() {
+        var box = document.getElementById("proSynthGrid");
+        if (!box) return;
+        box.innerHTML = "";
+        synthRows.forEach(function(row, r) {
+          var line = document.createElement("div");
+          line.className = "grid items-center gap-1";
+          line.style.gridTemplateColumns = "68px repeat(16, minmax(18px, 1fr))";
+          var lbl = document.createElement("div");
+          lbl.className = "text-[11px] font-bold text-slate-300";
+          lbl.textContent = row.name;
+          line.appendChild(lbl);
+          for (var c = 0; c < 16; c++) {
+            (function(rr, cc) {
+              var pad = document.createElement("button");
+              pad.type = "button";
+              pad.id = "v27Pad-" + rr + "-" + cc;
+              pad.className = "v27-seq-pad " + row.cls + (synthGrid[rr][cc] ? " on" : "");
+              pad.onclick = function() {
+                synthGrid[rr][cc] = synthGrid[rr][cc] ? 0 : 1;
+                pad.classList.toggle("on", !!synthGrid[rr][cc]);
+              };
+              line.appendChild(pad);
+            })(r, c);
+          }
+          box.appendChild(line);
+        });
+      }
+
+      function triggerVoice(row, step) {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!synthAc) synthAc = new AC();
+          var now = synthAc.currentTime;
+          var osc = synthAc.createOscillator();
+          var g = synthAc.createGain();
+          if (row === 0) {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+            g.gain.setValueAtTime(0.42, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          } else if (row === 1) {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(90, now + 0.09);
+            g.gain.setValueAtTime(0.24, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          } else if (row === 2) {
+            osc.type = "square";
+            osc.frequency.setValueAtTime(4200, now);
+            g.gain.setValueAtTime(0.06, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          } else {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(synthScale[step % synthScale.length], now);
+            g.gain.setValueAtTime(0.11, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          }
+          osc.connect(g); g.connect(synthAc.destination);
+          osc.start(now); osc.stop(now + 0.2);
+        } catch (e) {}
+      }
+
+      function tickSynth() {
+        for (var r = 0; r < 4; r++) {
+          for (var c = 0; c < 16; c++) {
+            var p = document.getElementById("v27Pad-" + r + "-" + c);
+            if (p) p.classList.toggle("playing", c === synthStep);
+          }
+          if (synthGrid[r][synthStep]) triggerVoice(r, synthStep);
+        }
+        synthStep = (synthStep + 1) % 16;
+      }
+
+      window.proSynthUpdateBpm = function() {
+        var el = document.getElementById("proSynthBpm");
+        var lbl = document.getElementById("proSynthBpmVal");
+        if (el && lbl) lbl.textContent = el.value;
+        if (synthPlaying) {
+          clearInterval(synthTimer);
+          var ms = Math.round(60000 / (Number(el ? el.value : 122) * 4));
+          synthTimer = setInterval(tickSynth, ms);
+        }
+      };
+
+      window.proSynthTogglePlay = function() {
+        var btn = document.getElementById("proSynthPlayBtn");
+        if (synthPlaying) {
+          synthPlaying = false;
+          clearInterval(synthTimer);
+          if (btn) btn.textContent = "▶ Play";
+        } else {
+          synthPlaying = true;
+          synthStep = 0;
+          var bpm = Number((document.getElementById("proSynthBpm") || {}).value || 122);
+          tickSynth();
+          synthTimer = setInterval(tickSynth, Math.round(60000 / (bpm * 4)));
+          if (btn) btn.textContent = "⏹ Stop";
+        }
+      };
+
+      window.proSynthClear = function() {
+        synthGrid = synthGrid.map(function() { return [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; });
+        renderSynthGrid();
+      };
+
+      window.proSynthPreset = function(kind) {
+        if (kind === "jingle") {
+          synthGrid = [
+            [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+            [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0],
+            [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+            [1,0,1,0, 1,0,0,0, 1,0,1,0, 1,0,1,1]
+          ];
+        } else {
+          synthGrid = [
+            [1,0,0,0, 1,0,0,0, 1,0,0,1, 0,0,1,0],
+            [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+            [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,1],
+            [1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,1]
+          ];
+        }
+        renderSynthGrid();
+      };
+
+      window.proSynthAiCompose = function() {
+        window.jarvisProCallAI("Generate a cool 16-step electronic beat pattern as raw JSON: a 4x16 array of 0s and 1s (rows: kick, snare, hihat, synth).", {
+          system: "Return ONLY a valid JSON 4x16 array of 0 and 1 integers.",
+          maxTokens: 300
+        }).then(function(res) {
+          var arr = null;
+          if (res.live && res.text) {
+            try {
+              var s = res.text.indexOf("["), e = res.text.lastIndexOf("]");
+              if (s !== -1 && e > s) arr = JSON.parse(res.text.slice(s, e + 1));
+            } catch (err) {}
+          }
+          if (Array.isArray(arr) && arr.length === 4 && arr[0].length === 16) {
+            synthGrid = arr;
+          } else {
+            synthGrid = synthGrid.map(function(_, r) {
+              return Array.from({ length: 16 }, function(__, c) { return (Math.random() < (r === 2 ? 0.6 : 0.35)) ? 1 : 0; });
+            });
+          }
+          renderSynthGrid();
+          if (!synthPlaying) window.proSynthTogglePlay();
+        });
+      };
+
+      renderSynthGrid();
+
+      // Add all 3 new v27 engines to iOS App Switcher
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "🧊", name: "3D Hologram Lab", sub: "3D Tree, DNA, 4D", run: function() { window.openProAiSuite("3d"); } },
+          { icon: "📈", name: "Graph Lab + AI", sub: "Interactive Plotter", run: function() { window.openProAiSuite("graph"); } },
+          { icon: "🎹", name: "Neon Beat Studio", sub: "16-Step AI Synth", run: function() { window.openProAiSuite("synth"); } }
         );
       }
     })();

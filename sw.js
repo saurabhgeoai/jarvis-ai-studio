@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jarvis-ai-pwa-v26';
+const CACHE_NAME = 'jarvis-ai-pwa-v27';
 const CORE_ASSETS = ['./', './index.html', './logo.png', './manifest.json'];
 
 self.addEventListener('install', (event) => {
