@@ -2473,7 +2473,7 @@
     // =================================================================
     // REAL GOOGLE GEMINI GENERATIVE AI + LIVE TOKEN STREAMER (v17)
     // =================================================================
-    var GEMINI_FREE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
+    var GEMINI_FREE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
     var geminiChatHistory = [];
     var geminiCloudReady = false;
 
@@ -2609,35 +2609,44 @@
             return tryNextModel();
           });
         }
-        return tryNextModel();
-      }
-
-      // Path 2: Cloudflare Pages secure /api/gemini proxy (if site owner configured GEMINI_API_KEY)
-      if (typeof fetch === "function" && location && location.protocol !== "file:") {
-        return fetch("/api/gemini", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            prompt: msg,
-            history: geminiChatHistory.slice(-8),
-            temperature: aiTemperature,
-            user: userName,
-            persona: activeAiPersona,
-            imageBase64: imageBase64 || ""
-          })
-        }).then(function(r) {
-          return r.ok ? r.json() : null;
-        }).then(function(data) {
-          if (data && data.text) {
-            geminiCloudReady = true;
-            window.updateGeminiStatusBadge();
-            return { live: true, text: data.text, model: data.model || "gemini-3.5-flash-lite", tokens: data.tokens || 0, source: "Cloudflare Edge" };
-          }
-          return { live: false };
-        }).catch(function() {
-          return { live: false };
+        return tryNextModel().then(function(res1) {
+          if (res1 && res1.live) return res1;
+          return callCloudProxy();
         });
       }
+
+      function callCloudProxy() {
+        if (typeof fetch === "function" && location && location.protocol !== "file:") {
+          return fetch("/api/gemini", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              prompt: msg,
+              history: geminiChatHistory.slice(-8),
+              temperature: aiTemperature,
+              user: userName,
+              persona: activeAiPersona,
+              imageBase64: imageBase64 || ""
+            })
+          }).then(function(r) {
+            return r.json().catch(function() { return {}; }).then(function(data) { return { ok: r.ok, status: r.status, data: data }; });
+          }).then(function(res) {
+            if (res.ok && res.data && res.data.text) {
+              geminiCloudReady = true;
+              window.updateGeminiStatusBadge();
+              return { live: true, text: res.data.text, model: res.data.model || "gemini-3.5-flash-lite", tokens: res.data.tokens || 0, source: "Cloudflare Edge" };
+            }
+            var errMsg = (res.data && res.data.error) ? String(res.data.error) : ("HTTP " + res.status);
+            window._jarvisLastApiError = errMsg;
+            return { live: false, error: errMsg };
+          }).catch(function(e) {
+            window._jarvisLastApiError = String(e && e.message ? e.message : e);
+            return { live: false, error: window._jarvisLastApiError };
+          });
+        }
+        return Promise.resolve({ live: false });
+      }
+      return callCloudProxy();
 
       return Promise.resolve({ live: false });
     };
@@ -7339,7 +7348,7 @@ print(calc_area(8, 5))</pre>
   <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
   <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('python')"
     class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
-    <span>⚡</span><span>Pro AI v27</span>
+    <span>⚡</span><span>Pro AI v29</span>
   </button>
 
   <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
@@ -7349,7 +7358,7 @@ print(calc_area(8, 5))</pre>
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-lg shadow-lg shrink-0">🧠</div>
           <div class="min-w-0">
-            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v27 🎄</span></div>
+            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v29 🎄</span></div>
             <div class="text-[11px] text-slate-400 truncate">Powered by ✨ Generative Model • Real Python • Live Sandbox • Agent</div>
           </div>
         </div>
@@ -7797,7 +7806,7 @@ print("Sum:", sum(fib(10)))</textarea>
         var personalKey = "";
         try { personalKey = (typeof getPersonalGeminiKey === "function") ? getPersonalGeminiKey() : ""; } catch (e) {}
 
-        var models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
+        var models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
 
         if (personalKey && typeof fetch === "function") {
           var contents = hist.map(function(h) { return { role: h.role, parts: [{ text: h.text }] }; });
@@ -8626,8 +8635,8 @@ print("Sum:", sum(fib(10)))</textarea>
         var proBtn = document.getElementById("proAiQuickLaunchBtn");
         if (proBtn) {
           proBtn.innerHTML = xmasActive
-            ? '<span>🎄</span><span>Pro AI v27</span>'
-            : '<span>⚡</span><span>Pro AI v27</span>';
+            ? '<span>🎄</span><span>Pro AI v29</span>'
+            : '<span>⚡</span><span>Pro AI v29</span>';
         }
         if (xmasActive) {
           buildLights();
@@ -9776,6 +9785,202 @@ print("Sum:", sum(fib(10)))</textarea>
           { icon: "🎹", name: "Neon Beat Studio", sub: "16-Step AI Synth", run: function() { window.openProAiSuite("synth"); } }
         );
       }
+    })();
+  </script>
+
+
+  <!-- === v29 GLOBAL LIVE RECOVERY / STATUS BANNER (CONTROLLED BY SYS ADMIN VIA GENERATIVE MODEL) === -->
+  <div id="jarvisLiveStatusBanner" class="hidden fixed top-9 left-1/2 -translate-x-1/2 z-[95] max-w-[92vw] px-4 py-1.5 rounded-full text-xs font-extrabold shadow-xl backdrop-blur-md border flex items-center gap-2">
+    <span id="jarvisLiveBannerText">✅ All Systems Operational</span>
+    <button type="button" onclick="this.parentElement.classList.add('hidden')" class="ml-1 opacity-75 hover:opacity-100">✕</button>
+  </div>
+
+  <script>
+    (function() {
+      // === v29 SYS ADMIN GENERATIVE MODEL LIVE CONTROL + REAL-TIME VISITOR ANALYTICS ===
+      var RTDB = "https://jarvis-ai-official-1a49e-default-rtdb.asia-southeast1.firebasedatabase.app";
+      window._jarvisAnalytics = { totalVisits: 0, directVisits: 0, referralVisits: 0, todayVisits: 0, todayDate: "" };
+      window._jarvisSiteConfig = { bannerText: "", bannerType: "ok", customTitle: "" };
+
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      // 1. Track real visitor & direct traffic in Firebase RTDB (once per browser session)
+      function trackVisitAndLoadStats() {
+        if (typeof fetch !== "function") return;
+        var isDirect = !document.referrer || document.referrer.indexOf(location.hostname) !== -1;
+        var alreadyCounted = false;
+        try { alreadyCounted = !!window.sessionStorage.getItem("jarvis_visit_logged_v29"); } catch (e) {}
+
+        fetch(RTDB + "/jarvis_analytics.json")
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(data) {
+            var stats = (data && typeof data === "object") ? data : {};
+            var tDate = todayStr();
+            stats.totalVisits = Number(stats.totalVisits) || 0;
+            stats.directVisits = Number(stats.directVisits) || 0;
+            stats.referralVisits = Number(stats.referralVisits) || 0;
+            stats.todayVisits = (stats.todayDate === tDate) ? (Number(stats.todayVisits) || 0) : 0;
+            stats.todayDate = tDate;
+
+            if (!alreadyCounted) {
+              stats.totalVisits += 1;
+              stats.todayVisits += 1;
+              if (isDirect) stats.directVisits += 1; else stats.referralVisits += 1;
+              stats.lastVisitAt = new Date().toISOString();
+              try { window.sessionStorage.setItem("jarvis_visit_logged_v29", "1"); } catch (e) {}
+              fetch(RTDB + "/jarvis_analytics.json", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(stats)
+              }).catch(function() {});
+            }
+            window._jarvisAnalytics = stats;
+          }).catch(function() {});
+      }
+
+      // 2. Render global live recovery/status banner from Firebase RTDB
+      window.applyJarvisSiteConfig = function(cfg) {
+        if (!cfg || typeof cfg !== "object") return;
+        window._jarvisSiteConfig = cfg;
+        var el = document.getElementById("jarvisLiveStatusBanner");
+        var txt = document.getElementById("jarvisLiveBannerText");
+        if (el && txt) {
+          if (cfg.bannerText && String(cfg.bannerText).trim()) {
+            txt.textContent = String(cfg.bannerText).trim();
+            el.classList.remove("hidden", "bg-emerald-950/90", "border-emerald-400/60", "text-emerald-200", "bg-amber-950/90", "border-amber-400/60", "text-amber-200", "bg-rose-950/90", "border-rose-400/60", "text-rose-200");
+            if (cfg.bannerType === "warn") {
+              el.classList.add("bg-amber-950/90", "border-amber-400/60", "text-amber-200");
+            } else if (cfg.bannerType === "alert") {
+              el.classList.add("bg-rose-950/90", "border-rose-400/60", "text-rose-200");
+            } else {
+              el.classList.add("bg-emerald-950/90", "border-emerald-400/60", "text-emerald-200");
+            }
+          } else {
+            el.classList.add("hidden");
+          }
+        }
+      };
+
+      function loadSiteConfig() {
+        if (typeof fetch !== "function") return;
+        fetch(RTDB + "/jarvis_site_config.json")
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(cfg) { if (cfg) window.applyJarvisSiteConfig(cfg); })
+          .catch(function() {});
+      }
+
+      function saveSiteConfig(patch) {
+        var next = Object.assign({}, window._jarvisSiteConfig || {}, patch, { updatedAt: new Date().toISOString() });
+        window.applyJarvisSiteConfig(next);
+        if (typeof fetch === "function") {
+          fetch(RTDB + "/jarvis_site_config.json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(next)
+          }).catch(function() {});
+        }
+      }
+
+      // 3. Execute [[ACTION:{...}]] emitted by Generative Model ONLY when currentRole === "System Admin"
+      function executeAdminAiAction(act) {
+        if (typeof currentRole === "undefined" || currentRole !== "System Admin") return null;
+        if (!act || !act.action) return null;
+        var a = String(act.action).toLowerCase();
+        if (a === "set_banner") {
+          var t = String(act.text || "✅ Recovery Complete — All Systems Operational").slice(0, 140);
+          var tp = act.type === "warn" || act.type === "alert" ? act.type : "ok";
+          saveSiteConfig({ bannerText: t, bannerType: tp });
+          return "✅ Live site banner updated for all visitors: \"" + t + "\"";
+        }
+        if (a === "clear_banner") {
+          saveSiteConfig({ bannerText: "" });
+          return "✅ Global site banner cleared for all visitors.";
+        }
+        if (a === "set_theme") {
+          if (typeof act.christmas === "boolean") {
+            var isOn = document.body.classList.contains("xmas-theme-active");
+            if (isOn !== act.christmas && window.xmasToggleTheme) window.xmasToggleTheme();
+          }
+          if (act.blizzard && window.xmasToggleBlizzard) window.xmasToggleBlizzard();
+          return "✅ Live theme updated.";
+        }
+        if (a === "summon_santa") {
+          if (window.xmasSummonSanta) window.xmasSummonSanta();
+          return "🎅 Santa Sleigh launched across the sky!";
+        }
+        if (a === "open_tool" && act.tool) {
+          if (window.openProAiSuite) window.openProAiSuite(String(act.tool));
+          return "⚡ Opened Pro AI tool: " + String(act.tool);
+        }
+        if (a === "update_user_xp" && act.user && typeof act.xp !== "undefined") {
+          if (window.tryExecuteSysAdminChatCommand) {
+            window.tryExecuteSysAdminChatCommand("Set " + act.user + " XP to " + Number(act.xp));
+          }
+          return "🏆 Updated " + act.user + "'s XP to " + Number(act.xp);
+        }
+        return null;
+      }
+
+      // 4. Wrap window.requestRealGeminiReply so System Admin gets LIVE telemetry + real action execution via Generative Model ONLY!
+      if (typeof window.requestRealGeminiReply === "function") {
+        var origRealGemini = window.requestRealGeminiReply;
+        window.requestRealGeminiReply = function(msg, imageBase64) {
+          var isSysAdmin = (typeof currentRole !== "undefined" && currentRole === "System Admin");
+          if (!isSysAdmin) {
+            return origRealGemini(msg, imageBase64);
+          }
+
+          // Refresh live stats before calling Generative Model
+          var st = window._jarvisAnalytics || {};
+          var cfg = window._jarvisSiteConfig || {};
+          var telemetryPrompt =
+            "[SYS_ADMIN_LIVE_CONTEXT]\n" +
+            "Role: System Admin (" + (typeof currentUser !== "undefined" ? currentUser : "Shashwat") + ")\n" +
+            "Site Health: Cloudflare Edge Online, Firebase RTDB Connected, PWA v29 Active\n" +
+            "Live Analytics: Total Visits=" + (st.totalVisits || 0) +
+            ", Direct Visits=" + (st.directVisits || 0) +
+            ", Referral Visits=" + (st.referralVisits || 0) +
+            ", Today Visits=" + (st.todayVisits || 0) + "\n" +
+            "Active Global Banner: " + (cfg.bannerText ? ('"' + cfg.bannerText + '"') : "None") + "\n" +
+            "Christmas Theme: " + (document.body.classList.contains("xmas-theme-active") ? "ON" : "OFF") + "\n" +
+            "You HAVE direct live control over Jarvis AI Studio for this System Admin! " +
+            "Whenever the System Admin asks to show/set a recovery or status banner, clear banner, toggle Christmas/blizzard theme, summon Santa, open a tool (python/builder/3d/graph/synth/battle/mindmap/physics/podcast/study/voice/agent/memory), or update a user's XP, include one or more action tags at the end of your reply in this exact format:\n" +
+            "[[ACTION:{\"action\":\"set_banner\",\"text\":\"✅ All Systems Operational\",\"type\":\"ok\"}]]\n" +
+            "[[ACTION:{\"action\":\"clear_banner\"}]]\n" +
+            "[[ACTION:{\"action\":\"set_theme\",\"christmas\":true,\"blizzard\":false}]]\n" +
+            "[[ACTION:{\"action\":\"summon_santa\"}]]\n" +
+            "[[ACTION:{\"action\":\"open_tool\",\"tool\":\"3d\"}]]\n" +
+            "[[ACTION:{\"action\":\"update_user_xp\",\"user\":\"Satvik\",\"xp\":15000}]]\n" +
+            "Answer concisely using the real live numbers above (never say you lack access to analytics or live controls).\n" +
+            "[/SYS_ADMIN_LIVE_CONTEXT]\n\nUser request: " + msg;
+
+          return origRealGemini(telemetryPrompt, imageBase64).then(function(res) {
+            if (res && res.live && res.text) {
+              var executedNotes = [];
+              var cleaned = res.text.replace(/\[\[ACTION:(\{[\s\S]*?\})\]\]/g, function(_, jsonStr) {
+                try {
+                  var actObj = JSON.parse(jsonStr);
+                  var note = executeAdminAiAction(actObj);
+                  if (note) executedNotes.push(note);
+                } catch (e) {}
+                return "";
+              }).trim();
+              if (executedNotes.length) {
+                cleaned += "\n\n" + executedNotes.join("\n");
+              }
+              res.text = cleaned;
+            }
+            return res;
+          });
+        };
+      }
+
+      // Boot live visitor analytics & global banner sync
+      trackVisitAndLoadStats();
+      loadSiteConfig();
     })();
   </script>
 

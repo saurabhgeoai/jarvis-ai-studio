@@ -1,5 +1,11 @@
-// Cloudflare Pages _worker.js — Secure Free-Tier Generative Model Proxy (Text + Personas + Vision + Pro AI Suite v24)
-const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
+// Cloudflare Pages _worker.js — Secure Free-Tier Generative Model Proxy (v28 Multi-Model Auto-Fallback + Diagnostics)
+const MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.1-flash-lite",
+  "gemini-2.5-flash-lite"
+];
 
 const PERSONA_PROMPTS = {
   pro: "You are Jarvis AI, a friendly, smart, and encouraging AI assistant built inside Jarvis AI Studio by Shashwat (Pacific World School). Give clear, accurate, concise answers (under 140 words unless asked for more).",
@@ -43,12 +49,37 @@ export default {
 
     if (url.pathname === "/api/gemini") {
       if (request.method === "GET") {
-        return jsonResp({ configured: !!(env && env.GEMINI_API_KEY) });
+        const hasKey = !!(env && env.GEMINI_API_KEY && String(env.GEMINI_API_KEY).trim());
+        if (url.searchParams.get("test") === "1" && hasKey) {
+          const testPayload = {
+            contents: [{ role: "user", parts: [{ text: "Reply with OK" }] }],
+            generationConfig: { maxOutputTokens: 16 }
+          };
+          const tried = [];
+          for (const model of MODELS) {
+            try {
+              const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "x-goog-api-key": String(env.GEMINI_API_KEY).trim() },
+                body: JSON.stringify(testPayload)
+              });
+              const d = await r.json().catch(() => ({}));
+              if (r.ok && d && d.candidates && d.candidates[0]) {
+                return jsonResp({ configured: true, live: true, workingModel: model });
+              }
+              tried.push({ model, status: r.status, error: (d && d.error && d.error.message) || `HTTP ${r.status}` });
+            } catch (e) {
+              tried.push({ model, error: String(e && e.message ? e.message : e) });
+            }
+          }
+          return jsonResp({ configured: true, live: false, tried }, 502);
+        }
+        return jsonResp({ configured: hasKey });
       }
       if (request.method !== "POST") {
         return jsonResp({ error: "Method not allowed" }, 405);
       }
-      if (!env || !env.GEMINI_API_KEY) {
+      if (!env || !env.GEMINI_API_KEY || !String(env.GEMINI_API_KEY).trim()) {
         return jsonResp({ error: "GEMINI_API_KEY not configured on Cloudflare Pages" }, 503);
       }
 
@@ -97,6 +128,7 @@ export default {
         }
       };
 
+      const apiKey = String(env.GEMINI_API_KEY).trim();
       let lastErr = "Generative Model request failed";
       for (const model of MODELS) {
         try {
@@ -104,11 +136,11 @@ export default {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "x-goog-api-key": env.GEMINI_API_KEY
+              "x-goog-api-key": apiKey
             },
             body: JSON.stringify(payload)
           });
-          const data = await r.json();
+          const data = await r.json().catch(() => ({}));
           if (r.ok && data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) {
             const text = data.candidates[0].content.parts.map((p) => p.text || "").join("").trim();
             if (text) {
