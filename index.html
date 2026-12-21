@@ -7346,9 +7346,9 @@ print(calc_area(8, 5))</pre>
   <script>window.initJarvisApp(); window.initNeuralBackground(); window.updateXpHud(); window.initV7Interactions(); window.updateIosStatusClock(); setInterval(window.updateIosStatusClock, 1000); window.initIosBatteryStatus(); window.restoreSavedSessionOnBoot(); window.probeGeminiCloudProxy(); window.setIosWallpaper(getStore('jarvis_ios_wallpaper_v1', 'midnight')); window.updateIosWidgets(); window.updateActivityRings(); window.setIosBrightness(getStore('jarvis_ios_brightness_v1', 100)); window.setIosTextScale(getStore('jarvis_ios_textscale_v1', 100)); window.runAppOpenIntro();</script>
 
   <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
-  <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('python')"
+  <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('world3d')"
     class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
-    <span>⚡</span><span>Pro AI v29</span>
+    <span>⚡</span><span>3D World v30</span>
   </button>
 
   <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
@@ -7358,7 +7358,7 @@ print(calc_area(8, 5))</pre>
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-lg shadow-lg shrink-0">🧠</div>
           <div class="min-w-0">
-            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v29 🎄</span></div>
+            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v30 🌌</span></div>
             <div class="text-[11px] text-slate-400 truncate">Powered by ✨ Generative Model • Real Python • Live Sandbox • Agent</div>
           </div>
         </div>
@@ -7367,6 +7367,7 @@ print(calc_area(8, 5))</pre>
 
       <!-- Tab Bar -->
       <div class="px-3 py-2 border-b border-slate-800/80 flex gap-1.5 overflow-x-auto bg-slate-950/50 shrink-0">
+        <button id="proTabBtn-world3d" type="button" onclick="window.switchProAiTab('world3d')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-cyan-400/60 text-cyan-200">🌌 3D World</button>
         <button id="proTabBtn-python" type="button" onclick="window.switchProAiTab('python')" class="pro-tab-btn active px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🐍 Python 3</button>
         <button id="proTabBtn-builder" type="button" onclick="window.switchProAiTab('builder')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚡ Web Builder</button>
         <button id="proTabBtn-study" type="button" onclick="window.switchProAiTab('study')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📚 Study Scanner</button>
@@ -7384,6 +7385,53 @@ print(calc_area(8, 5))</pre>
 
       <!-- Body Panels -->
       <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4">
+
+        <!-- 0. 3D INTERACTIVE JARVIS WORLD (WEBGL THREE.JS COMMAND ROOM) -->
+        <section id="proPanel-world3d" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">🌌 3D Interactive Jarvis World (WebGL)</h3>
+              <p class="text-[11px] text-slate-400">Drag to orbit 360° • Tap glowing 3D portals to warp • Talk directly to the 3D Jarvis Core!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.v30WorldSetCam('orbit')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">🎥 Orbit</button>
+              <button type="button" onclick="window.v30WorldSetCam('drone')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-emerald-200 border border-slate-700">🛸 Auto-Fly</button>
+              <button type="button" onclick="window.v30WorldZoom(-2.2)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-white border border-slate-700">➕</button>
+              <button type="button" onclick="window.v30WorldZoom(2.2)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-white border border-slate-700">➖</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border border-cyan-400/45 bg-slate-950 shadow-[0_0_32px_rgba(14,165,233,0.28)]">
+            <div id="v30WorldViewport" class="w-full h-[360px] sm:h-[420px] touch-none cursor-grab"></div>
+
+            <!-- Floating 3D Hologram Status HUD -->
+            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
+              <div id="v30WorldHudStatus" class="px-2.5 py-1 rounded-full bg-slate-950/75 border border-cyan-400/40 text-[10px] font-mono text-cyan-200 backdrop-blur-md">🌌 Initializing WebGL 3D World...</div>
+              <div class="px-2.5 py-1 rounded-full bg-slate-950/75 border border-amber-400/40 text-[10px] font-mono text-amber-200 backdrop-blur-md">🎄 3D Core Online</div>
+            </div>
+
+            <!-- Floating Hologram AI Reply Overlay -->
+            <div id="v30WorldReplyCard" class="hidden absolute bottom-14 left-3 right-3 max-h-28 overflow-y-auto rounded-2xl bg-slate-950/85 border border-cyan-400/50 p-2.5 text-xs text-cyan-100 backdrop-blur-md shadow-xl"></div>
+
+            <!-- Bottom In-World Quick Warp & Talk Bar -->
+            <div class="absolute bottom-2 left-2 right-2 flex items-center gap-1.5">
+              <input id="v30WorldChatInput" type="text" placeholder="Talk to the 3D Jarvis Core..." onkeydown="if(event.key==='Enter')window.v30WorldAskCore()"
+                class="flex-1 rounded-xl bg-slate-950/85 border border-cyan-400/40 px-3 py-1.5 text-xs text-white backdrop-blur-md focus:outline-none focus:border-cyan-300" />
+              <button type="button" onclick="window.v30WorldVoiceTalk()" title="Speak to 3D Core" class="px-2.5 py-1.5 rounded-xl bg-indigo-600/90 text-white text-xs font-bold">🎙️</button>
+              <button type="button" onclick="window.v30WorldAskCore()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-extrabold">Send</button>
+            </div>
+          </div>
+
+          <!-- Quick Portal Warp Chips -->
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span class="text-slate-400 self-center mr-1">Portals:</span>
+            <button type="button" onclick="window.switchProAiTab('python')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-emerald-500/35 text-emerald-200">🐍 Python 3</button>
+            <button type="button" onclick="window.switchProAiTab('builder')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-cyan-500/35 text-cyan-200">⚡ Web Builder</button>
+            <button type="button" onclick="window.switchProAiTab('physics')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-amber-500/35 text-amber-200">🪐 Physics Lab</button>
+            <button type="button" onclick="window.switchProAiTab('battle')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-rose-500/35 text-rose-200">⚔️ Quiz Battle</button>
+            <button type="button" onclick="window.switchProAiTab('synth')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-purple-500/35 text-purple-200">🎹 Beat Studio</button>
+          </div>
+        </section>
 
         <!-- 1. REAL PYTHON 3 RUNNER + AI DEBUGGER -->
         <section id="proPanel-python" class="space-y-3">
@@ -7879,7 +7927,7 @@ print("Sum:", sum(fib(10)))</textarea>
       };
 
       window.switchProAiTab = function(tab) {
-        var tabs = ["python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
+        var tabs = ["world3d", "python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
         tabs.forEach(function(t) {
           var p = document.getElementById("proPanel-" + t);
           var b = document.getElementById("proTabBtn-" + t);
@@ -8635,8 +8683,8 @@ print("Sum:", sum(fib(10)))</textarea>
         var proBtn = document.getElementById("proAiQuickLaunchBtn");
         if (proBtn) {
           proBtn.innerHTML = xmasActive
-            ? '<span>🎄</span><span>Pro AI v29</span>'
-            : '<span>⚡</span><span>Pro AI v29</span>';
+            ? '<span>🎄</span><span>3D World v30</span>'
+            : '<span>⚡</span><span>3D World v30</span>';
         }
         if (xmasActive) {
           buildLights();
@@ -9981,6 +10029,288 @@ print("Sum:", sum(fib(10)))</textarea>
       // Boot live visitor analytics & global banner sync
       trackVisitAndLoadStats();
       loadSiteConfig();
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      // === v30 3D INTERACTIVE JARVIS WORLD (THREE.JS WEBGL COMMAND ROOM) ===
+      var threeReady = false;
+      var threeLoading = false;
+      var scene, camera, renderer, coreMesh, innerMesh, ring1, ring2, ring3, snowPoints, treeGroup;
+      var portalMeshes = [];
+      var camRadius = 11.5, camTheta = 0.4, camPhi = 1.18;
+      var camMode = "orbit";
+      var dragState = null;
+      var corePulse = 0;
+      var worldBooted = false;
+
+      function ensureThree(cb) {
+        if (window.THREE) { threeReady = true; cb(); return; }
+        if (threeLoading) {
+          var iv = setInterval(function() { if (window.THREE) { clearInterval(iv); cb(); } }, 150);
+          return;
+        }
+        threeLoading = true;
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js";
+        s.onload = function() { threeReady = true; threeLoading = false; cb(); };
+        s.onerror = function() {
+          threeLoading = false;
+          var st = document.getElementById("v30WorldHudStatus");
+          if (st) st.textContent = "Offline: connect to internet to load WebGL 3D Engine";
+        };
+        document.head.appendChild(s);
+      }
+
+      function init3DWorld() {
+        if (worldBooted || !window.THREE) return;
+        var container = document.getElementById("v30WorldViewport");
+        if (!container) return;
+        worldBooted = true;
+
+        var THREE = window.THREE;
+        var W = container.clientWidth || 640;
+        var H = container.clientHeight || 380;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x030816);
+        scene.fog = new THREE.FogExp2(0x030816, 0.032);
+
+        camera = new THREE.PerspectiveCamera(58, W / H, 0.1, 120);
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(W, H);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.innerHTML = "";
+        container.appendChild(renderer.domElement);
+
+        // Lighting
+        scene.add(new THREE.AmbientLight(0x88ccff, 0.7));
+        var p1 = new THREE.PointLight(0x38bdf8, 2.4, 30); p1.position.set(0, 4, 0); scene.add(p1);
+        var p2 = new THREE.PointLight(0xf43f5e, 1.5, 25); p2.position.set(-7, 5, 6); scene.add(p2);
+        var p3 = new THREE.PointLight(0x10b981, 1.5, 25); p3.position.set(7, 4, -5); scene.add(p3);
+
+        // Glowing Cyber Grid Floor
+        var grid = new THREE.GridHelper(46, 36, 0x38bdf8, 0x1e293b);
+        grid.position.y = -2.2;
+        scene.add(grid);
+
+        // Central 3D Jarvis Hologram Core
+        var icoGeo = new THREE.IcosahedronGeometry(1.55, 1);
+        var icoMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.7, wireframe: true });
+        coreMesh = new THREE.Mesh(icoGeo, icoMat);
+        coreMesh.position.y = 1.2;
+        scene.add(coreMesh);
+
+        var innerGeo = new THREE.OctahedronGeometry(0.82, 0);
+        var innerMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, emissive: 0x38bdf8, emissiveIntensity: 1.3, roughness: 0.2, metalness: 0.8 });
+        innerMesh = new THREE.Mesh(innerGeo, innerMat);
+        innerMesh.position.y = 1.2;
+        scene.add(innerMesh);
+
+        var ringGeo = new THREE.TorusGeometry(2.35, 0.045, 12, 64);
+        ring1 = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        ring1.position.y = 1.2;
+        scene.add(ring1);
+
+        ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.035, 12, 64), new THREE.MeshBasicMaterial({ color: 0x818cf8 }));
+        ring2.position.y = 1.2;
+        scene.add(ring2);
+
+        ring3 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.025, 12, 64), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+        ring3.position.y = 1.2;
+        scene.add(ring3);
+
+        // 3D Glowing Christmas Tree inside the Command Room
+        treeGroup = new THREE.Group();
+        treeGroup.position.set(-5.8, -2.2, -3.5);
+        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.35, 1.1, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+        trunk.position.y = 0.55;
+        treeGroup.add(trunk);
+        for (var layer = 0; layer < 3; layer++) {
+          var cone = new THREE.Mesh(
+            new THREE.ConeGeometry(1.75 - layer * 0.42, 1.9, 10),
+            new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x065f46, emissiveIntensity: 0.45, flatShading: true })
+          );
+          cone.position.y = 1.7 + layer * 1.15;
+          treeGroup.add(cone);
+        }
+        var star = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+        star.position.y = 5.1;
+        treeGroup.add(star);
+        scene.add(treeGroup);
+
+        // 5 Interactive Floating 3D Portal Crystals (Raycasting Clickable!)
+        var portals = [
+          { tab: "python", color: 0x10b981, angle: 0.3 },
+          { tab: "builder", color: 0x38bdf8, angle: 1.55 },
+          { tab: "physics", color: 0xf59e0b, angle: 2.8 },
+          { tab: "battle", color: 0xf43f5e, angle: 4.05 },
+          { tab: "synth", color: 0xa855f7, angle: 5.3 }
+        ];
+        portalMeshes = [];
+        portals.forEach(function(p) {
+          var mesh = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.68, 0),
+            new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: 0.65, roughness: 0.25 })
+          );
+          mesh.position.set(Math.cos(p.angle) * 6.2, 0.7, Math.sin(p.angle) * 6.2);
+          mesh.userData = { tab: p.tab };
+          scene.add(mesh);
+          portalMeshes.push(mesh);
+        });
+
+        // 1,000 3D Snowflakes & Starfield
+        var count = 900;
+        var posArr = new Float32Array(count * 3);
+        for (var i = 0; i < count; i++) {
+          posArr[i * 3] = (Math.random() - 0.5) * 44;
+          posArr[i * 3 + 1] = Math.random() * 22 - 2;
+          posArr[i * 3 + 2] = (Math.random() - 0.5) * 44;
+        }
+        var snowGeo = new THREE.BufferGeometry();
+        snowGeo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
+        var snowMat = new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.16, transparent: true, opacity: 0.85 });
+        snowPoints = new THREE.Points(snowGeo, snowMat);
+        scene.add(snowPoints);
+
+        // Touch & Mouse 360 Orbit + Raycast Portal Tap
+        var raycaster = new THREE.Raycaster();
+        var pointerDownPos = null;
+        renderer.domElement.addEventListener("pointerdown", function(e) {
+          dragState = { x: e.clientX, y: e.clientY };
+          pointerDownPos = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointermove", function(e) {
+          if (!dragState) return;
+          camTheta -= (e.clientX - dragState.x) * 0.009;
+          camPhi = Math.min(1.48, Math.max(0.35, camPhi - (e.clientY - dragState.y) * 0.007));
+          dragState = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", function(e) {
+          if (pointerDownPos && Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) < 8) {
+            var rect = renderer.domElement.getBoundingClientRect();
+            var mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            var my = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera({ x: mx, y: my }, camera);
+            var hits = raycaster.intersectObjects(portalMeshes);
+            if (hits && hits.length && hits[0].object.userData.tab) {
+              window.switchProAiTab(hits[0].object.userData.tab);
+            }
+          }
+          dragState = null;
+          pointerDownPos = null;
+        });
+
+        var st = document.getElementById("v30WorldHudStatus");
+        if (st) st.textContent = "🌌 WebGL 3D Active • Drag to Orbit • Tap Portals";
+
+        var t = 0;
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+          var panel = document.getElementById("proPanel-world3d");
+          if (!panel || panel.classList.contains("hidden")) return;
+          t += 0.016;
+          if (camMode === "drone") camTheta += 0.006;
+
+          camera.position.x = Math.sin(camPhi) * Math.sin(camTheta) * camRadius;
+          camera.position.y = Math.cos(camPhi) * camRadius + 1.1;
+          camera.position.z = Math.sin(camPhi) * Math.cos(camTheta) * camRadius;
+          camera.lookAt(0, 1.0, 0);
+
+          var pulseScale = 1 + Math.sin(t * 3.5) * 0.04 + corePulse * 0.16;
+          corePulse *= 0.94;
+          coreMesh.rotation.y += 0.012;
+          coreMesh.rotation.x += 0.006;
+          coreMesh.scale.set(pulseScale, pulseScale, pulseScale);
+          innerMesh.rotation.y -= 0.025;
+          ring1.rotation.x = t * 0.7; ring1.rotation.y = t * 0.4;
+          ring2.rotation.y = -t * 0.6; ring2.rotation.z = t * 0.5;
+          ring3.rotation.x = -t * 0.4; ring3.rotation.z = -t * 0.35;
+          if (treeGroup) treeGroup.rotation.y += 0.005;
+
+          portalMeshes.forEach(function(pm, idx) {
+            pm.rotation.y += 0.02;
+            pm.position.y = 0.7 + Math.sin(t * 2 + idx) * 0.28;
+          });
+
+          var pos = snowPoints.geometry.attributes.position.array;
+          for (var j = 0; j < pos.length; j += 3) {
+            pos[j + 1] -= 0.032;
+            if (pos[j + 1] < -2.2) pos[j + 1] = 19;
+          }
+          snowPoints.geometry.attributes.position.needsUpdate = true;
+
+          renderer.render(scene, camera);
+        }
+        animate3D();
+      }
+
+      window.v30WorldSetCam = function(mode) { camMode = mode; };
+      window.v30WorldZoom = function(delta) { camRadius = Math.min(20, Math.max(5.5, camRadius + delta)); };
+
+      window.v30WorldAskCore = function(spokenText) {
+        var inp = document.getElementById("v30WorldChatInput");
+        var card = document.getElementById("v30WorldReplyCard");
+        var q = (typeof spokenText === "string" ? spokenText : (inp ? inp.value : "")).trim();
+        if (!q || !card) return;
+        if (inp && typeof spokenText !== "string") inp.value = "";
+        corePulse = 1.4;
+        if (innerMesh && innerMesh.material) innerMesh.material.emissive.setHex(0xfbbf24);
+        card.classList.remove("hidden");
+        card.textContent = "✨ 3D Jarvis Core is thinking...";
+
+        var fn = window.requestRealGeminiReply || window.jarvisProCallAI;
+        fn(q).then(function(res) {
+          var txt = (res && res.live && res.text) ? res.text : "3D Core active! Connect to internet for live ✨ Generative Model replies.";
+          corePulse = 1.8;
+          if (innerMesh && innerMesh.material) innerMesh.material.emissive.setHex(0x38bdf8);
+          card.textContent = "🤖 " + txt;
+          if (window.speechSynthesis) {
+            try {
+              window.speechSynthesis.cancel();
+              var u = new SpeechSynthesisUtterance(txt.replace(/[*#`]/g, "").slice(0, 260));
+              u.rate = 1.05;
+              window.speechSynthesis.speak(u);
+            } catch (e) {}
+          }
+        });
+      };
+
+      window.v30WorldVoiceTalk = function() {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var card = document.getElementById("v30WorldReplyCard");
+        if (!SR) {
+          if (card) { card.classList.remove("hidden"); card.textContent = "Voice input not supported in this browser — type below!"; }
+          return;
+        }
+        var rec = new SR();
+        rec.lang = "en-US";
+        if (card) { card.classList.remove("hidden"); card.textContent = "🎙️ Listening to you inside the 3D World..."; }
+        rec.onresult = function(ev) {
+          var heard = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          if (heard) window.v30WorldAskCore(heard);
+        };
+        try { rec.start(); } catch (e) {}
+      };
+
+      // Boot 3D World automatically whenever user switches to the 3D World tab
+      if (typeof window.switchProAiTab === "function") {
+        var origSwitch = window.switchProAiTab;
+        window.switchProAiTab = function(tab) {
+          origSwitch(tab);
+          if (tab === "world3d") {
+            ensureThree(function() { setTimeout(init3DWorld, 60); });
+          }
+        };
+      }
+
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "🌌", name: "3D Jarvis World", sub: "WebGL Command Room", run: function() { window.openProAiSuite("world3d"); } }
+        );
+      }
     })();
   </script>
 
