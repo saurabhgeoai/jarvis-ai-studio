@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jarvis-ai-pwa-v30';
+const CACHE_NAME = 'jarvis-ai-pwa-v32';
 const CORE_ASSETS = ['./', './index.html', './logo.png', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -25,7 +25,8 @@ self.addEventListener('fetch', (event) => {
     url.includes('/api/') ||
     url.includes('firebasedatabase.app') ||
     url.includes('challenges.cloudflare.com') ||
-    url.includes('cdn.jsdelivr.net')
+    url.includes('cdn.jsdelivr.net') ||
+    url.includes('api.qrserver.com')
   ) {
     return;
   }

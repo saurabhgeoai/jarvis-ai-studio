@@ -1159,6 +1159,34 @@
       will-change: transform;
     }
 
+  
+    /* === v31 OMEGA SPECIAL EDITION: WAKE-WORD HUD + IRON-MAN AR CAMERA SCANNER === */
+    @keyframes v31ScanLine {
+      0% { top: 8%; opacity: 0.25; }
+      50% { top: 88%; opacity: 0.9; }
+      100% { top: 8%; opacity: 0.25; }
+    }
+    .v31-ar-scanline {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #fde047, #38bdf8, transparent);
+      box-shadow: 0 0 14px #38bdf8;
+      animation: v31ScanLine 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes v31WakePulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.95); }
+    }
+    .v31-wake-on {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(14, 165, 233, 0.92)) !important;
+      border-color: #a7f3d0 !important;
+      color: #020617 !important;
+      animation: v31WakePulse 1.4s ease-in-out infinite;
+    }
+
   </style>
 
   <!-- CORE SCRIPT IN HEAD -->
@@ -7348,7 +7376,7 @@ print(calc_area(8, 5))</pre>
   <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
   <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('world3d')"
     class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
-    <span>⚡</span><span>3D World v30</span>
+    <span>⚡</span><span>Titanium v32</span>
   </button>
 
   <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
@@ -7358,7 +7386,7 @@ print(calc_area(8, 5))</pre>
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-lg shadow-lg shrink-0">🧠</div>
           <div class="min-w-0">
-            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v30 🌌</span></div>
+            <div class="text-sm sm:text-base font-extrabold text-white truncate">Jarvis Pro AI Suite <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 ml-1">v32 🚀</span></div>
             <div class="text-[11px] text-slate-400 truncate">Powered by ✨ Generative Model • Real Python • Live Sandbox • Agent</div>
           </div>
         </div>
@@ -7368,6 +7396,14 @@ print(calc_area(8, 5))</pre>
       <!-- Tab Bar -->
       <div class="px-3 py-2 border-b border-slate-800/80 flex gap-1.5 overflow-x-auto bg-slate-950/50 shrink-0">
         <button id="proTabBtn-world3d" type="button" onclick="window.switchProAiTab('world3d')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-cyan-400/60 text-cyan-200">🌌 3D World</button>
+        <button id="proTabBtn-arhud" type="button" onclick="window.switchProAiTab('arhud')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📷 AI Camera HUD</button>
+        <button id="proTabBtn-debate" type="button" onclick="window.switchProAiTab('debate')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚖️ AI Debate</button>
+        <button id="proTabBtn-cyber" type="button" onclick="window.switchProAiTab('cyber')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🔐 AES-256 Vault</button>
+        <button id="proTabBtn-whiteboard" type="button" onclick="window.switchProAiTab('whiteboard')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🎨 Live Board</button>
+        <button id="proTabBtn-globe" type="button" onclick="window.switchProAiTab('globe')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🌍 3D Earth</button>
+        <button id="proTabBtn-rpg" type="button" onclick="window.switchProAiTab('rpg')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚔️ AI RPG</button>
+        <button id="proTabBtn-translate" type="button" onclick="window.switchProAiTab('translate')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🌐 Translator</button>
+        <button id="proTabBtn-shareapp" type="button" onclick="window.switchProAiTab('shareapp')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📱 Share App</button>
         <button id="proTabBtn-python" type="button" onclick="window.switchProAiTab('python')" class="pro-tab-btn active px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🐍 Python 3</button>
         <button id="proTabBtn-builder" type="button" onclick="window.switchProAiTab('builder')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚡ Web Builder</button>
         <button id="proTabBtn-study" type="button" onclick="window.switchProAiTab('study')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📚 Study Scanner</button>
@@ -7430,6 +7466,199 @@ print(calc_area(8, 5))</pre>
             <button type="button" onclick="window.switchProAiTab('physics')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-amber-500/35 text-amber-200">🪐 Physics Lab</button>
             <button type="button" onclick="window.switchProAiTab('battle')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-rose-500/35 text-rose-200">⚔️ Quiz Battle</button>
             <button type="button" onclick="window.switchProAiTab('synth')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-purple-500/35 text-purple-200">🎹 Beat Studio</button>
+          </div>
+        </section>
+
+        <!-- 0B. IRON-MAN LIVE AI CAMERA HUD & VISION SCANNER -->
+        <section id="proPanel-arhud" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">📷 Live AI Camera HUD (Vision Scanner)</h3>
+              <p class="text-[11px] text-slate-400">Point your camera at any object, gadget, plant, or homework page and scan it live with ✨ Generative Model!</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="window.v31StartArCam('environment')" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-extrabold">▶ Start Camera</button>
+              <button type="button" onclick="window.v31StartArCam('user')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">🔄 Flip</button>
+              <button type="button" onclick="window.v31StopArCam()" class="px-2.5 py-1 rounded-lg bg-rose-600/80 text-[11px] text-white font-bold">⏹ Stop</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-cyan-400/50 h-[280px] sm:h-[340px] flex items-center justify-center">
+            <video id="v31ArVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+            <div class="v31-ar-scanline"></div>
+            <div class="absolute inset-4 border border-cyan-400/35 rounded-xl pointer-events-none flex items-center justify-center">
+              <div class="w-16 h-16 border-2 border-cyan-300/70 rounded-full flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-amber-300"></div>
+              </div>
+            </div>
+            <div id="v31ArHudBadge" class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-slate-950/80 border border-cyan-400/40 text-[10px] font-mono text-cyan-200">HUD STANDBY — Tap Start Camera</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="window.v31ScanArFrame('Identify what is in front of the camera in 3 crisp bullet points with one cool science or tech fact.')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-extrabold">⚡ Scan &amp; Identify</button>
+            <button type="button" onclick="window.v31ScanArFrame('Read any text, math problem, or worksheet question shown in this camera frame and solve or explain it step by step.')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs font-extrabold">📚 Solve Homework</button>
+          </div>
+          <div id="v31ArResult" class="hidden rounded-2xl bg-slate-900/90 border border-cyan-400/40 p-3 text-xs text-cyan-100 whitespace-pre-wrap leading-relaxed"></div>
+        </section>
+
+        <!-- 0C. MULTI-AI DEBATE ARENA (PRO VS CON + JUDGE) -->
+        <section id="proPanel-debate" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">⚖️ Multi-AI Debate Arena (Pro vs Con + AI Judge)</h3>
+            <p class="text-[11px] text-slate-400">Pick any topic and watch two AI debaters battle it out with an automatic AI Judge verdict.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.v31DebatePreset('Should students have homework?')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">📚 Homework?</button>
+            <button type="button" onclick="window.v31DebatePreset('Space exploration vs Deep Ocean exploration')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">🚀 Space vs Ocean</button>
+            <button type="button" onclick="window.v31DebatePreset('Python vs JavaScript for beginners')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">💻 Python vs JS</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="v31DebateTopic" type="text" placeholder="Enter any debate topic..." class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 text-xs text-white" />
+            <button type="button" onclick="window.v31RunDebate()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 via-purple-600 to-cyan-500 text-white text-xs font-extrabold shrink-0">⚔️ Start Debate</button>
+          </div>
+          <div id="v31DebateFeed" class="space-y-2.5"></div>
+        </section>
+
+        <!-- 0D. CYBER AES-256-GCM ENCRYPTION VAULT -->
+        <section id="proPanel-cyber" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">🔐 Cyber AES-256-GCM Encryption Vault</h3>
+            <p class="text-[11px] text-slate-400">Real browser Web Crypto AES-256-GCM + PBKDF2 encryption. Lock secret messages with a password and share safely!</p>
+          </div>
+          <textarea id="v31CyberMsg" rows="3" placeholder="Type a secret message to encrypt, OR paste an encrypted JVS256:... code to unlock..." class="w-full rounded-2xl bg-slate-950/90 border border-slate-700 p-3 font-mono text-xs text-emerald-200"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="v31CyberPass" type="password" placeholder="Secret password..." oninput="window.v31CheckStrength()" class="flex-1 min-w-[160px] rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-2 text-xs text-white" />
+            <button type="button" onclick="window.v31EncryptAes()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">🔒 Encrypt</button>
+            <button type="button" onclick="window.v31DecryptAes()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">🔓 Decrypt</button>
+          </div>
+          <div id="v31CyberStrength" class="text-[11px] font-mono text-slate-400">Password strength: enter a password</div>
+          <div id="v31CyberOutWrap" class="hidden rounded-2xl bg-slate-950 border border-emerald-400/40 p-3 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] font-bold text-emerald-300">Vault Output</span>
+              <button type="button" onclick="window.v31CopyCyberOut()" class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-[11px] text-cyan-200">📋 Copy</button>
+            </div>
+            <pre id="v31CyberOut" class="font-mono text-[11px] text-slate-200 whitespace-pre-wrap break-all"></pre>
+          </div>
+        </section>
+
+        <!-- 0E. LIVE MULTIPLAYER WHITEBOARD + AI SOLVER -->
+        <section id="proPanel-whiteboard" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">🎨 Live Multiplayer Whiteboard + AI Solver</h3>
+              <p class="text-[11px] text-slate-400">Draw math or diagrams live with friends via a 4-digit Firebase room, or tap ✨ AI Solve!</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="v32WbRoom" type="text" maxlength="6" placeholder="Room #" class="w-20 rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-xs font-mono text-white" />
+              <button type="button" onclick="window.v32WbJoin(true)" class="px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 text-[11px] font-extrabold">Host</button>
+              <button type="button" onclick="window.v32WbJoin(false)" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[11px] font-extrabold">Join</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="window.v32WbColor('#38bdf8')" class="w-6 h-6 rounded-full bg-sky-400 border-2 border-white"></button>
+              <button type="button" onclick="window.v32WbColor('#fde047')" class="w-6 h-6 rounded-full bg-yellow-300 border border-white/50"></button>
+              <button type="button" onclick="window.v32WbColor('#fb7185')" class="w-6 h-6 rounded-full bg-rose-400 border border-white/50"></button>
+              <button type="button" onclick="window.v32WbColor('#34d399')" class="w-6 h-6 rounded-full bg-emerald-400 border border-white/50"></button>
+              <button type="button" onclick="window.v32WbColor('#ffffff')" class="w-6 h-6 rounded-full bg-white border border-slate-400"></button>
+              <button type="button" onclick="window.v32WbClear()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-rose-300 border border-rose-500/30 ml-1">Clear</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="v32WbStatus" class="text-[11px] font-mono text-slate-400">Local Board</span>
+              <button type="button" onclick="window.v32WbAiSolve()" class="px-3 py-1 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-xs font-extrabold">✨ AI Solve Drawing</button>
+            </div>
+          </div>
+          <canvas id="v32WbCanvas" width="760" height="320" class="w-full h-[270px] sm:h-[310px] rounded-2xl bg-slate-950 border border-cyan-500/40 touch-none cursor-crosshair"></canvas>
+          <div id="v32WbAiOut" class="hidden rounded-2xl bg-slate-900/90 border border-indigo-400/40 p-3 text-xs text-cyan-100 whitespace-pre-wrap leading-relaxed"></div>
+        </section>
+
+        <!-- 0F. INTERACTIVE 3D EARTH & SATELLITE GLOBE -->
+        <section id="proPanel-globe" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">🌍 Interactive 3D Earth &amp; Satellite Globe</h3>
+              <p class="text-[11px] text-slate-400">Drag to spin Earth in 3D • Watch the orbiting ISS satellite • Tap any city for live AI facts!</p>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" onclick="window.v32GlobeFact('New Delhi, India')" class="px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-amber-200">🇮🇳 Delhi</button>
+              <button type="button" onclick="window.v32GlobeFact('Tokyo, Japan')" class="px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200">🇯🇵 Tokyo</button>
+              <button type="button" onclick="window.v32GlobeFact('New York, USA')" class="px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200">🇺🇸 NYC</button>
+              <button type="button" onclick="window.v32GlobeFact('International Space Station (ISS)')" class="px-2 py-1 rounded-lg bg-indigo-900/70 text-[11px] text-indigo-200">🛰️ ISS</button>
+            </div>
+          </div>
+          <div id="v32GlobeViewport" class="w-full h-[300px] sm:h-[340px] rounded-2xl overflow-hidden bg-slate-950 border border-cyan-500/40 touch-none cursor-grab"></div>
+          <div class="flex gap-2">
+            <input id="v32GlobeQuery" type="text" placeholder="Ask about any country, ocean, or planet fact..." class="flex-1 rounded-xl bg-slate-950/90 border border-slate-700 px-3 py-1.5 text-xs text-white" />
+            <button type="button" onclick="window.v32GlobeFact()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">Explore</button>
+          </div>
+          <div id="v32GlobeInfo" class="hidden rounded-2xl bg-slate-900/90 border border-cyan-400/35 p-3 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></div>
+        </section>
+
+        <!-- 0G. INFINITE AI RPG ADVENTURE ENGINE -->
+        <section id="proPanel-rpg" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">⚔️ Infinite AI RPG Adventure Engine</h3>
+              <p class="text-[11px] text-slate-400">Live ✨ Generative Model Game Master with HP, Gold, Inventory &amp; D20 Dice Rolls!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.v32RpgStart('Cyber-Space Odyssey')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-cyan-200 border border-slate-700">🚀 Cyber Space</button>
+              <button type="button" onclick="window.v32RpgStart('Dragon Crystal Kingdom')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-amber-200 border border-slate-700">🐉 Dragons</button>
+              <button type="button" onclick="window.v32RpgStart('Time-Travel Detective')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] text-purple-200 border border-slate-700">⏳ Time Travel</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 rounded-2xl bg-slate-950/85 border border-amber-400/30 p-2.5 text-center text-xs font-mono">
+            <div>❤️ HP<div id="v32RpgHp" class="text-rose-400 font-extrabold">100</div></div>
+            <div>🪙 Gold<div id="v32RpgGold" class="text-amber-300 font-extrabold">25</div></div>
+            <div>⭐ Lvl<div id="v32RpgLvl" class="text-cyan-300 font-extrabold">1</div></div>
+            <div>🎲 D20<div id="v32RpgDice" class="text-emerald-300 font-extrabold">--</div></div>
+          </div>
+          <div id="v32RpgInv" class="text-[11px] font-mono text-slate-300 px-1">🎒 Inventory: Laser Compass, Energy Apple</div>
+          <div id="v32RpgStory" class="rounded-2xl bg-slate-900/90 border border-cyan-500/30 p-3.5 text-xs text-slate-100 leading-relaxed min-h-[100px] whitespace-pre-wrap">Pick a quest above to start your infinite AI adventure!</div>
+          <div id="v32RpgChoices" class="grid grid-cols-1 gap-2"></div>
+        </section>
+
+        <!-- 0H. LIVE VOICE TRANSLATOR -->
+        <section id="proPanel-translate" class="hidden space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300">🌐 Live AI Voice Translator</h3>
+            <p class="text-[11px] text-slate-400">Speak or type anything — translates with ✨ Generative Model and speaks it aloud in the target language.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="v32TransLang" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white font-bold">
+              <option value="Hindi|hi-IN">🇮🇳 Hindi (हिन्दी)</option>
+              <option value="English|en-US">🇬🇧 English</option>
+              <option value="Spanish|es-ES">🇪🇸 Spanish (Español)</option>
+              <option value="French|fr-FR">🇫🇷 French (Français)</option>
+              <option value="Japanese|ja-JP">🇯🇵 Japanese (日本語)</option>
+              <option value="German|de-DE">🇩🇪 German (Deutsch)</option>
+            </select>
+            <button type="button" onclick="window.v32TransVoice()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">🎙️ Speak</button>
+            <button type="button" onclick="window.v32RunTranslate()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-extrabold">✨ Translate</button>
+          </div>
+          <textarea id="v32TransInput" rows="3" placeholder="Type or tap 🎙️ Speak..." class="w-full rounded-2xl bg-slate-950/90 border border-slate-700 p-3 text-xs text-white"></textarea>
+          <div id="v32TransOutBox" class="hidden rounded-2xl bg-indigo-950/60 border border-cyan-400/40 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-cyan-300">Translation</span>
+              <button type="button" onclick="window.v32SpeakTranslation()" class="px-3 py-1 rounded-lg bg-cyan-500 text-slate-950 text-[11px] font-extrabold">🔊 Listen</button>
+            </div>
+            <div id="v32TransResult" class="text-sm font-bold text-white whitespace-pre-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 0I. OFFICIAL APP DOWNLOAD & QR SHARE HUB -->
+        <section id="proPanel-shareapp" class="hidden space-y-3">
+          <div class="text-center space-y-1">
+            <h3 class="text-sm font-extrabold text-cyan-300">📱 Share &amp; Install Jarvis AI Studio</h3>
+            <p class="text-[11px] text-slate-400">Let friends scan this QR code or download your Android app directly.</p>
+          </div>
+          <div class="flex flex-col items-center gap-3 p-4 rounded-2xl bg-slate-950/85 border border-cyan-400/35">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Fjarvis-ai-official.pages.dev%2F" alt="Jarvis AI Studio QR Code" class="w-44 h-44 rounded-2xl bg-white p-2 shadow-xl" />
+            <div class="text-xs font-mono text-cyan-300">https://jarvis-ai-official.pages.dev/</div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <a href="https://jarvis-ai-official.pages.dev/jarvis-ai-studio.apk" target="_blank" rel="noopener" download class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-xs font-extrabold">⬇️ Download Android APK</a>
+              <button type="button" onclick="window.v32CopySiteUrl()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600">📋 Copy Link</button>
+            </div>
           </div>
         </section>
 
@@ -7927,7 +8156,7 @@ print("Sum:", sum(fib(10)))</textarea>
       };
 
       window.switchProAiTab = function(tab) {
-        var tabs = ["world3d", "python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
+        var tabs = ["world3d", "arhud", "debate", "cyber", "whiteboard", "globe", "rpg", "translate", "shareapp", "python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
         tabs.forEach(function(t) {
           var p = document.getElementById("proPanel-" + t);
           var b = document.getElementById("proTabBtn-" + t);
@@ -8683,8 +8912,8 @@ print("Sum:", sum(fib(10)))</textarea>
         var proBtn = document.getElementById("proAiQuickLaunchBtn");
         if (proBtn) {
           proBtn.innerHTML = xmasActive
-            ? '<span>🎄</span><span>3D World v30</span>'
-            : '<span>⚡</span><span>3D World v30</span>';
+            ? '<span>🎄</span><span>Titanium v32</span>'
+            : '<span>⚡</span><span>Titanium v32</span>';
         }
         if (xmasActive) {
           buildLights();
@@ -10309,6 +10538,722 @@ print("Sum:", sum(fib(10)))</textarea>
       if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
         iosSwitcherApps.unshift(
           { icon: "🌌", name: "3D Jarvis World", sub: "WebGL Command Room", run: function() { window.openProAiSuite("world3d"); } }
+        );
+      }
+    })();
+  </script>
+
+
+  <!-- === v31 FLOATING "HEY JARVIS" WAKE-WORD PILL === -->
+  <button id="v31WakePill" type="button" onclick="window.v31ToggleWakeWord()" title="Hands-Free Hey Jarvis Mode (works in fullscreen & Pop-Up View)"
+    class="fixed top-11 left-3 z-[86] px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-slate-800 text-emerald-200 text-[11px] font-extrabold border border-emerald-400/40 shadow-[0_6px_20px_rgba(16,185,129,0.28)] backdrop-blur-md flex items-center gap-1.5 transition">
+    <span>🎙️</span><span id="v31WakePillLabel">Hey Jarvis: OFF</span>
+  </button>
+
+  <div id="v31WakeToast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[150] max-w-[90vw] px-4 py-2 rounded-2xl bg-slate-950/92 border border-cyan-400/60 text-xs text-cyan-100 shadow-2xl backdrop-blur-md"></div>
+
+  <script>
+    (function() {
+      // === v31 OMEGA SPECIAL EDITION: HEY JARVIS WAKE-WORD + LIVE AR CAMERA HUD + AI DEBATE + AES-256 VAULT ===
+
+      function esc31(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      // --- 1. HANDS-FREE "HEY JARVIS" WAKE-WORD ENGINE ---
+      var wakeOn = false;
+      var wakeRec = null;
+      var wakeBusy = false;
+
+      function showWakeBanner(msg, ms) {
+        var el = document.getElementById("v31WakeToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(el._t);
+        if (ms) el._t = setTimeout(function() { el.classList.add("hidden"); }, ms);
+      }
+
+      function wakeChime() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          var ac = new AC(), now = ac.currentTime;
+          [523.25, 783.99, 1046.5].forEach(function(freq, i) {
+            var o = ac.createOscillator(), g = ac.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(freq, now + i * 0.06);
+            g.gain.setValueAtTime(0.001, now + i * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.12, now + i * 0.06 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.16);
+            o.connect(g); g.connect(ac.destination);
+            o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.18);
+          });
+        } catch (e) {}
+      }
+
+      function handleWakeCommand(cmd) {
+        var low = cmd.toLowerCase().trim();
+        wakeChime();
+        showWakeBanner("⚡ Jarvis heard: \"" + cmd + "\"", 4500);
+
+        // Instant local app-action routing
+        var toolMap = {
+          "3d world": "world3d", "world": "world3d", "camera": "arhud", "scanner": "arhud",
+          "debate": "debate", "vault": "cyber", "encrypt": "cyber", "python": "python",
+          "builder": "builder", "physics": "physics", "gravity": "physics", "battle": "battle",
+          "mind map": "mindmap", "podcast": "podcast", "hologram": "3d", "graph": "graph", "beat": "synth", "music": "synth"
+        };
+        if (low.indexOf("santa") !== -1 && window.xmasSummonSanta) { window.xmasSummonSanta(); return; }
+        if (low.indexOf("blizzard") !== -1 && window.xmasToggleBlizzard) { window.xmasToggleBlizzard(); return; }
+        for (var key in toolMap) {
+          if (low.indexOf("open " + key) !== -1 || low.indexOf("launch " + key) !== -1 || low === key) {
+            if (window.openProAiSuite) window.openProAiSuite(toolMap[key]);
+            showWakeBanner("✅ Opened " + key.toUpperCase(), 3000);
+            return;
+          }
+        }
+
+        // Otherwise ask live ✨ Generative Model (with Sys Admin actions!) and speak answer aloud
+        wakeBusy = true;
+        var fn = window.requestRealGeminiReply || window.jarvisProCallAI;
+        fn(cmd).then(function(res) {
+          var txt = (res && res.live && res.text) ? res.text.replace(/[*#`]/g, "") : "I heard " + cmd + ".";
+          showWakeBanner("🤖 " + txt.slice(0, 140), 7000);
+          if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(txt.slice(0, 260));
+            u.rate = 1.05;
+            u.onend = function() { wakeBusy = false; };
+            u.onerror = function() { wakeBusy = false; };
+            window.speechSynthesis.speak(u);
+          } else {
+            wakeBusy = false;
+          }
+        }).catch(function() { wakeBusy = false; });
+      }
+
+      function startWakeLoop() {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showWakeBanner("Speech Recognition not supported in this browser.", 3500);
+          wakeOn = false;
+          return;
+        }
+        wakeRec = new SR();
+        wakeRec.lang = "en-US";
+        wakeRec.continuous = true;
+        wakeRec.interimResults = false;
+        wakeRec.onresult = function(ev) {
+          if (!wakeOn || wakeBusy) return;
+          var last = ev.results[ev.results.length - 1];
+          var heard = last && last[0] ? String(last[0].transcript || "").trim() : "";
+          var m = heard.match(/(?:hey\s+)?jarvis[\s,.:!?-]*(.*)/i);
+          if (m) {
+            var after = (m[1] || "").trim();
+            handleWakeCommand(after || "Hello Jarvis, give me a quick status update!");
+          }
+        };
+        wakeRec.onend = function() {
+          if (wakeOn) setTimeout(function() { if (wakeOn) { try { wakeRec.start(); } catch (e) {} } }, 350);
+        };
+        try { wakeRec.start(); } catch (e) {}
+      }
+
+      window.v31ToggleWakeWord = function() {
+        var pill = document.getElementById("v31WakePill");
+        var lbl = document.getElementById("v31WakePillLabel");
+        wakeOn = !wakeOn;
+        if (pill) pill.classList.toggle("v31-wake-on", wakeOn);
+        if (lbl) lbl.textContent = wakeOn ? 'Listening: "Jarvis"' : "Hey Jarvis: OFF";
+        if (wakeOn) {
+          showWakeBanner('🎙️ Say "Hey Jarvis..." followed by any command or question!', 4000);
+          startWakeLoop();
+        } else {
+          try { if (wakeRec) wakeRec.abort(); } catch (e) {}
+          showWakeBanner("Hey Jarvis paused.", 2000);
+        }
+      };
+
+      // --- 2. LIVE AI CAMERA HUD (VISION SCANNER) ---
+      var arStream = null;
+      window.v31StartArCam = function(facing) {
+        window.v31StopArCam();
+        var vid = document.getElementById("v31ArVideo");
+        var badge = document.getElementById("v31ArHudBadge");
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (badge) badge.textContent = "Camera API unavailable in this browser";
+          return;
+        }
+        if (badge) badge.textContent = "Initializing Optical Sensor...";
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: facing || "environment" }, audio: false })
+          .then(function(stream) {
+            arStream = stream;
+            if (vid) vid.srcObject = stream;
+            if (badge) badge.textContent = "🟢 AR HUD LIVE — Ready to Scan";
+          }).catch(function(err) {
+            if (badge) badge.textContent = "Camera permission denied or unavailable";
+          });
+      };
+
+      window.v31StopArCam = function() {
+        if (arStream) {
+          arStream.getTracks().forEach(function(t) { t.stop(); });
+          arStream = null;
+        }
+        var badge = document.getElementById("v31ArHudBadge");
+        if (badge) badge.textContent = "HUD STANDBY — Tap Start Camera";
+      };
+
+      window.v31ScanArFrame = function(promptText) {
+        var vid = document.getElementById("v31ArVideo");
+        var out = document.getElementById("v31ArResult");
+        if (!vid || !vid.videoWidth || !out) {
+          if (out) { out.classList.remove("hidden"); out.textContent = "Tap ▶ Start Camera first, point at something, then tap Scan!"; }
+          return;
+        }
+        var c = document.createElement("canvas");
+        var scale = Math.min(1, 800 / vid.videoWidth);
+        c.width = Math.round(vid.videoWidth * scale);
+        c.height = Math.round(vid.videoHeight * scale);
+        c.getContext("2d").drawImage(vid, 0, 0, c.width, c.height);
+        var b64 = c.toDataURL("image/jpeg", 0.78).split(",")[1] || "";
+
+        out.classList.remove("hidden");
+        out.textContent = "✨ Generative Model Vision is analyzing live camera frame...";
+        window.jarvisProCallAI(promptText, { imageBase64: b64, maxTokens: 600 }).then(function(res) {
+          var txt = (res && res.live && res.text) ? res.text : "Could not reach ✨ Generative Model Vision. Check your internet connection.";
+          out.textContent = txt;
+          if (typeof addXp === "function") addXp(25, "AI Camera Scan");
+        });
+      };
+
+      // --- 3. MULTI-AI DEBATE ARENA ---
+      window.v31DebatePreset = function(t) {
+        var inp = document.getElementById("v31DebateTopic");
+        if (inp) inp.value = t;
+        window.v31RunDebate();
+      };
+      window.v31RunDebate = function() {
+        var inp = document.getElementById("v31DebateTopic");
+        var feed = document.getElementById("v31DebateFeed");
+        if (!inp || !feed) return;
+        var topic = inp.value.trim();
+        if (!topic) return;
+        feed.innerHTML = '<div class="text-xs text-cyan-300">⚔️ Team Pro, Team Con, and AI Judge are preparing arguments...</div>';
+        var prompt = 'Run a sharp, fun 2-side debate on: "' + topic + '". Return ONLY raw JSON: {"pro":"2 punchy sentences arguing FOR","con":"2 punchy sentences arguing AGAINST","rebuttalPro":"1 sharp comeback from Pro","rebuttalCon":"1 sharp comeback from Con","verdict":"AI Judge winner + 1 sentence reason","proScore":88,"conScore":84}';
+        window.jarvisProCallAI(prompt, { system: "Return ONLY valid raw JSON for a debate.", maxTokens: 900 }).then(function(res) {
+          var d = null;
+          if (res.live && res.text) {
+            try {
+              var cl = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+              var s = cl.indexOf("{"), e = cl.lastIndexOf("}");
+              if (s !== -1 && e > s) d = JSON.parse(cl.slice(s, e + 1));
+            } catch (err) {}
+          }
+          if (!d) {
+            d = {
+              pro: "Supporting \"" + topic + "\" brings clear long-term advantages and innovation.",
+              con: "However, the opposing view warns about practical limits and balance.",
+              rebuttalPro: "Smart planning solves those limits easily!",
+              rebuttalCon: "Only if we measure real results carefully.",
+              verdict: "AI Judge: Both sides made strong points — slight edge to Team Pro!",
+              proScore: 87, conScore: 84
+            };
+          }
+          feed.innerHTML =
+            '<div class="p-3 rounded-2xl bg-cyan-950/60 border border-cyan-400/40 text-xs text-cyan-100"><div class="font-extrabold text-cyan-300 mb-1">🔵 Team Pro (' + (d.proScore || 85) + '/100)</div>' + esc31(d.pro) + '<div class="mt-1.5 text-cyan-200/90 italic">↩ ' + esc31(d.rebuttalPro || "") + '</div></div>' +
+            '<div class="p-3 rounded-2xl bg-rose-950/60 border border-rose-400/40 text-xs text-rose-100"><div class="font-extrabold text-rose-300 mb-1">🔴 Team Con (' + (d.conScore || 82) + '/100)</div>' + esc31(d.con) + '<div class="mt-1.5 text-rose-200/90 italic">↩ ' + esc31(d.rebuttalCon || "") + '</div></div>' +
+            '<div class="p-3 rounded-2xl bg-amber-950/60 border border-amber-400/50 text-xs text-amber-100"><div class="font-extrabold text-amber-300 mb-1">⚖️ AI Judge Verdict</div>' + esc31(d.verdict) + '</div>';
+          if (typeof addXp === "function") addXp(25, "AI Debate Arena");
+        });
+      };
+
+      // --- 4. REAL AES-256-GCM WEB CRYPTO VAULT ---
+      window.v31CheckStrength = function() {
+        var pw = (document.getElementById("v31CyberPass") || {}).value || "";
+        var lbl = document.getElementById("v31CyberStrength");
+        if (!lbl) return;
+        if (!pw) { lbl.textContent = "Password strength: enter a password"; return; }
+        var pool = 0;
+        if (/[a-z]/.test(pw)) pool += 26;
+        if (/[A-Z]/.test(pw)) pool += 26;
+        if (/[0-9]/.test(pw)) pool += 10;
+        if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;
+        var bits = Math.round(pw.length * Math.log2(Math.max(1, pool)));
+        var rating = bits >= 70 ? "🟢 Military Strong" : (bits >= 45 ? "🟡 Medium" : "🔴 Weak — add length/symbols");
+        lbl.textContent = "Entropy: " + bits + " bits — " + rating;
+      };
+
+      function deriveKey(pass, salt) {
+        var enc = new TextEncoder();
+        return crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"])
+          .then(function(baseKey) {
+            return crypto.subtle.deriveKey(
+              { name: "PBKDF2", salt: salt, iterations: 100000, hash: "SHA-256" },
+              baseKey,
+              { name: "AES-GCM", length: 256 },
+              false,
+              ["encrypt", "decrypt"]
+            );
+          });
+      }
+
+      function toB64(bytes) {
+        var bin = "";
+        bytes.forEach(function(b) { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      }
+      function fromB64(str) {
+        var bin = atob(str);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      window.v31EncryptAes = function() {
+        var msg = (document.getElementById("v31CyberMsg") || {}).value || "";
+        var pass = (document.getElementById("v31CyberPass") || {}).value || "";
+        var wrap = document.getElementById("v31CyberOutWrap");
+        var out = document.getElementById("v31CyberOut");
+        if (!msg || !pass || !out) return;
+        var salt = crypto.getRandomValues(new Uint8Array(12));
+        var iv = crypto.getRandomValues(new Uint8Array(12));
+        deriveKey(pass, salt).then(function(key) {
+          return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(msg));
+        }).then(function(buf) {
+          var cipher = new Uint8Array(buf);
+          var combined = new Uint8Array(24 + cipher.length);
+          combined.set(salt, 0); combined.set(iv, 12); combined.set(cipher, 24);
+          wrap.classList.remove("hidden");
+          out.textContent = "JVS256:" + toB64(combined);
+        }).catch(function(e) {
+          wrap.classList.remove("hidden");
+          out.textContent = "Encryption requires HTTPS (works live on jarvis-ai-official.pages.dev).";
+        });
+      };
+
+      window.v31DecryptAes = function() {
+        var raw = ((document.getElementById("v31CyberMsg") || {}).value || "").trim();
+        var pass = (document.getElementById("v31CyberPass") || {}).value || "";
+        var wrap = document.getElementById("v31CyberOutWrap");
+        var out = document.getElementById("v31CyberOut");
+        if (!raw || !pass || !out) return;
+        try {
+          var b64 = raw.replace(/^JVS256:/, "");
+          var bytes = fromB64(b64);
+          var salt = bytes.slice(0, 12), iv = bytes.slice(12, 24), cipher = bytes.slice(24);
+          deriveKey(pass, salt).then(function(key) {
+            return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, cipher);
+          }).then(function(plain) {
+            wrap.classList.remove("hidden");
+            out.textContent = "🔓 Decrypted Message:\n" + new TextDecoder().decode(plain);
+          }).catch(function() {
+            wrap.classList.remove("hidden");
+            out.textContent = "❌ Wrong password or corrupted JVS256 vault code.";
+          });
+        } catch (e) {
+          wrap.classList.remove("hidden");
+          out.textContent = "❌ Paste a valid JVS256:... encrypted code first.";
+        }
+      };
+
+      window.v31CopyCyberOut = function() {
+        var out = document.getElementById("v31CyberOut");
+        if (out && navigator.clipboard) navigator.clipboard.writeText(out.textContent).catch(function() {});
+      };
+
+      // Stop AR camera cleanly if modal closes
+      if (typeof window.closeProAiSuite === "function") {
+        var origClose = window.closeProAiSuite;
+        window.closeProAiSuite = function() {
+          window.v31StopArCam();
+          origClose();
+        };
+      }
+
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "📷", name: "AI Camera HUD", sub: "Live Vision Scanner", run: function() { window.openProAiSuite("arhud"); } },
+          { icon: "⚖️", name: "AI Debate Arena", sub: "Pro vs Con + Judge", run: function() { window.openProAiSuite("debate"); } },
+          { icon: "🔐", name: "AES-256 Vault", sub: "Real Encryption", run: function() { window.openProAiSuite("cyber"); } }
+        );
+      }
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      // === v32 TITANIUM EDITION CONTROLLER (Whiteboard + 3D Earth + AI RPG + Translator + QR Share) ===
+      var RTDB = "https://jarvis-ai-official-1a49e-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+      // --- 1. LIVE MULTIPLAYER WHITEBOARD + AI SOLVER ---
+      var wbCanvas = document.getElementById("v32WbCanvas");
+      var wbCtx = wbCanvas ? wbCanvas.getContext("2d") : null;
+      var wbColor = "#38bdf8";
+      var wbDrawing = false;
+      var wbStrokes = [];
+      var wbCurStroke = null;
+      var wbRoom = "";
+      var wbPoll = null;
+
+      function wbDrawAll() {
+        if (!wbCtx || !wbCanvas) return;
+        wbCtx.fillStyle = "#020617";
+        wbCtx.fillRect(0, 0, wbCanvas.width, wbCanvas.height);
+        wbStrokes.forEach(function(st) {
+          if (!st || !st.pts || st.pts.length < 2) return;
+          wbCtx.strokeStyle = st.c || "#38bdf8";
+          wbCtx.lineWidth = 3.2;
+          wbCtx.lineCap = "round";
+          wbCtx.lineJoin = "round";
+          wbCtx.beginPath();
+          wbCtx.moveTo(st.pts[0][0], st.pts[0][1]);
+          for (var i = 1; i < st.pts.length; i++) wbCtx.lineTo(st.pts[i][0], st.pts[i][1]);
+          wbCtx.stroke();
+        });
+      }
+
+      function wbPos(e) {
+        var r = wbCanvas.getBoundingClientRect();
+        return [
+          Math.round((e.clientX - r.left) * (wbCanvas.width / r.width)),
+          Math.round((e.clientY - r.top) * (wbCanvas.height / r.height))
+        ];
+      }
+
+      function wbPushStroke(st) {
+        if (!wbRoom || typeof fetch !== "function") return;
+        fetch(RTDB + "/jarvis_whiteboard/" + wbRoom + "/strokes.json", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(st)
+        }).catch(function() {});
+      }
+
+      function wbPullRoom() {
+        if (!wbRoom || typeof fetch !== "function") return;
+        fetch(RTDB + "/jarvis_whiteboard/" + wbRoom + "/strokes.json")
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(obj) {
+            if (!obj || typeof obj !== "object") { wbStrokes = []; wbDrawAll(); return; }
+            wbStrokes = Object.keys(obj).map(function(k) { return obj[k]; });
+            wbDrawAll();
+          }).catch(function() {});
+      }
+
+      if (wbCanvas) {
+        wbDrawAll();
+        wbCanvas.addEventListener("pointerdown", function(e) {
+          wbDrawing = true;
+          wbCurStroke = { c: wbColor, pts: [wbPos(e)] };
+          wbStrokes.push(wbCurStroke);
+        });
+        wbCanvas.addEventListener("pointermove", function(e) {
+          if (!wbDrawing || !wbCurStroke) return;
+          wbCurStroke.pts.push(wbPos(e));
+          wbDrawAll();
+        });
+        window.addEventListener("pointerup", function() {
+          if (wbDrawing && wbCurStroke && wbCurStroke.pts.length > 1) {
+            wbPushStroke(wbCurStroke);
+          }
+          wbDrawing = false;
+          wbCurStroke = null;
+        });
+      }
+
+      window.v32WbColor = function(c) { wbColor = c; };
+      window.v32WbClear = function() {
+        wbStrokes = [];
+        wbDrawAll();
+        if (wbRoom && typeof fetch === "function") {
+          fetch(RTDB + "/jarvis_whiteboard/" + wbRoom + "/strokes.json", { method: "DELETE" }).catch(function() {});
+        }
+      };
+      window.v32WbJoin = function(isHost) {
+        var inp = document.getElementById("v32WbRoom");
+        var st = document.getElementById("v32WbStatus");
+        var code = isHost ? String(Math.floor(1000 + Math.random() * 9000)) : ((inp && inp.value.trim()) || "");
+        if (!code) return;
+        wbRoom = code;
+        if (inp) inp.value = code;
+        if (st) st.textContent = "🟢 Live Room: " + code;
+        wbPullRoom();
+        if (wbPoll) clearInterval(wbPoll);
+        wbPoll = setInterval(wbPullRoom, 2500);
+      };
+      window.v32WbAiSolve = function() {
+        if (!wbCanvas) return;
+        var out = document.getElementById("v32WbAiOut");
+        if (!out) return;
+        out.classList.remove("hidden");
+        out.textContent = "✨ Generative Model Vision is reading your whiteboard...";
+        var b64 = wbCanvas.toDataURL("image/jpeg", 0.8).split(",")[1] || "";
+        window.jarvisProCallAI("Look at this whiteboard drawing. If it is a math problem, solve it step-by-step. If it is a diagram or sketch, identify and explain it clearly.", {
+          imageBase64: b64, maxTokens: 600
+        }).then(function(res) {
+          out.textContent = (res && res.live && res.text) ? res.text : "Could not reach ✨ Generative Model right now.";
+          if (typeof addXp === "function") addXp(25, "Whiteboard AI Solve");
+        });
+      };
+
+      // --- 2. INTERACTIVE 3D EARTH & SATELLITE GLOBE (THREE.JS) ---
+      var globeBooted = false;
+      var globeMesh = null, issGroup = null, globeDrag = null;
+      var gRotY = 0, gRotX = 0.2;
+
+      function makeEarthTexture(THREE) {
+        var c = document.createElement("canvas");
+        c.width = 512; c.height = 256;
+        var ctx = c.getContext("2d");
+        var grad = ctx.createLinearGradient(0, 0, 0, 256);
+        grad.addColorStop(0, "#0c4a6e"); grad.addColorStop(0.5, "#0369a1"); grad.addColorStop(1, "#0c4a6e");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, 512, 256);
+        // Stylized glowing continents
+        ctx.fillStyle = "#10b981";
+        var blobs = [
+          [90, 85, 55, 38], [135, 165, 32, 48], [260, 75, 42, 30],
+          [270, 145, 38, 45], [355, 92, 68, 44], [425, 185, 32, 24]
+        ];
+        blobs.forEach(function(b) {
+          ctx.beginPath(); ctx.ellipse(b[0], b[1], b[2], b[3], 0.2, 0, Math.PI * 2); ctx.fill();
+        });
+        // Polar ice caps
+        ctx.fillStyle = "rgba(224,242,254,0.85)";
+        ctx.fillRect(0, 0, 512, 18); ctx.fillRect(0, 238, 512, 18);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function initGlobe3D() {
+        if (globeBooted || !window.THREE) return;
+        var vp = document.getElementById("v32GlobeViewport");
+        if (!vp) return;
+        globeBooted = true;
+        var THREE = window.THREE;
+        var W = vp.clientWidth || 620, H = vp.clientHeight || 320;
+        var sc = new THREE.Scene();
+        sc.background = new THREE.Color(0x020617);
+        var cam = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
+        cam.position.z = 5.4;
+        var ren = new THREE.WebGLRenderer({ antialias: true });
+        ren.setSize(W, H);
+        ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        vp.innerHTML = "";
+        vp.appendChild(ren.domElement);
+
+        sc.add(new THREE.AmbientLight(0x94a3b8, 0.9));
+        var sun = new THREE.DirectionalLight(0xffffff, 1.3);
+        sun.position.set(5, 3, 5);
+        sc.add(sun);
+
+        globeMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(1.75, 36, 28),
+          new THREE.MeshStandardMaterial({ map: makeEarthTexture(THREE), roughness: 0.55, metalness: 0.15 })
+        );
+        sc.add(globeMesh);
+
+        var atmo = new THREE.Mesh(
+          new THREE.SphereGeometry(1.86, 32, 24),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14, wireframe: true })
+        );
+        sc.add(atmo);
+
+        // Orbiting ISS Satellite
+        issGroup = new THREE.Group();
+        var issBody = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+        var issPanels = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.02, 0.14), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        issGroup.add(issBody); issGroup.add(issPanels);
+        sc.add(issGroup);
+
+        ren.domElement.addEventListener("pointerdown", function(e) { globeDrag = { x: e.clientX, y: e.clientY }; });
+        window.addEventListener("pointermove", function(e) {
+          if (!globeDrag) return;
+          gRotY += (e.clientX - globeDrag.x) * 0.01;
+          gRotX = Math.max(-1.1, Math.min(1.1, gRotX + (e.clientY - globeDrag.y) * 0.01));
+          globeDrag = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener("pointerup", function() { globeDrag = null; });
+
+        var gt = 0;
+        function animGlobe() {
+          requestAnimationFrame(animGlobe);
+          var panel = document.getElementById("proPanel-globe");
+          if (!panel || panel.classList.contains("hidden")) return;
+          gt += 0.014;
+          if (!globeDrag) gRotY += 0.005;
+          globeMesh.rotation.y = gRotY;
+          globeMesh.rotation.x = gRotX;
+          atmo.rotation.y = gRotY * 0.8;
+          issGroup.position.set(Math.cos(gt * 1.4) * 2.35, Math.sin(gt * 0.9) * 0.85, Math.sin(gt * 1.4) * 2.35);
+          issGroup.lookAt(0, 0, 0);
+          ren.render(sc, cam);
+        }
+        animGlobe();
+      }
+
+      window.v32GlobeFact = function(place) {
+        var inp = document.getElementById("v32GlobeQuery");
+        var out = document.getElementById("v32GlobeInfo");
+        var q = (place || (inp ? inp.value : "")).trim();
+        if (!q || !out) return;
+        out.classList.remove("hidden");
+        out.textContent = "🌍 Fetching live facts about " + q + "...";
+        window.jarvisProCallAI("Give 3 super interesting geography, science, or space facts about: " + q + " (concise bullets).", { maxTokens: 350 })
+          .then(function(res) {
+            out.textContent = (res && res.live && res.text) ? res.text : "Spin the 3D Earth! Connect to internet for live facts about " + q + ".";
+          });
+      };
+
+      // --- 3. INFINITE AI RPG ADVENTURE ENGINE ---
+      var rpg = { theme: "", hp: 100, gold: 25, lvl: 1, inv: ["Laser Compass", "Energy Apple"], history: [] };
+      function updateRpgHud(diceVal) {
+        var hp = document.getElementById("v32RpgHp");
+        var g = document.getElementById("v32RpgGold");
+        var l = document.getElementById("v32RpgLvl");
+        var d = document.getElementById("v32RpgDice");
+        var inv = document.getElementById("v32RpgInv");
+        if (hp) hp.textContent = rpg.hp;
+        if (g) g.textContent = rpg.gold;
+        if (l) l.textContent = rpg.lvl;
+        if (d && diceVal) d.textContent = diceVal;
+        if (inv) inv.textContent = "🎒 Inventory: " + (rpg.inv.length ? rpg.inv.join(", ") : "Empty");
+      }
+
+      function rpgTurn(actionText) {
+        var storyEl = document.getElementById("v32RpgStory");
+        var chEl = document.getElementById("v32RpgChoices");
+        if (!storyEl || !chEl) return;
+        var roll = Math.floor(1 + Math.random() * 20);
+        updateRpgHud(roll);
+        storyEl.textContent = "🎲 Rolled a " + roll + "/20! ✨ Game Master is writing your next turn...";
+        chEl.innerHTML = "";
+        var prompt = "RPG Theme: " + rpg.theme + ". Player HP=" + rpg.hp + ", Gold=" + rpg.gold + ", Dice Roll=" + roll + "/20. Action: " + actionText +
+          '\nReturn ONLY raw JSON: {"story":"2-3 exciting sentences","hpDelta":0,"goldDelta":10,"itemFound":"","choices":["Choice 1","Choice 2","Choice 3"]}';
+        window.jarvisProCallAI(prompt, {
+          system: "You are an exciting kid-friendly RPG Game Master. Return ONLY raw valid JSON.",
+          history: rpg.history.slice(-4),
+          maxTokens: 500
+        }).then(function(res) {
+          var d = null;
+          if (res.live && res.text) {
+            try {
+              var cl = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
+              var s = cl.indexOf("{"), e = cl.lastIndexOf("}");
+              if (s !== -1 && e > s) d = JSON.parse(cl.slice(s, e + 1));
+            } catch (err) {}
+          }
+          if (!d) {
+            d = {
+              story: "With a roll of " + roll + ", you step deeper into " + rpg.theme + " and discover a glowing holographic vault humming with energy!",
+              hpDelta: 0, goldDelta: 15, itemFound: roll > 12 ? "Star Key" : "",
+              choices: ["Open the glowing vault", "Scan the room with Laser Compass", "Follow the secret side tunnel"]
+            };
+          }
+          rpg.hp = Math.max(0, Math.min(100, rpg.hp + (Number(d.hpDelta) || 0)));
+          rpg.gold = Math.max(0, rpg.gold + (Number(d.goldDelta) || 0));
+          if (rpg.gold >= rpg.lvl * 60) rpg.lvl++;
+          if (d.itemFound && rpg.inv.indexOf(d.itemFound) === -1) rpg.inv.push(d.itemFound);
+          rpg.history.push({ role: "user", text: actionText }, { role: "model", text: d.story });
+          updateRpgHud(roll);
+          storyEl.textContent = d.story;
+          chEl.innerHTML = "";
+          (d.choices || ["Explore ahead", "Inspect area", "Rest"]).forEach(function(ch) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "text-left px-3 py-2 rounded-xl bg-slate-800 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs text-cyan-100 font-bold";
+            b.textContent = "▶ " + ch;
+            b.onclick = function() { rpgTurn(ch); };
+            chEl.appendChild(b);
+          });
+          if (typeof addXp === "function") addXp(15, "AI RPG Turn");
+        });
+      }
+
+      window.v32RpgStart = function(theme) {
+        rpg = { theme: theme, hp: 100, gold: 25, lvl: 1, inv: ["Laser Compass", "Energy Apple"], history: [] };
+        updateRpgHud("--");
+        rpgTurn("Start a brand new adventure in " + theme);
+      };
+
+      // --- 4. LIVE AI VOICE TRANSLATOR ---
+      var lastTranslated = "";
+      var lastLangCode = "hi-IN";
+      window.v32RunTranslate = function() {
+        var inp = document.getElementById("v32TransInput");
+        var sel = document.getElementById("v32TransLang");
+        var box = document.getElementById("v32TransOutBox");
+        var out = document.getElementById("v32TransResult");
+        if (!inp || !sel || !box || !out) return;
+        var text = inp.value.trim();
+        if (!text) return;
+        var parts = sel.value.split("|");
+        var langName = parts[0];
+        lastLangCode = parts[1] || "en-US";
+        box.classList.remove("hidden");
+        out.textContent = "🌐 Translating to " + langName + "...";
+        window.jarvisProCallAI("Translate this to natural " + langName + ". Output ONLY the translation on line 1, and a simple English pronunciation guide on line 2:\n" + text, { maxTokens: 260 })
+          .then(function(res) {
+            var ans = (res && res.live && res.text) ? res.text.trim() : text;
+            lastTranslated = ans.split("\n")[0];
+            out.textContent = ans;
+            window.v32SpeakTranslation();
+          });
+      };
+      window.v32SpeakTranslation = function() {
+        if (!lastTranslated || !window.speechSynthesis) return;
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(lastTranslated);
+          u.lang = lastLangCode;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      };
+      window.v32TransVoice = function() {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+        var rec = new SR();
+        rec.lang = "en-US";
+        rec.onresult = function(ev) {
+          var heard = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+          var inp = document.getElementById("v32TransInput");
+          if (inp && heard) { inp.value = heard; window.v32RunTranslate(); }
+        };
+        try { rec.start(); } catch (e) {}
+      };
+
+      // --- 5. SHARE APP COPY URL ---
+      window.v32CopySiteUrl = function() {
+        if (navigator.clipboard) navigator.clipboard.writeText("https://jarvis-ai-official.pages.dev/").catch(function() {});
+        if (window.showToast) window.showToast("📋 Link copied! Share it with friends.", "success");
+      };
+
+      // Hook 3D Earth boot when tab opens
+      if (typeof window.switchProAiTab === "function") {
+        var origSw32 = window.switchProAiTab;
+        window.switchProAiTab = function(tab) {
+          origSw32(tab);
+          if (tab === "globe") {
+            if (window.THREE) {
+              setTimeout(initGlobe3D, 60);
+            } else {
+              var s = document.createElement("script");
+              s.src = "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js";
+              s.onload = function() { setTimeout(initGlobe3D, 60); };
+              document.head.appendChild(s);
+            }
+          }
+        };
+      }
+
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "🎨", name: "Live Whiteboard", sub: "Draw + AI Solver", run: function() { window.openProAiSuite("whiteboard"); } },
+          { icon: "🌍", name: "3D Earth Globe", sub: "ISS + Live Facts", run: function() { window.openProAiSuite("globe"); } },
+          { icon: "⚔️", name: "AI RPG Quest", sub: "Infinite Game Master", run: function() { window.openProAiSuite("rpg"); } },
+          { icon: "🌐", name: "Voice Translator", sub: "6 Live Languages", run: function() { window.openProAiSuite("translate"); } },
+          { icon: "📱", name: "Share & APK", sub: "QR Code + Download", run: function() { window.openProAiSuite("shareapp"); } }
         );
       }
     })();
