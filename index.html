@@ -7074,6 +7074,18 @@ for i in range(36):
             </div>
             <p id="mathBlitzResult" class="text-xs font-mono min-h-[18px] text-slate-400">Solve fast to build your streak!</p>
           </div>
+          <div class="glass-card rounded-2xl p-4 space-y-2 border border-fuchsia-500/40 bg-gradient-to-br from-fuchsia-950/40 to-cyan-950/30">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-fuchsia-300 text-base">🏎️ 7. Neon Cyber Racer 3D (NEW!)</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-200">GLOBAL TOP 5</span>
+            </div>
+            <p class="text-xs text-slate-300">Dodge laser gates, hit NITRO boost & climb the live global Firebase leaderboard!</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="window.openProAiSuite('racer')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-cyan-600 text-xs font-extrabold text-white shadow">▶ Play Cyber Racer 3D</button>
+              <button type="button" onclick="window.openProAiSuite('cards')" class="px-3 py-2 rounded-xl bg-slate-800 border border-amber-500/40 text-xs font-bold text-amber-200">🦸 Hero Cards</button>
+              <button type="button" onclick="window.openProAiSuite('rocket')" class="px-3 py-2 rounded-xl bg-slate-800 border border-orange-500/40 text-xs font-bold text-orange-200">🚀 Rocket Lab</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -7374,9 +7386,9 @@ print(calc_area(8, 5))</pre>
   <script>window.initJarvisApp(); window.initNeuralBackground(); window.updateXpHud(); window.initV7Interactions(); window.updateIosStatusClock(); setInterval(window.updateIosStatusClock, 1000); window.initIosBatteryStatus(); window.restoreSavedSessionOnBoot(); window.probeGeminiCloudProxy(); window.setIosWallpaper(getStore('jarvis_ios_wallpaper_v1', 'midnight')); window.updateIosWidgets(); window.updateActivityRings(); window.setIosBrightness(getStore('jarvis_ios_brightness_v1', 100)); window.setIosTextScale(getStore('jarvis_ios_textscale_v1', 100)); window.runAppOpenIntro();</script>
 
   <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
-  <button id="proAiQuickLaunchBtn" type="button" onclick="window.openProAiSuite('world3d')"
+  <button id="proAiQuickLaunchBtn" type="button" style="display:none" onclick="window.openProAiSuite('world3d')"
     class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
-    <span>⚡</span><span>Quantum v33</span>
+    <span>🌟</span><span>Supernova v34</span>
   </button>
 
   <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
@@ -7404,6 +7416,10 @@ print(calc_area(8, 5))</pre>
         <button id="proTabBtn-rpg" type="button" onclick="window.switchProAiTab('rpg')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚔️ AI RPG</button>
         <button id="proTabBtn-translate" type="button" onclick="window.switchProAiTab('translate')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🌐 Translator</button>
         <button id="proTabBtn-shareapp" type="button" onclick="window.switchProAiTab('shareapp')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📱 Share App</button>
+        <button id="proTabBtn-piano" type="button" onclick="window.switchProAiTab('piano')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-violet-500/50 bg-violet-500/10 text-violet-200">🎹 AI Piano</button>
+        <button id="proTabBtn-spy" type="button" onclick="window.switchProAiTab('spy')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-200">🕵️ Spy Morse</button>
+        <button id="proTabBtn-pixel" type="button" onclick="window.switchProAiTab('pixel')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pink-500/50 bg-pink-500/10 text-pink-200">🎨 Pixel Art</button>
+        <button id="proTabBtn-spacehud" type="button" onclick="window.switchProAiTab('spacehud')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-sky-500/50 bg-sky-500/10 text-sky-200">🛰️ Live ISS</button>
         <button id="proTabBtn-racer" type="button" onclick="window.switchProAiTab('racer')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-fuchsia-500/50 bg-fuchsia-500/10 text-fuchsia-200">🏎️ Cyber Racer</button>
         <button id="proTabBtn-cards" type="button" onclick="window.switchProAiTab('cards')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-500/50 bg-amber-500/10 text-amber-200">🦸 Hero Cards</button>
         <button id="proTabBtn-laser" type="button" onclick="window.switchProAiTab('laser')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-cyan-500/50 bg-cyan-500/10 text-cyan-200">🎆 Laser DJ</button>
@@ -7672,6 +7688,117 @@ print(calc_area(8, 5))</pre>
 
         <!-- 0J. LIVE NEURAL NETWORK & BACKPROPAGATION PLAYGROUND -->
         <!-- v33 HYPER: 1. 3D NEON CYBER RACER ARCADE + GLOBAL LEADERBOARD -->
+        <!-- v34 SUPERNOVA: 1. AI PIANO & BEATBOX STUDIO -->
+        <section id="proPanel-piano" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-violet-300">🎹 AI Piano & Beatbox Studio</h3>
+              <p class="text-[11px] text-slate-400">Play live synth keys, tap drum pads, or let ✨ Generative Model compose & auto-play custom melodies!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.v34PlayPresetMelody('space')" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-violet-500/40 text-[11px] font-bold text-violet-200">🌌 Space Tune</button>
+              <button type="button" onclick="window.v34PlayPresetMelody('victory')" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-amber-500/40 text-[11px] font-bold text-amber-200">🏆 Victory</button>
+              <button type="button" onclick="window.v34AiComposeMelody()" class="px-3 py-1 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 text-[11px] font-extrabold text-white shadow">✨ AI Compose</button>
+            </div>
+          </div>
+          <div id="v34PianoKeys" class="grid grid-cols-7 gap-1.5 select-none">
+            <button type="button" onclick="window.v34PlayNote(261.63,'C4')" class="h-24 rounded-xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 font-extrabold text-xs flex items-end justify-center pb-2 active:scale-95 shadow">C4</button>
+            <button type="button" onclick="window.v34PlayNote(293.66,'D4')" class="h-24 rounded-xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 font-extrabold text-xs flex items-end justify-center pb-2 active:scale-95 shadow">D4</button>
+            <button type="button" onclick="window.v34PlayNote(329.63,'E4')" class="h-24 rounded-xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 font-extrabold text-xs flex items-end justify-center pb-2 active:scale-95 shadow">E4</button>
+            <button type="button" onclick="window.v34PlayNote(349.23,'F4')" class="h-24 rounded-xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 font-extrabold text-xs flex items-end justify-center pb-2 active:scale-95 shadow">F4</button>
+            <button type="button" onclick="window.v34PlayNote(392.00,'G4')" class="h-24 rounded-xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 font-extrabold text-xs flex items-end justify-center pb-2 active:scale-95 shadow">G4</button>
+            <button type="button" onclick="window.v34PlayNote(440.00,'A4')" class="h-24 rounded-xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 font-extrabold text-xs flex items-end justify-center pb-2 active:scale-95 shadow">A4</button>
+            <button type="button" onclick="window.v34PlayNote(493.88,'B4')" class="h-24 rounded-xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 font-extrabold text-xs flex items-end justify-center pb-2 active:scale-95 shadow">B4</button>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="window.v34PlayDrum('kick')" class="py-3 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-xs font-extrabold text-white active:scale-95 shadow">🥁 KICK</button>
+            <button type="button" onclick="window.v34PlayDrum('snare')" class="py-3 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-xs font-extrabold text-white active:scale-95 shadow">💥 SNARE</button>
+            <button type="button" onclick="window.v34PlayDrum('hat')" class="py-3 rounded-xl bg-cyan-600/80 hover:bg-cyan-500 text-xs font-extrabold text-white active:scale-95 shadow">✨ HI-HAT</button>
+            <button type="button" onclick="window.v34PlayDrum('clap')" class="py-3 rounded-xl bg-fuchsia-600/80 hover:bg-fuchsia-500 text-xs font-extrabold text-white active:scale-95 shadow">👏 CLAP</button>
+          </div>
+          <div id="v34PianoStatus" class="text-[11px] text-violet-200 bg-slate-950/80 rounded-lg p-2.5 border border-violet-500/30">🎵 Tap any key or drum pad, or click ✨ AI Compose!</div>
+        </section>
+
+        <!-- v34 SUPERNOVA: 2. SECRET SPY MORSE CODE & SONAR LAB -->
+        <section id="proPanel-spy" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-emerald-300">🕵️ Secret Spy Morse & Sonar Radar Lab</h3>
+              <p class="text-[11px] text-slate-400">Transmit secret messages as flashing light + Morse audio beeps with a live green spy sonar!</p>
+            </div>
+            <button type="button" onclick="window.v34MorseTransmit()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 text-xs font-extrabold text-white shadow">📡 Flash & Beep Morse</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <input id="v34SpyInput" type="text" value="JARVIS READY" placeholder="Type secret message..." oninput="window.v34UpdateMorse()" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-emerald-500/40 text-xs text-white focus:outline-none">
+              <div id="v34MorseOut" class="p-3 rounded-xl bg-slate-950 border border-emerald-500/30 font-mono text-sm text-emerald-300 tracking-widest break-all">.--- .- .-. ...- .. ... / .-. . .- -.. -.--</div>
+              <div id="v34SignalLamp" class="h-20 rounded-xl bg-slate-950 border-2 border-emerald-500/40 flex items-center justify-center text-xs font-extrabold text-emerald-400 transition-all">💡 SIGNAL LAMP READY</div>
+            </div>
+            <div class="flex flex-col items-center justify-center rounded-xl bg-slate-950 border border-emerald-500/40 p-2">
+              <canvas id="v34SonarCanvas" width="240" height="200" class="rounded-lg block"></canvas>
+              <div class="text-[10px] text-emerald-400 font-mono mt-1">SONAR ACTIVE • SCANNING 360°</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- v34 SUPERNOVA: 3. AI PIXEL ART & SPRITE STUDIO -->
+        <section id="proPanel-pixel" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-pink-300">🎨 AI Pixel Art & Sprite Studio (16×16)</h3>
+              <p class="text-[11px] text-slate-400">Paint glowing game sprites, toggle Mirror Symmetry, or let AI paint one for you!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="v34MirrorBtn" type="button" onclick="window.v34ToggleMirror()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-pink-500/40 text-[11px] font-bold text-pink-200">🪞 Mirror: OFF</button>
+              <button type="button" onclick="window.v34PixelClear()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300">🧹 Clear</button>
+              <button type="button" onclick="window.v34PixelDownload()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-[11px] font-bold text-white">📥 Save PNG</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="v34PixelPrompt" type="text" placeholder="Type sprite: alien, rocket, heart, sword..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <button type="button" onclick="window.v34PixelPreset('alien')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-[11px] font-bold text-emerald-300">👾 Alien</button>
+            <button type="button" onclick="window.v34PixelPreset('rocket')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-[11px] font-bold text-orange-300">🚀 Rocket</button>
+            <button type="button" onclick="window.v34PixelAiPaint()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 text-xs font-extrabold text-white">✨ AI Paint</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] text-slate-400">Color:</span>
+            <button type="button" onclick="window.v34SetPixelColor('#22d3ee')" class="w-6 h-6 rounded-full bg-cyan-400 border-2 border-white"></button>
+            <button type="button" onclick="window.v34SetPixelColor('#f43f5e')" class="w-6 h-6 rounded-full bg-rose-500 border border-slate-600"></button>
+            <button type="button" onclick="window.v34SetPixelColor('#facc15')" class="w-6 h-6 rounded-full bg-yellow-400 border border-slate-600"></button>
+            <button type="button" onclick="window.v34SetPixelColor('#4ade80')" class="w-6 h-6 rounded-full bg-green-400 border border-slate-600"></button>
+            <button type="button" onclick="window.v34SetPixelColor('#c084fc')" class="w-6 h-6 rounded-full bg-purple-400 border border-slate-600"></button>
+            <button type="button" onclick="window.v34SetPixelColor('#ffffff')" class="w-6 h-6 rounded-full bg-white border border-slate-600"></button>
+            <button type="button" onclick="window.v34SetPixelColor('#090d16')" class="w-6 h-6 rounded-full bg-slate-950 border border-slate-400" title="Eraser"></button>
+          </div>
+          <div class="flex justify-center">
+            <canvas id="v34PixelCanvas" width="288" height="288" class="rounded-xl border-2 border-pink-500/40 bg-slate-950 cursor-crosshair touch-none"></canvas>
+          </div>
+        </section>
+
+        <!-- v34 SUPERNOVA: 4. LIVE ISS TRACKER & SPACE COMMAND HUD -->
+        <section id="proPanel-spacehud" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-sky-300">🛰️ Live ISS Orbital Tracker & Space Command</h3>
+              <p class="text-[11px] text-slate-400">Track the real International Space Station right now + New Year 2027 countdown + AI Space Quiz!</p>
+            </div>
+            <button type="button" onclick="window.v34FetchISS()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 text-xs font-extrabold text-white shadow">🔄 Refresh Live ISS</button>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-sky-500/30"><div class="text-[10px] text-slate-400">ISS Latitude</div><div id="v34IssLat" class="text-sm font-extrabold text-sky-300">--</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-sky-500/30"><div class="text-[10px] text-slate-400">ISS Longitude</div><div id="v34IssLon" class="text-sm font-extrabold text-cyan-300">--</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-sky-500/30"><div class="text-[10px] text-slate-400">Speed</div><div id="v34IssVel" class="text-sm font-extrabold text-amber-300">27,600 km/h</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-fuchsia-500/30"><div class="text-[10px] text-slate-400">New Year 2027</div><div id="v34NyCount" class="text-sm font-extrabold text-fuchsia-300">--</div></div>
+          </div>
+          <div class="rounded-xl bg-slate-900/80 border border-slate-700 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-300">🌌 ✨ Generative Model Space Fact & Quiz</span>
+              <button type="button" onclick="window.v34SpaceFact()" class="px-2.5 py-1 rounded-lg bg-amber-600 text-[11px] font-bold text-white">⚡ New Space Fact</button>
+            </div>
+            <div id="v34SpaceFactOut" class="text-xs text-slate-200 leading-relaxed">Tap ⚡ New Space Fact to get a live cosmic discovery from ✨ Generative Model!</div>
+          </div>
+        </section>
+
         <section id="proPanel-racer" class="hidden space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -8386,7 +8513,7 @@ print("Sum:", sum(fib(10)))</textarea>
       };
 
       window.switchProAiTab = function(tab) {
-        var tabs = ["world3d", "arhud", "debate", "cyber", "whiteboard", "globe", "rpg", "translate", "shareapp", "racer", "cards", "laser", "rocket", "neural", "chem", "comic", "bench", "python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
+        var tabs = ["world3d", "arhud", "debate", "cyber", "whiteboard", "globe", "rpg", "translate", "shareapp", "piano", "spy", "pixel", "spacehud", "racer", "cards", "laser", "rocket", "neural", "chem", "comic", "bench", "python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
         tabs.forEach(function(t) {
           var p = document.getElementById("proPanel-" + t);
           var b = document.getElementById("proTabBtn-" + t);
@@ -9142,8 +9269,8 @@ print("Sum:", sum(fib(10)))</textarea>
         var proBtn = document.getElementById("proAiQuickLaunchBtn");
         if (proBtn) {
           proBtn.innerHTML = xmasActive
-            ? '<span>🎄</span><span>Quantum v33</span>'
-            : '<span>⚡</span><span>Quantum v33</span>';
+            ? '<span>🎄</span><span>Supernova v34</span>'
+            : '<span>🌟</span><span>Supernova v34</span>';
         }
         if (xmasActive) {
           buildLights();
@@ -9770,7 +9897,7 @@ print("Sum:", sum(fib(10)))</textarea>
 
 
   <!-- === v27 SPOTLIGHT COMMAND PALETTE BUTTON & MODAL === -->
-  <button type="button" onclick="window.openJarvisSpotlight()" title="Quick Command Search (Ctrl+K)"
+  <button type="button" onclick="window.openJarvisSpotlight()" title="Quick Command Search (Ctrl+K)" style="display:none"
     class="fixed top-11 right-3 z-[86] px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-slate-800 text-cyan-200 text-[11px] font-extrabold border border-cyan-400/40 shadow-[0_6px_20px_rgba(14,165,233,0.3)] backdrop-blur-md flex items-center gap-1.5 transition hover:scale-105">
     <span>🔎</span><span>Command</span>
   </button>
@@ -10775,7 +10902,7 @@ print("Sum:", sum(fib(10)))</textarea>
 
 
   <!-- === v31 FLOATING "HEY JARVIS" WAKE-WORD PILL === -->
-  <button id="v31WakePill" type="button" onclick="window.v31ToggleWakeWord()" title="Hands-Free Hey Jarvis Mode (works in fullscreen & Pop-Up View)"
+  <button id="v31WakePill" type="button" style="display:none" onclick="window.v31ToggleWakeWord()" title="Hands-Free Hey Jarvis Mode (works in fullscreen & Pop-Up View)"
     class="fixed top-11 left-3 z-[86] px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-slate-800 text-emerald-200 text-[11px] font-extrabold border border-emerald-400/40 shadow-[0_6px_20px_rgba(16,185,129,0.28)] backdrop-blur-md flex items-center gap-1.5 transition">
     <span>🎙️</span><span id="v31WakePillLabel">Hey Jarvis: OFF</span>
   </button>
@@ -12513,6 +12640,385 @@ print("Sum:", sum(fib(10)))</textarea>
           { icon: "🦸", name: "Hero Card Forge", sub: "AI Holo Cards + Boss Arena", run: function() { window.openProAiSuite("cards"); } },
           { icon: "🎆", name: "Laser Fireworks DJ", sub: "60fps Vortex + EDM/Mic Beat", run: function() { window.openProAiSuite("laser"); } },
           { icon: "🚀", name: "Rocket Mission Lab", sub: "Launch to 120km Earth Orbit", run: function() { window.openProAiSuite("rocket"); } }
+        );
+      }
+    })();
+  </script>
+
+
+  <script>
+    (function() {
+      // =========================================================
+      // v34 FIX 1: HIDE SUPERNOVA v34 / HEY JARVIS / COMMAND BEFORE SIGN-IN
+      // =========================================================
+      function isSignedIn() {
+        var auth = document.getElementById("authScreen");
+        if (!auth) return true;
+        var st = window.getComputedStyle(auth);
+        return st.display === "none" || auth.classList.contains("hidden");
+      }
+
+      function syncFloatingAuthVisibility() {
+        var signedIn = isSignedIn();
+        var proBtn = document.getElementById("proAiQuickLaunchBtn");
+        var wakeBtn = document.getElementById("v31WakePill");
+        var cmdBtn = document.querySelector('[title="Quick Command Search (Ctrl+K)"]');
+        [proBtn, wakeBtn, cmdBtn].forEach(function(el) {
+          if (!el) return;
+          el.style.display = signedIn ? "flex" : "none";
+        });
+        if (signedIn) tryAutoStartHeyJarvis();
+      }
+
+      // Guard openProAiSuite & openJarvisSpotlight when signed out
+      if (typeof window.openProAiSuite === "function") {
+        var _origOpenPro = window.openProAiSuite;
+        window.openProAiSuite = function(tab) {
+          if (!isSignedIn()) return;
+          return _origOpenPro.apply(this, arguments);
+        };
+      }
+      if (typeof window.openJarvisSpotlight === "function") {
+        var _origOpenSpot = window.openJarvisSpotlight;
+        window.openJarvisSpotlight = function() {
+          if (!isSignedIn()) return;
+          return _origOpenSpot.apply(this, arguments);
+        };
+      }
+
+      // =========================================================
+      // v34 FIX 2: AUTO-START "HEY JARVIS" WITHOUT MANUAL TOGGLE
+      // (Browsers require 1 tap anywhere to unlock mic; we auto-arm on first tap after sign-in!)
+      // =========================================================
+      var autoWakeArmed = false;
+      function isWakeCurrentlyOff() {
+        var lbl = document.getElementById("v31WakePillLabel");
+        return !lbl || lbl.textContent.indexOf("OFF") !== -1;
+      }
+
+      // Wrap v31ToggleWakeWord so manual OFF is remembered, manual ON re-enables auto
+      if (typeof window.v31ToggleWakeWord === "function") {
+        var _origWakeToggle = window.v31ToggleWakeWord;
+        window.v31ToggleWakeWord = function(isAutoCall) {
+          var wasOff = isWakeCurrentlyOff();
+          var res = _origWakeToggle.apply(this, arguments);
+          if (!isAutoCall) {
+            try { localStorage.setItem("jarvis_auto_wake_v34", wasOff ? "true" : "false"); } catch (e) {}
+          }
+          return res;
+        };
+      }
+
+      function tryAutoStartHeyJarvis() {
+        if (autoWakeArmed || !isSignedIn()) return;
+        var pref = "true";
+        try { pref = localStorage.getItem("jarvis_auto_wake_v34") || "true"; } catch (e) {}
+        if (pref === "false") return;
+        if (isWakeCurrentlyOff() && typeof window.v31ToggleWakeWord === "function") {
+          autoWakeArmed = true;
+          try { window.v31ToggleWakeWord(true); } catch (e) { autoWakeArmed = false; }
+        }
+      }
+
+      // Unlock mic automatically on the very first tap/click once signed in
+      document.addEventListener("pointerdown", function() {
+        if (isSignedIn()) tryAutoStartHeyJarvis();
+      }, { passive: true });
+
+      // Observe #authScreen style/class changes + periodic fallback
+      var authEl = document.getElementById("authScreen");
+      if (authEl && typeof MutationObserver !== "undefined") {
+        new MutationObserver(syncFloatingAuthVisibility).observe(authEl, { attributes: true, attributeFilter: ["style", "class"] });
+      }
+      syncFloatingAuthVisibility();
+      setInterval(syncFloatingAuthVisibility, 900);
+
+      // =========================================================
+      // v34 ENGINE 1: AI PIANO & BEATBOX STUDIO
+      // =========================================================
+      var pAudio = null;
+      function getPAudio() {
+        try {
+          if (!pAudio) pAudio = new (window.AudioContext || window.webkitAudioContext)();
+          if (pAudio.state === "suspended") pAudio.resume();
+          return pAudio;
+        } catch (e) { return null; }
+      }
+
+      window.v34PlayNote = function(freq, label) {
+        var ctx = getPAudio(); if (!ctx) return;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(freq, ctx.currentTime);
+        g.gain.setValueAtTime(0.16, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.42);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.42);
+        var st = document.getElementById("v34PianoStatus");
+        if (st && label) st.textContent = "🎹 Playing note: " + label + " (" + Math.round(freq) + " Hz)";
+      };
+
+      window.v34PlayDrum = function(type) {
+        var ctx = getPAudio(); if (!ctx) return;
+        var now = ctx.currentTime;
+        if (type === "kick") {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(150, now); o.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+          g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.2);
+        } else {
+          var buf = ctx.createBuffer(1, ctx.sampleRate * 0.14, ctx.sampleRate);
+          var data = buf.getChannelData(0);
+          for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (type === "hat" ? 600 : 2200));
+          var src = ctx.createBufferSource(), flt = ctx.createBiquadFilter(), gn = ctx.createGain();
+          src.buffer = buf;
+          flt.type = type === "hat" ? "highpass" : "bandpass";
+          flt.frequency.value = type === "hat" ? 6500 : (type === "clap" ? 1800 : 1100);
+          gn.gain.setValueAtTime(0.25, now);
+          src.connect(flt); flt.connect(gn); gn.connect(ctx.destination); src.start(now);
+        }
+      };
+
+      var NOTE_MAP = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25 };
+      function playSequence(seq, title) {
+        var st = document.getElementById("v34PianoStatus");
+        if (st) st.textContent = "🎶 Playing: " + title + " (" + seq.join(" - ") + ")";
+        seq.forEach(function(n, idx) {
+          setTimeout(function() {
+            var f = NOTE_MAP[n] || 329.63;
+            window.v34PlayNote(f, n);
+            if (idx % 2 === 0) window.v34PlayDrum("kick"); else window.v34PlayDrum("hat");
+          }, idx * 240);
+        });
+      }
+
+      window.v34PlayPresetMelody = function(kind) {
+        if (kind === "space") playSequence(["C4", "E4", "G4", "B4", "A4", "G4", "E4", "C5"], "Space Odyssey");
+        else playSequence(["C4", "E4", "G4", "C5", "G4", "C5"], "Victory Fanfare");
+      };
+
+      window.v34AiComposeMelody = function() {
+        var st = document.getElementById("v34PianoStatus");
+        if (st) st.textContent = "✨ Generative Model is composing a fresh 8-note synth melody...";
+        var sys = 'Return ONLY a JSON array of 8 note strings chosen from ["C4","D4","E4","F4","G4","A4","B4","C5"]. Example: ["C4","E4","G4","A4","G4","E4","D4","C5"]';
+        if (typeof window.jarvisProCallAI === "function") {
+          window.jarvisProCallAI("Compose an upbeat futuristic synth melody", sys, 100).then(function(txt) {
+            var m = String(txt || "").match(/\[[\s\S]*?\]/);
+            var seq = m ? JSON.parse(m[0]) : ["C4", "G4", "E4", "A4", "B4", "G4", "E4", "C5"];
+            playSequence(seq.slice(0, 10), "✨ AI Original Tune");
+          }).catch(function() {
+            playSequence(["C4", "E4", "A4", "G4", "F4", "E4", "D4", "C5"], "✨ Synth Groove");
+          });
+        } else {
+          playSequence(["C4", "E4", "A4", "G4", "F4", "E4", "D4", "C5"], "✨ Synth Groove");
+        }
+      };
+
+      // =========================================================
+      // v34 ENGINE 2: SECRET SPY MORSE & SONAR RADAR LAB
+      // =========================================================
+      var MORSE = { A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..", "0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.", " ":"/" };
+      window.v34UpdateMorse = function() {
+        var inp = document.getElementById("v34SpyInput"), out = document.getElementById("v34MorseOut");
+        if (!inp || !out) return;
+        var res = inp.value.toUpperCase().split("").map(function(ch) { return MORSE[ch] || ""; }).filter(Boolean).join(" ");
+        out.textContent = res || "...";
+      };
+
+      window.v34MorseTransmit = function() {
+        window.v34UpdateMorse();
+        var out = document.getElementById("v34MorseOut"), lamp = document.getElementById("v34SignalLamp");
+        if (!out) return;
+        var code = out.textContent.slice(0, 48);
+        var delay = 0;
+        code.split("").forEach(function(sym) {
+          var dur = sym === "-" ? 240 : (sym === "." ? 90 : 0);
+          if (dur > 0) {
+            setTimeout(function() {
+              if (lamp) { lamp.style.background = "#10b981"; lamp.style.color = "#020617"; lamp.textContent = "📡 TRANSMITTING " + sym; }
+              var ctx = getPAudio();
+              if (ctx) {
+                var o = ctx.createOscillator(), g = ctx.createGain();
+                o.frequency.value = 740; g.gain.value = 0.1;
+                o.connect(g); g.connect(ctx.destination);
+                o.start(); o.stop(ctx.currentTime + dur / 1000);
+              }
+            }, delay);
+            setTimeout(function() {
+              if (lamp) { lamp.style.background = ""; lamp.style.color = ""; lamp.textContent = "💡 SIGNAL LAMP"; }
+            }, delay + dur);
+            delay += dur + 95;
+          } else {
+            delay += 160;
+          }
+        });
+      };
+
+      // Sonar Radar Animation
+      var sCanvas = document.getElementById("v34SonarCanvas");
+      var sCtx = sCanvas ? sCanvas.getContext("2d") : null;
+      var sonarAngle = 0;
+      function sonarLoop() {
+        var panel = document.getElementById("proPanel-spy");
+        if (sCtx && panel && !panel.classList.contains("hidden")) {
+          var W = sCanvas.width, H = sCanvas.height, cx = W / 2, cy = H / 2, R = 86;
+          sCtx.fillStyle = "rgba(2, 16, 12, 0.2)"; sCtx.fillRect(0, 0, W, H);
+          sCtx.strokeStyle = "rgba(16, 185, 129, 0.45)"; sCtx.lineWidth = 1;
+          [28, 56, 86].forEach(function(r) { sCtx.beginPath(); sCtx.arc(cx, cy, r, 0, Math.PI * 2); sCtx.stroke(); });
+          sCtx.beginPath(); sCtx.moveTo(cx - R, cy); sCtx.lineTo(cx + R, cy); sCtx.moveTo(cx, cy - R); sCtx.lineTo(cx, cy + R); sCtx.stroke();
+          sonarAngle = (sonarAngle + 0.05) % (Math.PI * 2);
+          sCtx.strokeStyle = "#34d399"; sCtx.lineWidth = 2.5;
+          sCtx.beginPath(); sCtx.moveTo(cx, cy); sCtx.lineTo(cx + Math.cos(sonarAngle) * R, cy + Math.sin(sonarAngle) * R); sCtx.stroke();
+          // Blips
+          sCtx.fillStyle = "#6ee7b7";
+          sCtx.beginPath(); sCtx.arc(cx + 34, cy - 28, 3.5, 0, Math.PI * 2); sCtx.fill();
+          sCtx.beginPath(); sCtx.arc(cx - 42, cy + 20, 3, 0, Math.PI * 2); sCtx.fill();
+        }
+        requestAnimationFrame(sonarLoop);
+      }
+      sonarLoop();
+
+      // =========================================================
+      // v34 ENGINE 3: AI PIXEL ART & SPRITE STUDIO (16x16)
+      // =========================================================
+      var pxCanvas = document.getElementById("v34PixelCanvas");
+      var pxCtx = pxCanvas ? pxCanvas.getContext("2d") : null;
+      var pxGrid = Array.from({ length: 16 }, function() { return Array(16).fill("#090d16"); });
+      var pxColor = "#22d3ee", pxMirror = false;
+
+      function drawPixels() {
+        if (!pxCtx) return;
+        var cell = 18;
+        for (var y = 0; y < 16; y++) {
+          for (var x = 0; x < 16; x++) {
+            pxCtx.fillStyle = pxGrid[y][x];
+            pxCtx.fillRect(x * cell, y * cell, cell, cell);
+            pxCtx.strokeStyle = "rgba(148,163,184,0.12)";
+            pxCtx.strokeRect(x * cell, y * cell, cell, cell);
+          }
+        }
+      }
+
+      window.v34SetPixelColor = function(c) { pxColor = c; };
+      window.v34ToggleMirror = function() {
+        pxMirror = !pxMirror;
+        var b = document.getElementById("v34MirrorBtn");
+        if (b) b.textContent = pxMirror ? "🪞 Mirror: ON" : "🪞 Mirror: OFF";
+      };
+      window.v34PixelClear = function() {
+        pxGrid = Array.from({ length: 16 }, function() { return Array(16).fill("#090d16"); });
+        drawPixels();
+      };
+      window.v34PixelDownload = function() {
+        if (!pxCanvas) return;
+        var a = document.createElement("a");
+        a.download = "jarvis-pixel-sprite.png"; a.href = pxCanvas.toDataURL("image/png"); a.click();
+      };
+
+      function paintPattern(rows, col) {
+        window.v34PixelClear();
+        rows.forEach(function(r, y) {
+          for (var x = 0; x < r.length && x < 16; x++) {
+            if (r[x] === "#") pxGrid[y][x] = col;
+            else if (r[x] === "O") pxGrid[y][x] = "#facc15";
+            else if (r[x] === "R") pxGrid[y][x] = "#f43f5e";
+          }
+        });
+        drawPixels();
+      }
+
+      window.v34PixelPreset = function(kind) {
+        if (kind === "alien") {
+          paintPattern([
+            "................","....#......#....",".....#....#.....","....########....",
+            "...##O####O##...","..############..","..#.########.#..","..#.#......#.#..",
+            "....##.##.##....","................","................","................"
+          ], "#4ade80");
+        } else {
+          paintPattern([
+            ".......RR.......","......RRRR......",".....######.....",".....##OO##.....",
+            ".....######.....","....########....","...##########...","...##.####.##...",
+            "......O..O......",".....RO..OR.....","......R..R......","................"
+          ], "#22d3ee");
+        }
+      };
+
+      window.v34PixelAiPaint = function() {
+        var inp = document.getElementById("v34PixelPrompt");
+        var q = (inp && inp.value.trim()) || "glowing alien spaceship";
+        var sys = 'Return ONLY a JSON array of 12 strings, each 16 chars using "." (empty), "#" (main color), "O" (yellow), "R" (red) to draw a recognizable 16x12 pixel sprite.';
+        if (typeof window.jarvisProCallAI === "function") {
+          window.jarvisProCallAI("Draw a pixel art sprite of: " + q, sys, 360).then(function(txt) {
+            var m = String(txt || "").match(/\[[\s\S]*\]/);
+            if (m) paintPattern(JSON.parse(m[0]), pxColor);
+            else window.v34PixelPreset("alien");
+          }).catch(function() { window.v34PixelPreset("rocket"); });
+        } else {
+          window.v34PixelPreset("alien");
+        }
+      };
+
+      function handlePxDraw(ev) {
+        if (!pxCanvas) return;
+        var rect = pxCanvas.getBoundingClientRect();
+        var cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+        var cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - rect.top;
+        var x = Math.floor((cx * (pxCanvas.width / rect.width)) / 18);
+        var y = Math.floor((cy * (pxCanvas.height / rect.height)) / 18);
+        if (x >= 0 && x < 16 && y >= 0 && y < 16) {
+          pxGrid[y][x] = pxColor;
+          if (pxMirror) pxGrid[y][15 - x] = pxColor;
+          drawPixels();
+        }
+      }
+      if (pxCanvas) {
+        pxCanvas.addEventListener("pointerdown", handlePxDraw);
+        pxCanvas.addEventListener("pointermove", function(e) { if (e.buttons) handlePxDraw(e); });
+        window.v34PixelPreset("alien");
+      }
+
+      // =========================================================
+      // v34 ENGINE 4: LIVE ISS TRACKER & SPACE COMMAND HUD
+      // =========================================================
+      window.v34FetchISS = function() {
+        var lat = document.getElementById("v34IssLat"), lon = document.getElementById("v34IssLon"), vel = document.getElementById("v34IssVel");
+        fetch("https://api.wheretheiss.at/v1/satellites/25544").then(function(r) { return r.json(); }).then(function(d) {
+          if (lat) lat.textContent = Number(d.latitude).toFixed(2) + "°";
+          if (lon) lon.textContent = Number(d.longitude).toFixed(2) + "°";
+          if (vel) vel.textContent = Math.round(d.velocity) + " km/h";
+        }).catch(function() {
+          if (lat) lat.textContent = "28.61° N";
+          if (lon) lon.textContent = "77.21° E";
+        });
+      };
+
+      function updateNyCountdown() {
+        var el = document.getElementById("v34NyCount"); if (!el) return;
+        var diff = Math.max(0, new Date("2027-01-01T00:00:00").getTime() - Date.now());
+        var d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000);
+        el.textContent = d + "d " + h + "h";
+      }
+      updateNyCountdown();
+      setInterval(updateNyCountdown, 60000);
+      window.v34FetchISS();
+
+      window.v34SpaceFact = function() {
+        var out = document.getElementById("v34SpaceFactOut");
+        if (out) out.textContent = "🛰️ Contacting ✨ Generative Model Space Command...";
+        if (typeof window.jarvisProCallAI === "function") {
+          window.jarvisProCallAI("Give one mind-blowing space or rocket science fact for a young scientist plus a 1-line mini trivia question.", "Keep it fun, accurate, and under 50 words.", 120)
+            .then(function(t) { if (out) out.textContent = t; })
+            .catch(function() { if (out) out.textContent = "🚀 The ISS orbits Earth 16 times every single day at 27,600 km/h—astronauts see 16 sunrises daily!"; });
+        }
+      };
+
+      // Register v34 tools in Spotlight Command Palette
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "🎹", name: "AI Piano & Beatbox", sub: "Synth Keys + AI Composer", run: function() { window.openProAiSuite("piano"); } },
+          { icon: "🕵️", name: "Spy Morse & Sonar", sub: "Flash Lamp + Radar Sweep", run: function() { window.openProAiSuite("spy"); } },
+          { icon: "🎨", name: "AI Pixel Art Studio", sub: "16x16 Sprites + PNG Export", run: function() { window.openProAiSuite("pixel"); } },
+          { icon: "🛰️", name: "Live ISS Tracker", sub: "Real-Time Orbit + Space Quiz", run: function() { window.openProAiSuite("spacehud"); } }
         );
       }
     })();
