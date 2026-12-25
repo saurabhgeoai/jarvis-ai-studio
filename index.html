@@ -7388,7 +7388,7 @@ print(calc_area(8, 5))</pre>
   <!-- === v24 FLOATING PRO AI LAUNCHER + FULL PRO AI SUITE MODAL === -->
   <button id="proAiQuickLaunchBtn" type="button" style="display:none" onclick="window.openProAiSuite('world3d')"
     class="fixed bottom-14 right-3 z-[85] px-3.5 py-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white text-xs font-extrabold tracking-wide shadow-[0_8px_24px_rgba(14,165,233,0.45)] border border-cyan-300/40 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
-    <span>🌟</span><span>Supernova v34</span>
+    <span>👑</span><span>Limited v35</span>
   </button>
 
   <div id="proAiSuiteModal" class="fixed inset-0 z-[130] hidden flex-col p-2.5 sm:p-4 overflow-hidden">
@@ -7416,6 +7416,10 @@ print(calc_area(8, 5))</pre>
         <button id="proTabBtn-rpg" type="button" onclick="window.switchProAiTab('rpg')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">⚔️ AI RPG</button>
         <button id="proTabBtn-translate" type="button" onclick="window.switchProAiTab('translate')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">🌐 Translator</button>
         <button id="proTabBtn-shareapp" type="button" onclick="window.switchProAiTab('shareapp')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-700/70 text-slate-300">📱 Share App</button>
+        <button id="proTabBtn-vippass" type="button" onclick="window.switchProAiTab('vippass')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-400/70 bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-200">👑 VIP Pass</button>
+        <button id="proTabBtn-haptics" type="button" onclick="window.switchProAiTab('haptics')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-rose-400/60 bg-rose-500/15 text-rose-200">📳 App Haptics</button>
+        <button id="proTabBtn-lootbox" type="button" onclick="window.switchProAiTab('lootbox')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-yellow-400/60 bg-yellow-500/15 text-yellow-200">🎁 Loot Box</button>
+        <button id="proTabBtn-appvault" type="button" onclick="window.switchProAiTab('appvault')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-emerald-400/60 bg-emerald-500/15 text-emerald-200">📱 App Boost</button>
         <button id="proTabBtn-piano" type="button" onclick="window.switchProAiTab('piano')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-violet-500/50 bg-violet-500/10 text-violet-200">🎹 AI Piano</button>
         <button id="proTabBtn-spy" type="button" onclick="window.switchProAiTab('spy')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 text-emerald-200">🕵️ Spy Morse</button>
         <button id="proTabBtn-pixel" type="button" onclick="window.switchProAiTab('pixel')" class="pro-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-pink-500/50 bg-pink-500/10 text-pink-200">🎨 Pixel Art</button>
@@ -7689,6 +7693,106 @@ print(calc_area(8, 5))</pre>
         <!-- 0J. LIVE NEURAL NETWORK & BACKPROPAGATION PLAYGROUND -->
         <!-- v33 HYPER: 1. 3D NEON CYBER RACER ARCADE + GLOBAL LEADERBOARD -->
         <!-- v34 SUPERNOVA: 1. AI PIANO & BEATBOX STUDIO -->
+        <!-- v35 APP LIMITED EDITION: 1. FOUNDER'S GOLD VIP PASS & LUXURY THEME -->
+        <section id="proPanel-vippass" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-amber-300">👑 App Limited Edition — Founder's Gold VIP Pass</h3>
+              <p class="text-[11px] text-slate-400">Exclusive Android App Collector's Edition! Mint your serialized Gold Pass & unlock the 24K Gold VIP Theme.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span id="v35AppModeBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/60 text-[11px] font-extrabold text-amber-200">📱 Checking App Mode...</span>
+              <button id="v35GoldThemeBtn" type="button" onclick="window.v35ToggleGoldTheme()" class="px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 text-[11px] font-extrabold text-slate-950 shadow">✨ 24K Gold Theme: OFF</button>
+              <button type="button" onclick="window.v35DownloadVipPass()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-[11px] font-bold text-white">📥 Save Pass PNG</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+            <div class="flex justify-center">
+              <canvas id="v35VipCanvas" width="380" height="230" class="rounded-2xl border-2 border-amber-400/70 shadow-2xl max-w-full bg-slate-950"></canvas>
+            </div>
+            <div class="rounded-xl bg-slate-900/85 border border-amber-500/40 p-3 space-y-2.5 text-xs">
+              <div class="font-extrabold text-amber-300">🌟 Limited Edition Perks</div>
+              <ul class="space-y-1 text-[11px] text-slate-300">
+                <li>• Serialized <b>#0001 Founder's Gold Holo Pass</b> with your name</li>
+                <li>• Exclusive <b>24K Obsidian & Gold</b> luxury UI glow</li>
+                <li>• Android <b>Hardware Vibration DJ</b> + Shake-to-Summon</li>
+                <li>• Unlimited <b>Golden Mystery Loot Crates</b> & Collector Badges</li>
+              </ul>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <input id="v35VipNameInput" type="text" placeholder="Custom VIP Name (e.g. Shashwat)" oninput="window.v35DrawVipPass()" class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg bg-slate-950 border border-amber-500/40 text-xs text-amber-100">
+                <a href="https://jarvis-ai-official.pages.dev/jarvis-ai-studio.apk" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-rose-500 text-xs font-extrabold text-white shadow">📲 Get App APK</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- v35 APP LIMITED EDITION: 2. ANDROID HAPTICS DJ & SHAKE-TO-SUMMON -->
+        <section id="proPanel-haptics" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-rose-300">📳 App Haptics DJ & Shake-to-Summon</h3>
+              <p class="text-[11px] text-slate-400">Feel real Android phone vibration patterns synced with neon bass shockwaves + shake your phone for a surprise!</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="v35ShakeBtn" type="button" onclick="window.v35ToggleShake()" class="px-3 py-1 rounded-lg bg-rose-600/80 text-[11px] font-extrabold text-white">📳 Shake Sensor: OFF</button>
+              <button type="button" onclick="window.v35TriggerShakeSurprise()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-amber-500/40 text-[11px] font-bold text-amber-200">🎲 Test Surprise</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button type="button" onclick="window.v35PlayHaptic('heartbeat')" class="py-3 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-xs font-extrabold text-white active:scale-95">💓 Heartbeat</button>
+            <button type="button" onclick="window.v35PlayHaptic('laser')" class="py-3 rounded-xl bg-cyan-600/80 hover:bg-cyan-500 text-xs font-extrabold text-white active:scale-95">⚡ Laser Pulse</button>
+            <button type="button" onclick="window.v35PlayHaptic('rocket')" class="py-3 rounded-xl bg-orange-600/80 hover:bg-orange-500 text-xs font-extrabold text-white active:scale-95">🚀 Rocket</button>
+            <button type="button" onclick="window.v35PlayHaptic('sos')" class="py-3 rounded-xl bg-emerald-600/80 hover:bg-emerald-500 text-xs font-extrabold text-white active:scale-95">📡 Spy SOS</button>
+            <button type="button" onclick="window.v35PlayHaptic('victory')" class="py-3 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-xs font-extrabold text-white active:scale-95">🏆 Victory</button>
+          </div>
+          <div id="v35HapticStage" class="h-32 rounded-xl bg-slate-950 border border-rose-500/40 flex flex-col items-center justify-center text-center p-3 transition-all">
+            <div id="v35HapticEmoji" class="text-4xl">📳</div>
+            <div id="v35HapticMsg" class="text-xs font-bold text-rose-200 mt-1">Tap any pattern to buzz your Android phone + play bass!</div>
+          </div>
+        </section>
+
+        <!-- v35 APP LIMITED EDITION: 3. GOLDEN MYSTERY LOOT BOX & COLLECTOR VAULT -->
+        <section id="proPanel-lootbox" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-yellow-300">🎁 Limited Edition Mystery Loot Box</h3>
+              <p class="text-[11px] text-slate-400">Open glowing Golden Crates to unlock rare App Limited Edition collector badges & bonus XP!</p>
+            </div>
+            <button type="button" onclick="window.v35OpenLootBox()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-rose-500 text-xs font-extrabold text-slate-950 shadow active:scale-95">🎁 OPEN GOLDEN CRATE</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="v35CrateBox" class="h-44 rounded-2xl bg-gradient-to-br from-amber-950/70 via-slate-950 to-rose-950/60 border-2 border-amber-400/60 flex flex-col items-center justify-center p-4 text-center transition-transform">
+              <div id="v35CrateIcon" class="text-5xl">🎁</div>
+              <div id="v35CrateTitle" class="text-sm font-extrabold text-amber-200 mt-2">Tap OPEN GOLDEN CRATE!</div>
+              <div id="v35CrateRarity" class="text-[11px] text-slate-400 mt-0.5">Contains Mythic, Quantum & Founder Badges</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-slate-700 p-3 space-y-2">
+              <div class="text-xs font-extrabold text-amber-300">🏆 Your Unlocked Limited Badges</div>
+              <div id="v35BadgeVault" class="flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-2 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">Open a crate to start collecting!</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- v35 APP LIMITED EDITION: 4. APP SPEED BOOSTER & ONE-TAP REFRESH -->
+        <section id="proPanel-appvault" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-emerald-300">📱 App Speed Booster & Instant Update Hub</h3>
+              <p class="text-[11px] text-slate-400">Live device battery, network speed, App Mode diagnostics & 1-Tap Force Refresh (no Chrome settings needed!)</p>
+            </div>
+            <button type="button" onclick="window.v35ForceRefreshApp()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-xs font-extrabold text-slate-950 shadow">⚡ 1-Tap Clear Cache & Update</button>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-emerald-500/30"><div class="text-[10px] text-slate-400">Run Mode</div><div id="v35StatMode" class="text-xs font-extrabold text-emerald-300">--</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-cyan-500/30"><div class="text-[10px] text-slate-400">Battery</div><div id="v35StatBattery" class="text-xs font-extrabold text-cyan-300">--</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-amber-500/30"><div class="text-[10px] text-slate-400">Network</div><div id="v35StatNet" class="text-xs font-extrabold text-amber-300">--</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-fuchsia-500/30"><div class="text-[10px] text-slate-400">Edition</div><div class="text-xs font-extrabold text-fuchsia-300">v35 LIMITED</div></div>
+          </div>
+          <div id="v35BoostLog" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">✅ App Limited Edition v35 active. Whenever you deploy a new version on GitHub, just tap <b>⚡ 1-Tap Clear Cache & Update</b> right here!</div>
+        </section>
+
         <section id="proPanel-piano" class="hidden space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -8513,7 +8617,7 @@ print("Sum:", sum(fib(10)))</textarea>
       };
 
       window.switchProAiTab = function(tab) {
-        var tabs = ["world3d", "arhud", "debate", "cyber", "whiteboard", "globe", "rpg", "translate", "shareapp", "piano", "spy", "pixel", "spacehud", "racer", "cards", "laser", "rocket", "neural", "chem", "comic", "bench", "python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
+        var tabs = ["world3d", "arhud", "debate", "cyber", "whiteboard", "globe", "rpg", "translate", "shareapp", "vippass", "haptics", "lootbox", "appvault", "piano", "spy", "pixel", "spacehud", "racer", "cards", "laser", "rocket", "neural", "chem", "comic", "bench", "python", "builder", "study", "voice", "agent", "battle", "mindmap", "physics", "podcast", "memory", "3d", "graph", "synth"];
         tabs.forEach(function(t) {
           var p = document.getElementById("proPanel-" + t);
           var b = document.getElementById("proTabBtn-" + t);
@@ -9269,8 +9373,8 @@ print("Sum:", sum(fib(10)))</textarea>
         var proBtn = document.getElementById("proAiQuickLaunchBtn");
         if (proBtn) {
           proBtn.innerHTML = xmasActive
-            ? '<span>🎄</span><span>Supernova v34</span>'
-            : '<span>🌟</span><span>Supernova v34</span>';
+            ? '<span>🎄</span><span>Limited v35</span>'
+            : '<span>👑</span><span>Limited v35</span>';
         }
         if (xmasActive) {
           buildLights();
@@ -13019,6 +13123,251 @@ print("Sum:", sum(fib(10)))</textarea>
           { icon: "🕵️", name: "Spy Morse & Sonar", sub: "Flash Lamp + Radar Sweep", run: function() { window.openProAiSuite("spy"); } },
           { icon: "🎨", name: "AI Pixel Art Studio", sub: "16x16 Sprites + PNG Export", run: function() { window.openProAiSuite("pixel"); } },
           { icon: "🛰️", name: "Live ISS Tracker", sub: "Real-Time Orbit + Space Quiz", run: function() { window.openProAiSuite("spacehud"); } }
+        );
+      }
+    })();
+  </script>
+
+
+  <style>
+    body.jarvis-v35-gold-vip {
+      box-shadow: inset 0 0 90px rgba(251, 191, 36, 0.22);
+    }
+    body.jarvis-v35-gold-vip .glass-shell,
+    body.jarvis-v35-gold-vip .glass-card {
+      border-color: rgba(251, 191, 36, 0.55) !important;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.16) !important;
+    }
+    body.jarvis-v35-gold-vip #proAiQuickLaunchBtn {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24, #f43f5e) !important;
+      color: #020617 !important;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.7) !important;
+    }
+  </style>
+  <script>
+    (function() {
+      // === v35 APP LIMITED EDITION ENGINE ===
+      function isInstalledApp() {
+        try {
+          return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+                 (document.referrer && document.referrer.indexOf("android-app://") !== -1) ||
+                 window.navigator.standalone === true;
+        } catch (e) { return false; }
+      }
+
+      var isApp = isInstalledApp();
+      var modeBadge = document.getElementById("v35AppModeBadge");
+      var statMode = document.getElementById("v35StatMode");
+      if (modeBadge) modeBadge.textContent = isApp ? "👑 ANDROID APP UNLOCKED" : "🌐 Web Preview (App VIP Active)";
+      if (statMode) statMode.textContent = isApp ? "📱 Native App" : "🌐 Browser";
+
+      // 1. 24K GOLD VIP THEME TOGGLE
+      function applyGoldTheme(on) {
+        document.body.classList.toggle("jarvis-v35-gold-vip", !!on);
+        var btn = document.getElementById("v35GoldThemeBtn");
+        if (btn) btn.textContent = on ? "✨ 24K Gold Theme: ON" : "✨ 24K Gold Theme: OFF";
+        try { localStorage.setItem("jarvis_v35_gold_vip", on ? "1" : "0"); } catch (e) {}
+      }
+      window.v35ToggleGoldTheme = function() {
+        applyGoldTheme(!document.body.classList.contains("jarvis-v35-gold-vip"));
+      };
+      try {
+        if (localStorage.getItem("jarvis_v35_gold_vip") === "1" || isApp) applyGoldTheme(true);
+      } catch (e) {}
+
+      // 2. FOUNDER'S GOLD VIP PASS CANVAS
+      window.v35DrawVipPass = function() {
+        var cv = document.getElementById("v35VipCanvas");
+        if (!cv) return;
+        var ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+        var inp = document.getElementById("v35VipNameInput");
+        var owner = (inp && inp.value.trim()) || (window.currentUser && window.currentUser.name) || localStorage.getItem("jarvis_user_name") || "SHASHWAT";
+
+        var g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#1c1917"); g.addColorStop(0.45, "#78350f"); g.addColorStop(0.75, "#b45309"); g.addColorStop(1, "#09090b");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+        // Diagonal gold holographic rays
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.16)"; ctx.lineWidth = 3;
+        for (var i = -H; i < W; i += 24) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + H, H); ctx.stroke(); }
+
+        // Outer metallic gold border
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 5; ctx.strokeRect(8, 8, W - 16, H - 16);
+        ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.lineWidth = 1; ctx.strokeRect(15, 15, W - 30, H - 30);
+
+        // Header
+        ctx.fillStyle = "#fde047"; ctx.font = "bold 12px monospace";
+        ctx.fillText("JARVIS AI STUDIO • APP LIMITED EDITION", 26, 40);
+        ctx.fillStyle = "#f43f5e"; ctx.font = "bold 11px monospace";
+        ctx.textAlign = "right"; ctx.fillText("EDITION #0001", W - 26, 40); ctx.textAlign = "left";
+
+        // Crown & Owner Name
+        ctx.font = "42px sans-serif"; ctx.fillText("👑", 24, 108);
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px sans-serif";
+        ctx.fillText(owner.toUpperCase().slice(0, 16), 84, 96);
+        ctx.fillStyle = "#fcd34d"; ctx.font = "bold 12px sans-serif";
+        ctx.fillText("FOUNDER VIP • QUANTUM ACCESS", 84, 118);
+
+        // Serial chip & seal
+        ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(24, 146, W - 48, 56);
+        ctx.fillStyle = "#38bdf8"; ctx.font = "bold 12px monospace";
+        ctx.fillText("SERIAL: JVS-APP-LE-V35-2026", 36, 170);
+        ctx.fillStyle = "#34d399"; ctx.font = "bold 11px monospace";
+        ctx.fillText(isApp ? "STATUS: VERIFIED ANDROID APP VIP" : "STATUS: OFFICIAL FOUNDER PREVIEW", 36, 190);
+      };
+
+      window.v35DownloadVipPass = function() {
+        var cv = document.getElementById("v35VipCanvas");
+        if (!cv) return;
+        var a = document.createElement("a");
+        a.download = "jarvis-v35-limited-vip-pass.png"; a.href = cv.toDataURL("image/png"); a.click();
+      };
+      window.v35DrawVipPass();
+
+      // 3. APP HAPTICS DJ & SHAKE-TO-SUMMON
+      var hAudio = null;
+      function hTone(freq, dur) {
+        try {
+          if (!hAudio) hAudio = new (window.AudioContext || window.webkitAudioContext)();
+          if (hAudio.state === "suspended") hAudio.resume();
+          var o = hAudio.createOscillator(), g = hAudio.createGain();
+          o.type = "triangle"; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.14, hAudio.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, hAudio.currentTime + dur);
+          o.connect(g); g.connect(hAudio.destination); o.start(); o.stop(hAudio.currentTime + dur);
+        } catch (e) {}
+      }
+
+      window.v35PlayHaptic = function(mode) {
+        var patterns = {
+          heartbeat: { v: [120, 90, 180, 300, 120, 90, 180], e: "💓", m: "Heartbeat Pulse!", f: 110 },
+          laser:     { v: [40, 30, 40, 30, 90], e: "⚡", m: "Laser Shockwave!", f: 680 },
+          rocket:    { v: [60, 40, 120, 40, 260], e: "🚀", m: "Rocket Ignition Rumble!", f: 95 },
+          sos:       { v: [80,60,80,60,80,140,220,60,220,60,220,140,80,60,80,60,80], e: "📡", m: "Spy Morse SOS!", f: 740 },
+          victory:   { v: [100, 60, 100, 60, 300], e: "🏆", m: "Victory Fanfare!", f: 523 }
+        };
+        var p = patterns[mode] || patterns.laser;
+        try { if (navigator.vibrate) navigator.vibrate(p.v); } catch (e) {}
+        hTone(p.f, 0.25);
+        var em = document.getElementById("v35HapticEmoji"), ms = document.getElementById("v35HapticMsg"), st = document.getElementById("v35HapticStage");
+        if (em) em.textContent = p.e;
+        if (ms) ms.textContent = p.m + (navigator.vibrate ? " (Phone Vibrated!)" : " (Audio Pulse!)");
+        if (st) { st.style.transform = "scale(1.03)"; setTimeout(function() { st.style.transform = ""; }, 180); }
+      };
+
+      var shakeOn = false, lastShake = 0;
+      window.v35TriggerShakeSurprise = function() {
+        var surprises = [
+          "🚀 Rocket Boost! +25 Bonus XP!",
+          "🎄 Merry Christmas Limited Edition Surprise!",
+          "⚡ Jarvis Core Overclocked to 120%!",
+          "👑 You unlocked a secret Founder's Spark!"
+        ];
+        window.v35PlayHaptic("victory");
+        var ms = document.getElementById("v35HapticMsg");
+        if (ms) ms.textContent = surprises[Math.floor(Math.random() * surprises.length)];
+        if (typeof window.awardXp === "function") window.awardXp(25);
+      };
+
+      window.v35ToggleShake = function() {
+        shakeOn = !shakeOn;
+        var b = document.getElementById("v35ShakeBtn");
+        if (b) b.textContent = shakeOn ? "📳 Shake Sensor: ON" : "📳 Shake Sensor: OFF";
+      };
+
+      window.addEventListener("devicemotion", function(e) {
+        if (!shakeOn || !e.accelerationIncludingGravity) return;
+        var a = e.accelerationIncludingGravity;
+        var mag = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+        if (mag > 28 && Date.now() - lastShake > 1500) {
+          lastShake = Date.now();
+          window.v35TriggerShakeSurprise();
+        }
+      });
+
+      // 4. LIMITED EDITION MYSTERY LOOT BOX
+      var LOOT_POOL = [
+        { icon: "💎", name: "Diamond Quantum Core", rarity: "MYTHIC", xp: 120 },
+        { icon: "👑", name: "Founder's 24K Crown", rarity: "LIMITED EDITION", xp: 150 },
+        { icon: "🐉", name: "Cyber Neon Dragon", rarity: "LEGENDARY", xp: 100 },
+        { icon: "🎄", name: "Christmas Star 2026", rarity: "HOLIDAY RARE", xp: 90 },
+        { icon: "🚀", name: "Hyperion Warp Wings", rarity: "EPIC", xp: 80 },
+        { icon: "⚡", name: "Supernova Shield", rarity: "QUANTUM", xp: 110 }
+      ];
+
+      function renderBadgeVault() {
+        var el = document.getElementById("v35BadgeVault"); if (!el) return;
+        var saved = [];
+        try { saved = JSON.parse(localStorage.getItem("jarvis_v35_badges") || "[]"); } catch (e) {}
+        if (!saved.length) return;
+        el.innerHTML = saved.map(function(b) {
+          return "<span class='px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-200 font-bold'>" + b + "</span>";
+        }).join("");
+      }
+      renderBadgeVault();
+
+      window.v35OpenLootBox = function() {
+        var box = document.getElementById("v35CrateBox"), ic = document.getElementById("v35CrateIcon"), ti = document.getElementById("v35CrateTitle"), ra = document.getElementById("v35CrateRarity");
+        if (box) box.style.transform = "scale(0.94) rotate(-2deg)";
+        hTone(440, 0.12);
+        try { if (navigator.vibrate) navigator.vibrate([50, 40, 120]); } catch (e) {}
+        setTimeout(function() {
+          var pick = LOOT_POOL[Math.floor(Math.random() * LOOT_POOL.length)];
+          if (box) box.style.transform = "scale(1.03)";
+          if (ic) ic.textContent = pick.icon;
+          if (ti) ti.textContent = pick.name + " (+" + pick.xp + " XP!)";
+          if (ra) ra.textContent = "✨ RARITY: " + pick.rarity;
+          hTone(784, 0.25);
+          if (typeof window.awardXp === "function") window.awardXp(pick.xp);
+          try {
+            var saved = JSON.parse(localStorage.getItem("jarvis_v35_badges") || "[]");
+            var label = pick.icon + " " + pick.name;
+            if (saved.indexOf(label) === -1) { saved.unshift(label); localStorage.setItem("jarvis_v35_badges", JSON.stringify(saved)); }
+          } catch (e) {}
+          renderBadgeVault();
+          setTimeout(function() { if (box) box.style.transform = ""; }, 220);
+        }, 260);
+      };
+
+      // 5. APP SPEED BOOSTER & 1-TAP FORCE REFRESH
+      function updateAppStats() {
+        var batEl = document.getElementById("v35StatBattery"), netEl = document.getElementById("v35StatNet");
+        if (navigator.getBattery && batEl) {
+          navigator.getBattery().then(function(b) {
+            batEl.textContent = Math.round(b.level * 100) + "%" + (b.charging ? " ⚡" : "");
+          }).catch(function() { batEl.textContent = "Ready"; });
+        } else if (batEl) {
+          batEl.textContent = "Ready";
+        }
+        if (netEl) {
+          var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          netEl.textContent = c && c.effectiveType ? c.effectiveType.toUpperCase() : (navigator.onLine ? "ONLINE" : "OFFLINE");
+        }
+      }
+      updateAppStats();
+
+      window.v35ForceRefreshApp = function() {
+        var log = document.getElementById("v35BoostLog");
+        if (log) log.textContent = "⚡ Clearing old caches & service workers, reloading latest Jarvis version...";
+        var tasks = [];
+        if (window.caches && caches.keys) {
+          tasks.push(caches.keys().then(function(keys) { return Promise.all(keys.map(function(k) { return caches.delete(k); })); }));
+        }
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          tasks.push(navigator.serviceWorker.getRegistrations().then(function(regs) { return Promise.all(regs.map(function(r) { return r.unregister(); })); }));
+        }
+        Promise.all(tasks).finally(function() {
+          setTimeout(function() { location.reload(true); }, 400);
+        });
+      };
+
+      // Register v35 Limited Edition tools in Spotlight Command Palette
+      if (typeof iosSwitcherApps !== "undefined" && Array.isArray(iosSwitcherApps)) {
+        iosSwitcherApps.unshift(
+          { icon: "👑", name: "Founder VIP Pass", sub: "Limited Edition Gold Theme", run: function() { window.openProAiSuite("vippass"); } },
+          { icon: "📳", name: "App Haptics DJ", sub: "Android Vibrate + Shake", run: function() { window.openProAiSuite("haptics"); } },
+          { icon: "🎁", name: "Golden Loot Box", sub: "Rare Badges + Bonus XP", run: function() { window.openProAiSuite("lootbox"); } },
+          { icon: "📱", name: "App Boost & Refresh", sub: "1-Tap Clear Cache & Update", run: function() { window.openProAiSuite("appvault"); } }
         );
       }
     })();
